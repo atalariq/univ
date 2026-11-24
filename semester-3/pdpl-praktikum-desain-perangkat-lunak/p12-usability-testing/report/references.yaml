@@ -1,0 +1,28 @@
+maze_results:
+  type: web
+  title: "Prototype test: Understanding your prototype test results"
+  author: "Maze"
+  url: "https://help.maze.co/articles/6580904349-prototype-test-understanding-your-prototype-test-results"
+  urldate: 2026-11-24
+
+maze_success:
+  type: web
+  title: "Prototype test: Setting success criteria in goal-based prototype tests"
+  author: "Maze"
+  url: "https://help.maze.co/articles/2367512742-prototype-test-setting-success-criteria-in-goal-based-prototype-tests"
+  urldate: 2026-11-24
+
+maze_usability:
+  type: web
+  title: "How your Usability Score is calculated"
+  author: "Maze"
+  url: "https://help.maze.co/articles/9638646773-how-your-usability-score-is-calculated"
+  urldate: 2026-11-24
+
+nng_usability:
+  type: web
+  title: "Usability 101: Introduction to Usability"
+  author: "Jakob Nielsen"
+  date: 2012
+  url: "https://www.nngroup.com/articles/usability-101-introduction-to-usability/"
+  urldate: 2026-11-24
