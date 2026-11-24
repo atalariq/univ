@@ -361,8 +361,8 @@ dikumpulkan.
 Lima sesi pengujian dikumpulkan. Seluruh sesi dijalankan oleh satu operator
 pada perangkat Linux yang sama. Karena itu data tidak mewakili lima responden
 independen dan hanya dipakai sebagai uji coba terkendali. Prototipe berjalan
-pada frame desktop. Identitas sesi disamarkan sebagai R1 sampai R5; data yang
-disimpan hanya waktu, browser, dan jawaban.
+pada frame desktop. Identitas sesi tidak ditampilkan; data yang disimpan hanya
+waktu, browser, dan jawaban.
 
 == Skenario Pengujian
 
@@ -422,24 +422,6 @@ mengklaim signifikansi statistik.
 
 #pagebreak()
 = Hasil
-
-== Profil Responden
-
-#tab(
-  caption: [Profil singkat sesi pengujian.],
-  columns: (0.6fr, 1.2fr, 1fr, 1.4fr),
-  header: ([Kode], [Waktu], [Browser], [Catatan]),
-  [R1], [24 Nov 2026, 17.26], [Chrome], [Linux, desktop],
-  [R2], [24 Nov 2026, 17.38], [Brave], [Linux, desktop],
-  [R3], [24 Nov 2026, 17.42], [Brave], [Linux, desktop],
-  [R4], [24 Nov 2026, 17.47], [Brave], [Linux, desktop],
-  [R5], [24 Nov 2026, 17.55], [Chrome], [Linux, desktop],
-  align: (center, left, left, left),
-)
-
-#text(size: 9pt)[*Catatan:* seluruh sesi dijalankan oleh satu operator pada
-perangkat Linux yang sama. Data karena itu tidak mewakili lima responden
-independen dan hanya dipakai sebagai uji coba terkendali.]
 
 == Metrik per Misi
 
@@ -603,8 +585,9 @@ perlu diberi penanda yang lebih jelas, lalu diganti dengan layar sukses.
 Hanya dua dari lima sesi mencapai daftar produk. Tiga sesi berhenti di form
 atau bergerak bolak-balik antara form dan beranda. Satu sesi berulang sampai
 39,1 detik. Form tambah produk memuat unggah foto, nama, harga, kategori,
-packaging, dan deskripsi dalam satu layar. Beban itu membuat sesi kehilangan
-arah, terutama karena tidak ada indikator langkah atau validasi per kolom.
+packaging, dan deskripsi dalam satu layar. Form yang panjang membuat sesi
+kehilangan arah, terutama karena tidak ada indikator langkah atau validasi per
+kolom.
 
 == Alur Admin: Hapus Portofolio
 
