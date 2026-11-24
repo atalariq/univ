@@ -637,8 +637,8 @@ penegasan item yang dipilih akan mengurangi keraguan itu.
 
 #tab(
   caption: [Rekomendasi perbaikan berdasarkan temuan pengujian.],
-  columns: (0.7fr, 1.8fr, 2.4fr, 1fr),
-  size: 9pt,
+  columns: (0.6fr, 2.1fr, 2.7fr, 0.9fr),
+  size: 8.5pt,
   header: ([Prioritas], [Temuan], [Tindakan], [Layar]),
   align: (center, left, left, left),
   ..rekomendasi
