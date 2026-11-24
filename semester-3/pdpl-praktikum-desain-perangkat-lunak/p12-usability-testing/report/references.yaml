@@ -1,3 +1,17 @@
+maze_firstclick:
+  type: web
+  title: "Prototype test: Creating a first-click test"
+  author: "Maze"
+  url: "https://help.maze.co/articles/7484788782-prototype-test-creating-a-first-click-test"
+  urldate: 2026-11-24
+
+maze_free:
+  type: web
+  title: "Prototype test: Allowing participants to freely explore your prototypes"
+  author: "Maze"
+  url: "https://help.maze.co/articles/9586061585-prototype-test-allowing-participants-to-freely-explore-your-prototypes"
+  urldate: 2026-11-24
+
 maze_results:
   type: web
   title: "Prototype test: Understanding your prototype test results"
