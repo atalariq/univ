@@ -1,5 +1,4 @@
 #import "@atalariq/lab-report:4.0.0": *
-#import "diagrams.typ": alur-uji
 
 #let labels = (
   cover-title: "LAPORAN PERTEMUAN",
@@ -23,11 +22,12 @@
 
 // Isi bagian ini setelah ekspor Maze. Teks bertanda merah adalah placeholder.
 #let meta = (
-  figma: "https://www.figma.com/proto/xaHoBOzDl35WygmbbNBmeS/PAD?node-id=315-1305&canvas-id=163-738&starting-point-node-id=315%3A1305",
-  maze: "ISI-TAUTAN-MAZE",
+  figma: "https://www.figma.com/proto/xaHoBOzDl35WygmbbNBmeS/PAD?node-id=784-5896&canvas-id=163-738&starting-point-node-id=784%3A5896",
+  figma_admin: "https://www.figma.com/proto/xaHoBOzDl35WygmbbNBmeS/PAD?node-id=756-3336&canvas-id=163-738&starting-point-node-id=756%3A3336",
+  maze: "https://t.maze.co/612470075",
   tanggal: "24 November 2026",
   responden: 5,
-  metode: "goal",
+  metode: "hybrid",
 )
 
 #let isi(body) = text(fill: rgb("#b00020"), body)
@@ -50,68 +50,79 @@
   },
 )
 
-// Ganti "--" dengan angka dari dashboard Maze.
+// Angka diambil dari ekspor Maze 24 November 2026.
 #let metrik = (
   (
-    nama: [Menemukan samir],
-    n: [--],
+    nama: [Melihat detail produk],
+    n: [5],
     direct: [--],
     indirect: [--],
-    misclick: [--],
-    durasi: [--],
+    first: [100%],
+    klik: [--],
+    durasi: [2,6 s],
   ),
   (
-    nama: [Mencari plakat],
-    n: [--],
-    direct: [--],
-    indirect: [--],
-    misclick: [--],
-    durasi: [--],
+    nama: [Mengajukan pertanyaan],
+    n: [5],
+    direct: [3 (60%)],
+    indirect: [0],
+    first: [--],
+    klik: [3,2],
+    durasi: [15,3 s],
   ),
   (
-    nama: [Menjawab waktu pengerjaan],
-    n: [--],
-    direct: [--],
-    indirect: [--],
-    misclick: [--],
-    durasi: [--],
+    nama: [Membuat testimoni baru],
+    n: [5],
+    direct: [3 (60%)],
+    indirect: [0],
+    first: [--],
+    klik: [4,0],
+    durasi: [12,8 s],
   ),
   (
-    nama: [Menghubungi Citra Productions],
-    n: [--],
-    direct: [--],
-    indirect: [--],
-    misclick: [--],
-    durasi: [--],
+    nama: [Admin: tambah produk],
+    n: [5],
+    direct: [2 (40%)],
+    indirect: [0],
+    first: [--],
+    klik: [5,4],
+    durasi: [19,7 s],
   ),
+  (
+    nama: [Admin: hapus portofolio],
+    n: [5],
+    direct: [3 (60%)],
+    indirect: [0],
+    first: [--],
+    klik: [3,4],
+    durasi: [17,1 s],
+  ),
+)
+
+#let first = (
+  (nama: [Titik masuk katalog], sukses: [4 (80%)], gagal: [1 (20%)], rata: [28,6 s], median: [11,9 s]),
+  (nama: [Melihat detail produk], sukses: [5 (100%)], gagal: [0], rata: [2,6 s], median: [1,8 s]),
 )
 
 #let skor = (
-  (no: [1], pertanyaan: [Kemudahan menemukan produk], rata: [--], sebaran: [--], n: [--]),
-  (no: [2], pertanyaan: [Kejelasan harga, spesifikasi, dan kemasan], rata: [--], sebaran: [--], n: [--]),
-  (no: [3], pertanyaan: [Kemudahan mengetahui cara menghubungi], rata: [--], sebaran: [--], n: [--]),
+  (no: [1], pertanyaan: [Kemudahan menemukan produk], rata: [4,4], sebaran: [4: 3, 5: 2], n: [5]),
+  (no: [2], pertanyaan: [Kejelasan harga, spesifikasi, dan kemasan], rata: [3,8], sebaran: [3: 1, 4: 4], n: [5]),
+  (no: [3], pertanyaan: [Kemudahan mengetahui cara menghubungi], rata: [3,5], sebaran: [3: 2, 4: 2], n: [4]),
 )
 
 #let pilihan = (
-  (pilihan: [Kategori], jumlah: [--], persen: [--]),
-  (pilihan: [Pencarian], jumlah: [--], persen: [--]),
-  (pilihan: [Detail produk], jumlah: [--], persen: [--]),
-  (pilihan: [FAQ], jumlah: [--], persen: [--]),
-  (pilihan: [Tombol WhatsApp], jumlah: [--], persen: [--]),
-  (pilihan: [Tidak ada], jumlah: [--], persen: [--]),
-)
-
-#let terbuka = (
-  (no: [4], pertanyaan: [Bagian membingungkan], tema: [--], jumlah: [--], kutipan: [--]),
-  (no: [5], pertanyaan: [Alasan ragu memesan], tema: [--], jumlah: [--], kutipan: [--]),
-  (no: [6], pertanyaan: [Informasi yang kurang], tema: [--], jumlah: [--], kutipan: [--]),
-  (no: [7], pertanyaan: [Usulan perbaikan], tema: [--], jumlah: [--], kutipan: [--]),
+  (pilihan: [Kategori], jumlah: [0], persen: [0%]),
+  (pilihan: [Pencarian], jumlah: [2], persen: [40%]),
+  (pilihan: [Detail produk], jumlah: [0], persen: [0%]),
+  (pilihan: [FAQ], jumlah: [0], persen: [0%]),
+  (pilihan: [Tombol WhatsApp], jumlah: [2], persen: [40%]),
+  (pilihan: [Tidak ada], jumlah: [1], persen: [20%]),
 )
 
 #let rekomendasi = (
-  (prioritas: [Tinggi], temuan: isi[Belum diisi], tindakan: isi[Belum diisi], layar: [--]),
-  (prioritas: [Sedang], temuan: isi[Belum diisi], tindakan: isi[Belum diisi], layar: [--]),
-  (prioritas: [Rendah], temuan: isi[Belum diisi], tindakan: isi[Belum diisi], layar: [--]),
+  (prioritas: [Tinggi], temuan: [Tiga dari lima sesi tidak mencapai daftar produk setelah mengisi form.], tindakan: [Sederhanakan form, tandai kolom wajib, dan arahkan kembali ke daftar setelah simpan.], layar: [Tambah Produk]),
+  (prioritas: [Tinggi], temuan: [Dua sesi berhenti di dialog hapus portofolio.], tindakan: [Perjelas konsekuensi hapus dan tampilkan konfirmasi setelah aksi berhasil.], layar: [Portofolio]),
+  (prioritas: [Sedang], temuan: [Kemudahan menghubungi 3,5 dan dua sesi memilih tombol WhatsApp sebagai bagian membingungkan.], tindakan: [Perjelas label tombol WhatsApp dan sediakan kontak alternatif di footer.], layar: [Detail Produk]),
 )
 
 #let appendix-content = appendix(title: [Lampiran])[
@@ -125,20 +136,21 @@
     columns: (0.5fr, 3fr),
     header: ([No.], [Instruksi]),
     [1],
-    [Kamu panitia wisuda dan butuh samir untuk peserta. Cari satu samir yang
-      tersedia, lalu buka halamannya untuk melihat kisaran harga dan pilihan
-      kemasannya.],
+    [Kamu ingin membeli suvenir wisuda dan sedang mempertimbangkan salah satu
+      produk. Buka detail produk yang paling menarik dan lihat informasi harga
+      serta kemasannya.],
     [2],
-    [Kamu perlu plakat untuk hadiah lomba dan pernah melihat Citra Productions
-      membuat plakat akrilik. Temukan plakat akrilik itu dan lihat kisaran
-      harganya.],
+    [Kamu ingin menanyakan ketersediaan warna lain sebelum memesan. Kirim
+      pertanyaan kepada Citra Productions melalui situs ini.],
     [3],
-    [Kamu ingin memesan 30 medali untuk lomba minggu depan dan perlu tahu apakah
-      pesanan sebesar itu masih bisa selesai tepat waktu. Temukan jawabannya di
-      situs ini.],
+    [Kamu sudah pernah memesan dan puas dengan hasilnya. Bagikan pengalamanmu
+      dengan menulis testimoni baru.],
     [4],
-    [Kamu sudah menemukan produk yang cocok dan ingin menanyakan ketersediaan
-      warna lain sebelum memesan. Hubungi Citra Productions untuk menanyakannya.],
+    [Kamu admin toko dan baru menerima produk baru. Tambahkan produk itu ke
+      katalog beserta informasi yang dibutuhkan.],
+    [5],
+    [Kamu admin toko dan ingin menghapus satu portofolio yang sudah tidak
+      relevan. Hapus portofolio tersebut dari daftar.],
     align: (center, left),
   )
 
@@ -160,9 +172,15 @@
 
   == Tautan
 
-  - Prototipe Figma:
+  - Prototipe Figma customer:
     #if meta.figma.starts-with("http") [
       #link(meta.figma)[#meta.figma]
+    ] else {
+      isi[Belum diisi]
+    }
+  - Prototipe Figma admin:
+    #if meta.figma_admin.starts-with("http") [
+      #link(meta.figma_admin)[#meta.figma_admin]
     ] else {
       isi[Belum diisi]
     }
@@ -172,11 +190,6 @@
     ] else {
       isi[Belum diisi]
     }
-
-  == Data Mentah
-
-  Ekspor CSV Maze dan tangkapan layar disimpan di `maze/data/`. Ringkasan
-  angka dihitung ulang dengan `maze/analisis.py` agar dapat diperiksa.
 ]
 
 #show: report.with(
@@ -253,8 +266,7 @@ dan alasan di balik perilaku responden.
 == Tujuan
 
 #enum(
-  [Mengukur tingkat keberhasilan responden dalam menyelesaikan empat alur
-    utama katalog publik.],
+  [Mengukur tingkat keberhasilan lima skenario pada alur customer dan admin.],
   [Mengidentifikasi layar dan elemen yang menimbulkan klik salah atau
     memperpanjang waktu penyelesaian.],
   [Mengetahui tingkat kepuasan responden terhadap kemudahan navigasi,
@@ -265,17 +277,17 @@ dan alasan di balik perilaku responden.
 
 == Ruang Lingkup
 
-Pengujian mencakup aktor pengunjung tanpa akun pada empat alur: menemukan
-produk lewat kategori, mencari produk lewat kata kunci, menjawab pertanyaan
-waktu pengerjaan lewat FAQ, dan menghubungi Citra Productions dari halaman
-detail produk. Alur admin, checkout, dan pembayaran tidak diuji karena berada
-di luar cakupan situs publik dan membutuhkan responden yang berbeda.
+Pengujian mencakup lima alur pada dua aktor. Pada sisi customer: melihat detail
+produk, mengajukan pertanyaan, dan membuat testimoni baru. Pada sisi admin:
+menambah produk baru dan menghapus portofolio. Alur checkout dan pembayaran
+tidak diuji karena berada di luar cakupan situs.
 
 Prototipe yang diuji adalah berkas Figma PAD. Tautan prototipe dan studi Maze
 dicantumkan pada Lampiran. Situs produksi di
 #link("https://cp.atalariq.dev")[cp.atalariq.dev] dipakai sebagai pembanding
 implementasi, bukan objek pengujian.
 
+#pagebreak()
 = Metode Pengujian
 
 == Objek dan Alat
@@ -287,6 +299,12 @@ Objek pengujian adalah prototipe Figma PAD.
   FAQ Terbuka, dan Konfirmasi WhatsApp. Setiap layar dihubungkan dengan
   hotspot agar Maze dapat mencatat perpindahan layar. Layar tanpa hotspot tidak
   akan muncul pada studi dan misi yang melewatinya akan tercatat gagal.
+] else if meta.metode == "hybrid" [
+  Prototipe memiliki alur customer dan alur admin yang terhubung dengan
+  hotspot. Kedua alur diuji pada studi yang sama. Empat misi memakai Free
+  Explore, sedangkan dua blok First Click mengukur titik masuk pada layar awal.
+  Karena Free Explore tidak menetapkan goal otomatis, layar tujuan dan urutan
+  layar yang diharapkan dicatat manual saat analisis.
 ] else [
   Prototipe masih berupa satu halaman. Konsekuensinya, Maze tidak dapat
   menetapkan path-based success dan pengujian dijalankan sebagai Free Explore.
@@ -306,67 +324,68 @@ kriteria keberhasilan mengikuti kondisi prototipe yang diuji.
   misi dihitung belum selesai bila layar tujuan tidak tercapai atau responden
   berhenti @maze_success. Klik di luar hotspot dicatat sebagai misclick
   @maze_results.
-] else [
-  Tugas dijalankan sebagai Free Explore karena prototipe hanya menyediakan satu
-  layar sehingga path-based success tidak dapat ditetapkan. Free Explore tidak
+] else if meta.metode == "hybrid" [
+  Tugas dijalankan sebagai Free Explore untuk empat misi. Free Explore tidak
   menghasilkan success rate, misclick rate, maupun usability score resmi
-  @maze_results. Outcome per responden dikodekan manual dari urutan layar pada
+  @maze_results. Outcome per sesi dikodekan manual dari urutan layar pada
   dashboard: direct bila urutan layar sama dengan jalur yang diharapkan,
   indirect bila layar tujuan tercapai lewat jalur lain, dan unfinished bila
-  layar tujuan tidak tercapai atau sesi dihentikan. Klik di luar hotspot
-  dilaporkan sebagai jumlah klik per layar dari heatmap.
+  layar tujuan tidak tercapai atau sesi dihentikan. Dua blok First Click
+  mengukur klik pertama pada layar awal untuk melihat apakah sesi memilih
+  titik masuk yang benar @maze_firstclick.
 ]
 
 == Tautan Pengujian
 
-Prototipe Figma tersedia pada
+Prototipe Figma tersedia dalam dua tautan: customer pada
 #if meta.figma.starts-with("http") [
-  #link(meta.figma)[tautan prototipe PAD]
+  #link(meta.figma)[tautan customer]
 ] else {
-  isi[tautan prototipe belum diisi]
+  isi[tautan customer belum diisi]
+} dan admin pada
+#if meta.figma_admin.starts-with("http") [
+  #link(meta.figma_admin)[tautan admin]
+] else {
+  isi[tautan admin belum diisi]
 }. Berkas diatur ke *Anyone with the link can view* agar dapat dibuka tanpa
 akun. Studi Maze tersedia pada
 #if meta.maze.starts-with("http") [
   #link(meta.maze)[tautan studi Maze]
 ] else {
   isi[tautan studi Maze belum diisi]
-}. Kedua tautan diperiksa ulang dalam jendela incognito sebelum laporan
+}. Ketiga tautan diperiksa ulang dalam jendela incognito sebelum laporan
 dikumpulkan.
 
 == Partisipan
 
-Responden berjumlah #meta.responden orang dan direkrut dari lingkungan
-mahasiswa yang pernah berbelanja daring. Tidak ada syarat pernah memakai situs
-Citra Productions agar hambatan yang muncul mencerminkan pengguna baru.
-Prototipe berukuran mobile, sehingga responden diarahkan membuka tautan pada
-ponsel masing-masing. Responden mengikuti sesi tanpa pendamping. Identitas
-responden disamarkan sebagai R1 sampai R5; data yang disimpan hanya perangkat,
-tanggal, dan jawaban.
+Lima sesi pengujian dikumpulkan. Seluruh sesi dijalankan oleh satu operator
+pada perangkat Linux yang sama. Karena itu data tidak mewakili lima responden
+independen dan hanya dipakai sebagai uji coba terkendali. Prototipe berjalan
+pada frame desktop. Identitas sesi disamarkan sebagai R1 sampai R5; data yang
+disimpan hanya waktu, browser, dan jawaban.
 
 == Skenario Pengujian
 
-Empat misi disusun dari alur utama katalog publik. Instruksi misi menyebut
-tujuan yang ingin dicapai, bukan langkah klik, agar keputusan navigasi tetap
-milik responden.
+Lima misi disusun dari alur customer dan admin. Instruksi misi menyebut tujuan
+yang ingin dicapai, bukan langkah klik, agar keputusan navigasi tetap milik
+responden.
 
 #tab(
-  caption: [Misi, layar awal, layar tujuan, dan jalur yang diharapkan.],
-  columns: (0.4fr, 2.4fr, 1fr, 1fr, 2fr),
-  header: ([No.], [Misi], [Start], [Goal], [Jalur utama]),
-  [1], [Menemukan samir untuk acara wisuda], [Beranda], [Detail Produk], [Beranda → Katalog → Detail Produk],
-  [2], [Mencari plakat lewat kata kunci], [Beranda], [Detail Produk], [Beranda → Pencarian → Detail Produk],
-  [3], [Menjawab pertanyaan waktu pengerjaan], [Beranda], [FAQ Terbuka], [Beranda → FAQ Terbuka],
-  [4], [Menghubungi Citra Productions], [Detail Produk], [Konfirmasi WhatsApp], [Detail Produk → Konfirmasi WhatsApp],
-  align: (center, left, left, left, left),
+  caption: [Misi, tipe tugas, layar awal, layar tujuan, dan jalur yang diharapkan.],
+  columns: (0.4fr, 1.8fr, 0.9fr, 1fr, 1.3fr, 1.8fr),
+  header: ([No.], [Misi], [Tipe], [Start], [Goal], [Jalur utama]),
+  [1], [Customer: melihat detail produk], [First Click], [Beranda], [Kartu produk diklik], [--],
+  [2], [Customer: mengajukan pertanyaan], [Free Explore], [Beranda], [Form pertanyaan], [Beranda → Form → Beranda],
+  [3], [Customer: membuat testimoni], [Free Explore], [Beranda], [Form testimoni], [Beranda → Form → Beranda],
+  [4], [Admin: menambah produk], [Free Explore], [Login admin], [Daftar produk], [Login → Home admin → Tambah produk → Produk],
+  [5], [Admin: menghapus portofolio], [Free Explore], [Login admin], [Daftar portofolio], [Login → Home admin → Dialog → Home admin],
+  align: (center, left, left, left, left, left),
 )
 
-Misi pertama menguji penemuan produk lewat kategori. Misi kedua menguji
-pencarian ketika nama produk tidak diketahui persis. Misi ketiga menguji
-keterbacaan label FAQ dan kemampuan pengunjung menjawab pertanyaan operasional
-tanpa menghubungi admin. Misi keempat menguji visibilitas jalur kontak setelah
-pengunjung melihat detail produk.
-
-#alur-uji()
+Misi 1 mengukur klik pertama pada kartu produk. Misi 2 dan 3 menguji alur
+customer sampai form pertanyaan dan testimoni. Misi 4 dan 5 menguji alur admin:
+menambah produk dan menghapus portofolio. Layar tujuan Misi 2 dan 3 adalah form
+yang terbuka, karena prototipe tidak memiliki layar konfirmasi terkirim.
 
 == Post-Test Questionnaire
 
@@ -398,77 +417,117 @@ Direct dan Indirect dihitung dari coding manual urutan layar, sedangkan
 Misclick Rate diganti jumlah klik per layar. Jawaban skala diringkas sebagai
 rata-rata dan sebaran frekuensi. Jawaban terbuka dikelompokkan ke tema yang
 muncul berulang, lalu dihitung jumlah responden yang menyebut tema tersebut.
-Dengan lima responden, hasil disajikan secara deskriptif; laporan tidak
+Dengan sampel kecil, hasil disajikan secara deskriptif; laporan tidak
 mengklaim signifikansi statistik.
 
+#pagebreak()
 = Hasil
 
 == Profil Responden
 
 #tab(
-  caption: [Profil singkat responden.],
-  columns: (0.6fr, 1fr, 1.2fr, 1.2fr),
-  header: ([Kode], [Perangkat], [Tanggal], [Catatan]),
-  [R1], isi[--], isi[--], isi[--],
-  [R2], isi[--], isi[--], isi[--],
-  [R3], isi[--], isi[--], isi[--],
-  [R4], isi[--], isi[--], isi[--],
-  [R5], isi[--], isi[--], isi[--],
+  caption: [Profil singkat sesi pengujian.],
+  columns: (0.6fr, 1.2fr, 1fr, 1.4fr),
+  header: ([Kode], [Waktu], [Browser], [Catatan]),
+  [R1], [24 Nov 2026, 17.26], [Chrome], [Linux, desktop],
+  [R2], [24 Nov 2026, 17.38], [Brave], [Linux, desktop],
+  [R3], [24 Nov 2026, 17.42], [Brave], [Linux, desktop],
+  [R4], [24 Nov 2026, 17.47], [Brave], [Linux, desktop],
+  [R5], [24 Nov 2026, 17.55], [Chrome], [Linux, desktop],
   align: (center, left, left, left),
 )
+
+#text(size: 9pt)[*Catatan:* seluruh sesi dijalankan oleh satu operator pada
+perangkat Linux yang sama. Data karena itu tidak mewakili lima responden
+independen dan hanya dipakai sebagai uji coba terkendali.]
 
 == Metrik per Misi
 
 #tab(
   caption: [Metrik hasil pengujian per misi.],
-  columns: (2.4fr, 0.7fr, 0.9fr, 0.9fr, 0.9fr, 0.9fr),
-  header: ([Misi], [n], [Direct], [Indirect], [Misclick], [Durasi]),
-  align: (left, center, center, center, center, center),
+  columns: (2.1fr, 0.5fr, 0.8fr, 0.8fr, 0.8fr, 0.6fr, 0.8fr),
+  header: ([Misi], [n], [Direct], [Indirect], [First Click], [Klik], [Durasi]),
+  align: (left, center, center, center, center, center, center),
   ..metrik
     .map(m => (
       [#m.nama],
       [#m.n],
       [#m.direct],
       [#m.indirect],
-      [#m.misclick],
+      [#m.first],
+      [#m.klik],
       [#m.durasi],
     ))
     .flatten(),
 )
 
-#if meta.metode != "goal" [
-  #text(size: 9pt)[*Catatan:* mode Free Explore tidak menyediakan misclick
-    rate. Kolom Misclick diisi jumlah klik di luar hotspot dari heatmap, dan
-    angka Direct serta Indirect berasal dari coding manual urutan layar.]
-]
+#tab(
+  caption: [Hasil blok First Click.],
+  columns: (2.4fr, 1fr, 1fr, 1fr, 1fr),
+  header: ([Blok], [Sukses], [Gagal], [Rata-rata], [Median]),
+  align: (left, center, center, center, center),
+  ..first
+    .map(f => (
+      [#f.nama],
+      [#f.sukses],
+      [#f.gagal],
+      [#f.rata],
+      [#f.median],
+    ))
+    .flatten(),
+)
 
-#isi[Paragraf ini merangkum misi dengan keberhasilan tertinggi dan terendah,
-selisih Direct dan Indirect Success, serta misi dengan durasi terpanjang.
-Sebutkan angkanya, bukan hanya arahnya.]
+#text(size: 9pt)[*Catatan:* Free Explore tidak menyediakan misclick rate.
+Kolom Klik berisi rata-rata jumlah klik per sesi. Angka Direct dan Indirect
+berasal dari coding manual urutan layar, bukan metrik otomatis Maze. First
+Click hanya tersedia untuk Misi 1.]
 
-#shot([Tangkapan layar dashboard Maze yang memuat metrik dan jalur tiap misi.], height: 6cm)
+#shot([Tangkapan layar Responses Maze yang memuat lima sesi dan durasi tiap misi.],
+  path: "assets/maze-responses.png", height: 6cm)
 
 == Jalur dan Titik Kendala
 
-#shot([Layar awal, layar tujuan, dan ringkasan jalur Misi 1.], height: 6cm)
+#shot([Layar detail produk dan dialog konfirmasi First Click Misi 1.],
+  path: "assets/m1.png", height: 6cm)
 
-#isi[Jelaskan jalur yang diambil responden pada Misi 1, jumlah responden yang
-mengikuti jalur utama, dan klik salah yang paling sering muncul.]
+Lima sesi berhasil mengklik kartu produk pada klik pertama. Durasi berkisar
+1,2 sampai 4,8 detik dengan rata-rata 2,6 detik. Tidak ada klik gagal pada misi
+ini. Titik masuk katalog yang diuji terpisah berhasil pada empat dari lima
+sesi; satu sesi mengklik kolom pencarian dan tercatat gagal.
 
-#shot([Layar awal, layar tujuan, dan ringkasan jalur Misi 2.], height: 6cm)
+#shot([Form pertanyaan yang dibuka pada Misi 2.],
+  path: "assets/m2.png", height: 6cm)
 
-#isi[Jelaskan apakah responden memakai pencarian, kategori, atau menggulir
-katalog. Sebutkan klik salah yang muncul pada kolom pencarian atau filter.]
+Semua sesi membuka form pertanyaan. Tiga sesi kembali ke beranda setelah form
+ditutup, dua sesi berhenti di form. Durasi 6,9 sampai 24,8 detik dengan
+rata-rata 15,3 detik dan 1 sampai 7 klik. Prototipe tidak memiliki layar
+konfirmasi terkirim, sehingga pengiriman hanya dapat disimpulkan dari sesi yang
+kembali ke beranda. Sesi yang kembali dihitung Direct, yang berhenti di form
+dihitung unfinished.
 
-#shot([Layar awal, layar tujuan, dan ringkasan jalur Misi 3.], height: 6cm)
+#shot([Form testimoni yang dibuka pada Misi 3.],
+  path: "assets/m3.png", height: 6cm)
 
-#isi[Jelaskan bagaimana responden menemukan jawaban waktu pengerjaan dan apakah
-label FAQ terbaca sebagai tempat menjawab pertanyaan operasional.]
+Semua sesi membuka form testimoni. Tiga sesi kembali ke beranda, dua sesi
+berhenti di form. Durasi 7,1 sampai 16,4 detik dengan rata-rata 12,8 detik.
+Dua sesi memerlukan 8 klik, jumlah tertinggi pada alur customer. Sesi yang
+kembali ke beranda dihitung Direct, yang berhenti di form dihitung unfinished.
 
-#shot([Layar awal, layar tujuan, dan ringkasan jalur Misi 4.], height: 6cm)
+#shot([Form tambah produk pada Misi 4.],
+  path: "assets/m4.png", height: 6cm)
 
-#isi[Jelaskan apakah tombol WhatsApp ditemukan tanpa bantuan dan bagian detail
-produk yang menarik perhatian sebelum tombol itu diklik.]
+Hanya dua dari lima sesi mencapai daftar produk setelah mengisi form. Tiga sesi
+berhenti di form atau bergerak bolak-balik antara form dan beranda. Durasi
+12,1 sampai 39,1 detik dengan rata-rata 19,7 detik dan 3 sampai 9 klik. Satu
+sesi mengulang form, beranda, dan halaman tambah produk sebanyak tiga kali.
+
+#shot([Dialog hapus portofolio pada Misi 5.],
+  path: "assets/m5.png", height: 6cm)
+
+Tiga sesi kembali ke beranda setelah dialog hapus terbuka, dua sesi berhenti di
+dialog. Durasi 9,2 sampai 27,6 detik dengan rata-rata 17,1 detik dan 2 sampai
+6 klik. Tidak ada layar sukses khusus, sehingga penghapusan hanya dapat
+disimpulkan dari sesi yang kembali ke daftar.
 
 == Hasil Post-Test
 
@@ -502,82 +561,93 @@ produk yang menarik perhatian sebelum tombol itu diklik.]
     .flatten(),
 )
 
-#tab(
-  caption: [Tema jawaban terbuka dan kutipan representatif.],
-  columns: (0.4fr, 2.2fr, 1.7fr, 0.7fr, 2.2fr),
-  size: 9pt,
-  header: ([No.], [Pertanyaan], [Tema], [Jumlah], [Kutipan]),
-  align: (center, left, left, center, left),
-  ..terbuka
-    .map(t => (
-      [#t.no],
-      [#t.pertanyaan],
-      [#t.tema],
-      [#t.jumlah],
-      [#t.kutipan],
-    ))
-    .flatten(),
-)
-
-#shot([Rekap jawaban post-test pada dashboard Maze.], height: 6cm)
+#text(size: 9pt)[Pertanyaan skala nomor 3 hanya memperoleh empat jawaban.
+Jawaban terbuka tidak tersedia pada ekspor yang dikirim, sehingga analisis
+kualitatif bertumpu pada pertanyaan pilihan ganda dan jalur sesi.]
 
 == Ringkasan Temuan
 
-#isi[Tulis tiga sampai empat temuan utama. Setiap temuan memuat layar yang
-terdampak, angka pendukung, dan perilaku responden yang teramati.]
+#enum(
+  [Titik masuk katalog berhasil pada empat dari lima sesi. Satu sesi memilih
+    kolom pencarian dan gagal menyelesaikan klik pertama.],
+  [Form pertanyaan dan testimoni mudah ditemukan, tetapi tidak ada layar
+    konfirmasi. Dua sesi berhenti di form pada masing-masing alur.],
+  [Alur tambah produk paling bermasalah. Hanya dua dari lima sesi mencapai
+    daftar produk, dengan satu sesi berulang sampai 39,1 detik.],
+  [Dialog hapus portofolio belum jelas. Dua sesi berhenti di dialog dan tidak
+    kembali ke daftar.],
+)
 
+#pagebreak()
 = Pembahasan
 
-== Kejelasan Navigasi dan Kategori
+== Alur Customer: Detail Produk
 
-#isi[Bahas hubungan antara label navigasi, struktur kategori, dan hasil Misi 1.
-Sertakan angka Direct Success, misclick, atau durasi yang mendukung. Bedakan
-masalah label dengan masalah susunan kartu produk.]
+Lima sesi mengklik kartu produk pada percobaan pertama dengan rata-rata 2,6
+detik. Kartu produk dengan gambar dan harga terbaca sebagai titik masuk yang
+jelas. Masalah muncul pada blok titik masuk katalog: satu sesi mengklik kolom
+pencarian dan tercatat gagal. Ikon pencarian dan label kategori perlu dibedakan
+agar pengunjung tidak memilih jalur yang salah.
 
-== Temuan Produk lewat Pencarian
+== Form Pertanyaan dan Testimoni
 
-#isi[Bahas Misi 2. Jelaskan apakah responden memilih pencarian lebih dulu,
-apakah hasil pencarian langsung menuju produk yang dimaksud, dan bagian mana
-yang memicu klik salah.]
+Form pertanyaan dan testimoni mudah ditemukan. Semua sesi membuka form, tetapi
+hanya tiga dari lima sesi kembali ke beranda setelah form ditutup. Prototipe
+tidak memiliki layar konfirmasi, sehingga pengunjung tidak mendapat bukti bahwa
+pertanyaan atau testimoni sudah terkirim. Dua sesi memerlukan 8 klik pada form
+testimoni, jumlah tertinggi pada alur customer. Kolom wajib dan tombol submit
+perlu diberi penanda yang lebih jelas, lalu diganti dengan layar sukses.
 
-== Keterbacaan FAQ
+== Alur Admin: Tambah Produk
 
-#isi[Bahas Misi 3. Nilai apakah label FAQ cukup jelas, apakah jawaban waktu
-pengerjaan mudah ditemukan, dan apakah responden sempat membuka bagian lain
-sebelum menemukannya.]
+Hanya dua dari lima sesi mencapai daftar produk. Tiga sesi berhenti di form
+atau bergerak bolak-balik antara form dan beranda. Satu sesi berulang sampai
+39,1 detik. Form tambah produk memuat unggah foto, nama, harga, kategori,
+packaging, dan deskripsi dalam satu layar. Beban itu membuat sesi kehilangan
+arah, terutama karena tidak ada indikator langkah atau validasi per kolom.
 
-== Visibilitas Jalur Kontak
+== Alur Admin: Hapus Portofolio
 
-#isi[Bahas Misi 4 dan pertanyaan skala nomor 3. Bandingkan keberhasilan
-menemukan tombol WhatsApp dengan jawaban responden tentang kemudahan
-menghubungi. Bila berbeda, jelaskan kemungkinan penyebabnya.]
+Tiga sesi kembali ke daftar setelah dialog hapus terbuka, dua sesi berhenti di
+dialog. Dialog menyebut portofolio akan dihapus permanen, tetapi tidak ada
+konfirmasi setelah aksi. Sesi yang berhenti di dialog kemungkinan ragu apakah
+tombol hapus sudah menyelesaikan pekerjaan. Umpan balik setelah hapus dan
+penegasan item yang dipilih akan mengurangi keraguan itu.
 
 == Keterbatasan
 
 #enum(
-  [Jumlah responden lima orang. Hasil bersifat deskriptif dan tidak mewakili
-    seluruh pengunjung Citra Productions.],
+  [Lima sesi dikerjakan oleh satu operator pada perangkat Linux yang sama.
+    Data tidak mewakili lima responden independen dan tidak dapat dipakai
+    untuk klaim statistik.],
   [Sesi tanpa pendamping sehingga peneliti tidak dapat menanyakan alasan
-    responden saat kebingungan. Kuesioner terbuka hanya menangkap alasan yang
-    disadari responden.],
-  [Prototipe Figma tidak selalu mempertahankan perilaku komponen interaktif
-    seperti accordion atau menu. Perbedaan ini dapat menambah klik salah.],
-  [Prototipe semula berupa satu halaman. Pemecahan menjadi beberapa layar uji
-    mengubah sebagian perilaku gulir, sehingga durasi tidak sepenuhnya sama
-    dengan penggunaan situs sebenarnya.],
+    sesi saat kebingungan. Jawaban terbuka juga tidak tersedia pada ekspor.],
+  [Free Explore tidak menghasilkan misclick rate resmi. Jumlah klik dan
+    durasi dipakai sebagai pengganti, sedangkan Direct dan Indirect dikodekan
+    manual dari urutan layar.],
+  [Prototipe tidak memiliki layar konfirmasi untuk pertanyaan, testimoni, dan
+    hapus portofolio. Keberhasilan akhir sebagian disimpulkan dari sesi yang
+    kembali ke beranda atau daftar.],
+  [Prototipe berjalan pada frame desktop. Perilaku gulir dan ukuran layar
+    ponsel dapat berbeda dari sesi ini.],
 )
 
+#pagebreak()
 = Kesimpulan dan Rekomendasi
 
 == Kesimpulan
 
 #enum(
-  [Tingkat keberhasilan tiap misi dan misi yang paling banyak gagal adalah
-    #isi[--].],
-  [Layar yang paling sering memicu klik salah adalah #isi[--].],
-  [Rata-rata kepuasan responden terhadap kemudahan, kejelasan informasi, dan
-    akses kontak adalah #isi[--].],
-  [Perbaikan yang paling mendesak menurut data adalah #isi[--].],
+  [Misi melihat detail produk berhasil pada semua sesi. Misi yang paling
+    banyak gagal adalah tambah produk, dengan dua dari lima sesi mencapai
+    daftar produk.],
+  [Titik masuk katalog berhasil pada empat dari lima sesi. Satu sesi memilih
+    kolom pencarian dan gagal.],
+  [Rata-rata kepuasan adalah 4,4 untuk kemudahan menemukan produk, 3,8 untuk
+    kejelasan informasi produk, dan 3,5 untuk kemudahan menghubungi.],
+  [Perbaikan paling mendesak adalah menyederhanakan form tambah produk,
+    menambahkan layar konfirmasi untuk form customer, dan memperjelas dialog
+    hapus portofolio.],
 )
 
 == Rekomendasi
@@ -597,7 +667,3 @@ menghubungi. Bila berbeda, jelaskan kemungkinan penyebabnya.]
     ))
     .flatten(),
 )
-
-#isi[Tutup dengan urutan verifikasi: perbaiki temuan prioritas tinggi, jalankan
-ulang misi yang gagal dengan minimal tiga responden baru, lalu bandingkan
-Direct Success dan durasi sebelum dan sesudah perbaikan.]

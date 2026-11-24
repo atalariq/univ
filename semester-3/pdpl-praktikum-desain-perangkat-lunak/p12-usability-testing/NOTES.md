@@ -1,6 +1,25 @@
 # Catatan pengerjaan Pertemuan 12
 
-Status: kerangka siap, data Maze belum dikumpulkan. Diperbarui 24 November 2026.
+Status: laporan terisi dari ekspor Maze 24 November 2026. Lima sesi, seluruhnya
+dijalankan oleh satu operator. Diperbarui 25 November 2026.
+
+## Hasil yang sudah masuk
+
+- First Click titik masuk katalog: 4 dari 5 sesi berhasil.
+- First Click melihat detail produk: 5 dari 5 sesi berhasil.
+- Free Explore: pertanyaan 3/5, testimoni 3/5, tambah produk 2/5, hapus
+  portofolio 3/5.
+- Skala: kemudahan menemukan 4,4; kejelasan informasi 3,8; kemudahan
+  menghubungi 3,5.
+- Pilihan ganda: pencarian 2, tombol WhatsApp 2, tidak ada 1.
+- Jawaban terbuka tidak tersedia pada ekspor.
+
+## Batasan
+
+Seluruh sesi dikerjakan oleh satu operator pada perangkat Linux yang sama.
+Laporan menyatakan data tidak mewakili lima responden independen. Jika ingin
+memenuhi syarat lima responden, ulangi studi dengan lima orang berbeda dan
+ganti tabel metrik serta rekap kuesioner.
 
 ## Isi folder
 
@@ -15,26 +34,25 @@ Status: kerangka siap, data Maze belum dikumpulkan. Diperbarui 24 November 2026.
 | `report/references.yaml` | Daftar pustaka |
 | `report/diagrams.typ` | Diagram alur pengujian |
 | `report/assets/logo.png` | Logo UGM untuk cover |
+| `report/assets/m1.png` sampai `m5.png` | Screenshot tiap misi |
+| `report/assets/maze-responses.png` | Tangkapan layar Responses Maze |
 
 ## Keputusan
 
-- Misi dan kuesioner mengikuti `RENCANA-MAZE.md`, bukan rancangan lain.
-- Tipe tugas utama goal-based dengan path-based success. Free Explore dipakai
-  hanya bila prototipe tetap satu frame dan tim tidak sempat memecahnya.
+- Lima skenario: detail produk, ajukan pertanyaan, buat testimoni, tambah
+  produk, hapus portofolio.
+- Dua blok First Click dan empat blok Free Explore dalam satu studi Maze.
 - Identitas: NIM `25/557554/SV/26192`, kelas `B2`, kode file `PL3B2`.
 - Dosen pengampu: Divi Galih Prasetyo Putri, S.Kom., M.Kom., Ph.D.
 - PDF hasil kompilasi tidak di-commit karena `.gitignore` menolak `*.pdf`.
 
-## Sisa pekerjaan
+## Status pekerjaan
 
-1. Tunggu keputusan tim soal pemecahan frame Figma.
-2. Siapkan enam layar uji dan hotspot sesuai `maze/LEMBAR-BANGUN.md`.
-3. Buat studi Maze, uji sendiri, lalu sebar tautan ke minimal lima responden.
-4. Simpan CSV dan screenshot ke `maze/data/`.
-5. Jalankan `python3 maze/analisis.py`, lalu isi placeholder merah di
-   `report/report.typ`.
-6. Ganti placeholder screenshot dengan gambar sebenarnya.
-7. Kompilasi PDF dan ganti nama sesuai format tugas.
+1. Studi Maze sudah berjalan dan menghasilkan lima sesi.
+2. CSV dan screenshot tersimpan di `maze/data/` (tidak di-commit).
+3. Laporan sudah diisi, gambar sudah dipasang, PDF sudah dikompilasi.
+4. Sisa: ulangi dengan lima responden berbeda bila ingin memenuhi syarat
+   minimal responden. Ganti angka dan screenshot bila datanya berubah.
 
 ## Perintah
 
