@@ -15,12 +15,13 @@
   supplement: [Gambar],
   caption: [Layar awal, layar tujuan, dan jalur yang diharapkan pada empat misi.],
   grid(
-    columns: (0.45fr, 1.9fr, 0.35fr, 1.9fr, 0.35fr, 1.9fr),
-    row-gutter: 6pt,
+    columns: (0.45fr, 1.7fr, 0.3fr, 1.7fr, 0.3fr, 1.7fr),
+    row-gutter: 4pt,
     align: (center + horizon, center, center, center, center, center),
     [M1], kotak[Beranda], panah, kotak[Katalog], panah, kotak[Detail Produk],
-    [M2], kotak[Beranda], panah, kotak[Pencarian], panah, kotak[Detail Produk],
-    [M3], kotak[Beranda], panah, kotak[FAQ Terbuka], [], [],
-    [M4], kotak[Detail Produk], panah, kotak[Konfirmasi WhatsApp], [], [],
+    [M2], kotak[Beranda], panah, kotak[Form Pertanyaan], panah, kotak[Konfirmasi],
+    [M3], kotak[Beranda], panah, kotak[Form Testimoni], panah, kotak[Konfirmasi],
+    [M4], kotak[Dashboard], panah, kotak[Form Produk], panah, kotak[Daftar Produk],
+    [M5], kotak[Portofolio], panah, kotak[Hapus], panah, kotak[Daftar],
   ),
 )
