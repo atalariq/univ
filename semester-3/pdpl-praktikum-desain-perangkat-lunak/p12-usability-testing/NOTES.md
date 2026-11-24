@@ -53,6 +53,17 @@ Nama file hasil:
 557554_AtalariqBarraHadinugraha_PL3B2_TugasUsabilityTesting.pdf
 ```
 
+Perintah kompilasi akhir:
+
+```bash
+cd report
+mise exec -- typst compile report.typ \
+  "557554_AtalariqBarraHadinugraha_PL3B2_TugasUsabilityTesting.pdf"
+```
+
+`report/report.pdf` adalah draf dengan placeholder. Jangan dikumpulkan sebelum
+placeholder merah dan kotak "Screenshot menyusul" diganti.
+
 ## Verifikasi
 
 - `mise exec -- typst compile report.typ` selesai tanpa error.
