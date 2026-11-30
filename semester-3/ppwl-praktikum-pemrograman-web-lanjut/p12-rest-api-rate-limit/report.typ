@@ -1,4 +1,4 @@
-#import "@atalariq/lab-report:4.0.0": *
+#import "@atalariq/lab-report:5.0.0": *
 #import "diagrams.typ": api-flow, rate-limit, resource-shape, message-flow
 
 #let labels = (
@@ -26,57 +26,19 @@
 
   #tab(
     caption: [Route yang ditambahkan pada pertemuan ini.],
-    columns: (1.5fr, 0.8fr, 2.6fr),
+    columns: (2.2fr, 0.6fr, 2.2fr),
     header: ([Route], [Method], [Handler]),
-    [`/api/projects`], [GET], [`Api/ProjectController@index`],
-    [`/api/projects/{slug}`], [GET], [`Api/ProjectController@show`],
-    [`/api/categories`], [GET], [`Api/CategoryController@index`],
-    [`/api/technologies`], [GET], [`Api/TechnologyController@index`],
+    [`/api/projects`], [GET], [`Api\ProjectController@index`],
+    [`/api/projects/{project:slug}`], [GET], [`Api\ProjectController@show`],
+    [`/api/categories`], [GET], [`Api\CategoryController@index`],
+    [`/api/technologies`], [GET], [`Api\TechnologyController@index`],
     [`/contact`], [GET], [`ContactMessageController@create`],
     [`/contact`], [POST], [`ContactMessageController@store`],
-    [`/admin/messages`], [GET], [`Admin/ContactMessageController@index`],
-    [`/admin/messages/{contactMessage}`], [GET], [`Admin/ContactMessageController@show`],
+    [`/admin/messages`], [GET], [`Admin\ContactMessageController@index`],
+    [`/admin/messages/{contactMessage}`], [GET], [`Admin\ContactMessageController@show`],
     align: (left, center, left),
-    size: 9pt,
+    size: 8.5pt,
   )
-
-  == Perintah reproduksi
-
-  #codeblock(
-    breakable: true,
-    ```bash
-    git clone https://github.com/atalariq/ppwl-portfolio.git
-    cd ppwl-portfolio
-    git checkout 93d08334b570022f5138bc590e88f167acdbe572
-    mise install
-    cp .env.example .env
-    composer install
-    php artisan key:generate
-    podman-compose -f compose.yaml up -d db
-    php artisan migrate --seed
-    php artisan storage:link
-    npm ci
-    npm run build
-    php artisan serve
-    ```,
-    file: "terminal",
-  )
-
-  == Catatan adaptasi
-
-  Proyek memakai Laravel 13.32.0. Perintah `php artisan install:api` tetap
-  tersedia, tetapi proyek ini mendaftarkan `api:` secara manual karena API
-  bersifat publik dan tidak memakai Sanctum. Tabel pesan diberi nama
-  `contact_messages` karena tabel `contacts` sudah dipakai untuk link kontak
-  pada halaman About. Route admin mengikuti konvensi aplikasi, yaitu
-  `/admin/messages`.
-
-  == Bukti pengujian
-
-  Seluruh suite berisi 100 pengujian dengan 431 assertion dan lulus pada
-  commit `93d08334b570022f5138bc590e88f167acdbe572`. Pengujian baru mencakup bentuk JSON, filter API, 404,
-  pembatasan `per_page`, rate limit 60 request, header rate limit, validasi
-  contact, throttle contact, akses admin, dan penandaan pesan dibaca.
 ]
 
 #show: report.with(
@@ -88,17 +50,18 @@
   region: "id",
   margin: (left: 3cm, right: 2cm, top: 2cm, bottom: 2cm),
   justify: true,
-  first-line-indent: 1.27cm,
+  first-line-indent: 17pt,
+  par-spacing: 0.65em,
   heading-numbering: "bab",
   heading-align: center,
   heading-size: 20pt,
-  code-theme: "thesis",
-  code-size: 9pt,
+  code-size: 8.5pt,
   code-padding: 4pt,
   code-numbering: "",
   bib: bibliography("references.yaml", style: "ieee"),
   bib-title: [Daftar Pustaka],
   appendix: appendix-content,
+  appendix-position: "before",
   labels: labels,
 )
 
@@ -124,8 +87,6 @@
 )
 
 #toc(title: labels.toc)
-#tof(title: labels.tof)
-#tot(title: labels.tot)
 
 = Pendahuluan
 
@@ -149,6 +110,17 @@ ke tabel `contact_messages`, ditampilkan di panel admin, dan ditandai sudah
 dibaca ketika dibuka. Dashboard admin menghitung jumlah pesan dan pesan yang
 belum dibaca. Laporan ini membahas implementasi tersebut pada commit
 `93d08334b570022f5138bc590e88f167acdbe572` @repo_p12.
+
+== Rumusan Masalah
+
+Berdasarkan latar belakang tersebut, masalah yang dirumuskan adalah:
+
++ Bagaimana data proyek, kategori, dan teknologi disajikan sebagai respons JSON
+  yang konsisten tanpa membocorkan kolom internal database?
++ Bagaimana API dan form contact dibatasi agar permintaan berulang tidak
+  menghabiskan sumber daya server, dan bagaimana respons 429 dibentuk?
++ Bagaimana pesan contact divalidasi, disimpan, ditampilkan di panel admin, dan
+  ditandai sudah dibaca?
 
 == Tujuan Praktikum
 
@@ -279,7 +251,7 @@ input lama.
 Form memakai metode `POST` dan token CSRF. Token mencegah situs lain
 mengirimkan form atas nama pengguna yang sedang login. Karena form contact
 dapat diakses tanpa login, perlindungan utamanya adalah validasi, rate limit,
-dan pemisahan data pesan dari data kontak admin.
+dan CSRF.
 
 Pesan disimpan ke tabel `contact_messages` dengan `is_read` bernilai `false`.
 Kolom ini menjadi status sederhana yang dipakai panel admin. Ketika admin
@@ -315,7 +287,6 @@ saat proses PHP selesai.
 Untuk mereproduksi keadaan akhir:
 
 #codeblock(
-  breakable: true,
   ```bash
   git clone https://github.com/atalariq/ppwl-portfolio.git
   cd ppwl-portfolio
@@ -343,7 +314,6 @@ route di dalamnya mendapat prefix `/api` dan middleware group `api`. Berkas
 `throttle:portfolio-api`.
 
 #codeblock(
-  breakable: true,
   ```php
   ->withRouting(
       web: __DIR__.'/../routes/web.php',
@@ -356,7 +326,6 @@ route di dalamnya mendapat prefix `/api` dan middleware group `api`. Berkas
 )
 
 #codeblock(
-  breakable: true,
   ```php
   Route::middleware('throttle:portfolio-api')->group(function () {
       Route::get('/projects', [ProjectController::class, 'index']);
@@ -373,12 +342,11 @@ Route detail memakai parameter `{project:slug}`, sehingga URL memakai slug
 yang mudah dibaca, bukan id.
 
 #codeblock(
-  breakable: true,
   ```text
-  GET|HEAD  api/categories ................. Api/CategoryController@index
-  GET|HEAD  api/projects .................... Api/ProjectController@index
-  GET|HEAD  api/projects/{project:slug} ...... Api/ProjectController@show
-  GET|HEAD  api/technologies ............. Api/TechnologyController@index
+  GET|HEAD  api/categories ................. Api\CategoryController@index
+  GET|HEAD  api/projects .................... Api\ProjectController@index
+  GET|HEAD  api/projects/{project:slug} ...... Api\ProjectController@show
+  GET|HEAD  api/technologies ............. Api\TechnologyController@index
   ```,
   file: "terminal",
 )
@@ -392,7 +360,6 @@ tautan pagination pada `links` harus membawa `search`, `category`,
 `technology`, `sort`, dan `per_page`, bukan hanya nomor halaman.
 
 #codeblock(
-  breakable: true,
   ```php
   public function index(Request $request): AnonymousResourceCollection
   {
@@ -405,15 +372,18 @@ tautan pagination pada `links` harus membawa `search`, `category`,
           ->with(['category', 'technologies'])
           ->when(
               $request->filled('search'),
-              fn ($query) => $query->search($request->string('search')->toString()),
+              fn ($query) => $query
+                  ->search($request->string('search')->toString()),
           )
           ->when(
               $request->filled('category'),
-              fn ($query) => $query->categorySlug($request->string('category')->toString()),
+              fn ($query) => $query
+                  ->categorySlug($request->string('category')->toString()),
           )
           ->when(
               $request->filled('technology'),
-              fn ($query) => $query->technologySlug($request->string('technology')->toString()),
+              fn ($query) => $query
+                  ->technologySlug($request->string('technology')->toString()),
           )
           ->sorted($sort)
           ->paginate($perPage)
@@ -431,7 +401,6 @@ mengembalikan 404 meskipun slug ada di database. Pemeriksaan ini menjaga
 konsistensi dengan halaman publik yang juga menyembunyikan draft.
 
 #codeblock(
-  breakable: true,
   ```php
   public function show(Project $project): ProjectResource
   {
@@ -450,7 +419,6 @@ dimuat. `url` menunjuk ke halaman publik proyek, sehingga klien dapat membuka
 detail di browser.
 
 #codeblock(
-  breakable: true,
   ```php
   public function toArray(Request $request): array
   {
@@ -485,7 +453,6 @@ satu proyek, objek `links`, dan objek `meta`. Bentuk ini sama untuk semua
 halaman; yang berubah hanya isi `data` dan URL pada `links`.
 
 #codeblock(
-  breakable: true,
   ```json
   {
       "data": [
@@ -502,7 +469,18 @@ halaman; yang berubah hanya isi `data` dan URL pada `links`.
               "repository_url": "https://github.com/atalariq/ppwl-portfolio",
               "project_url": null
           }
-      ],
+      ]
+  }
+  ```,
+  file: "response.json",
+)
+
+Objek `links` dan `meta` pada respons yang sama membawa tautan pagination
+dan informasi halaman.
+
+#codeblock(
+  ```json
+  {
       "links": {
           "first": "http://127.0.0.1:8000/api/projects?search=portfolio&per_page=9&page=1",
           "last": "http://127.0.0.1:8000/api/projects?search=portfolio&per_page=9&page=1",
@@ -528,7 +506,16 @@ Header respons tetap membawa `X-RateLimit-Limit` dan `X-RateLimit-Remaining`
 karena middleware throttle berjalan sebelum controller.
 
 #codeblock(
-  breakable: true,
+  ```bash
+  curl -sD - -o /dev/null \
+    -H 'Accept: application/json' \
+    http://127.0.0.1:8000/api/projects/tidak-ada \
+    | grep -iE 'HTTP/|Content-Type|X-RateLimit'
+  ```,
+  file: "terminal",
+)
+
+#codeblock(
   ```text
   HTTP/1.1 404 Not Found
   Content-Type: application/json
@@ -542,7 +529,7 @@ karena middleware throttle berjalan sebelum controller.
 
 Endpoint `/api/projects` menerima parameter yang sama dengan halaman publik.
 `search` mencocokkan judul, ringkasan, dan deskripsi; `category` dan
-`technology` memakai slug relasi; `sort` menerima `oldest`, `title`, atau
+`technology` memakai slug relasi; `sort` menerima `newest`, `oldest`, `title`, atau
 `project_date`; `per_page` dibatasi ke 9, 18, atau 27. Pembatasan ini mencegah
 klien meminta seluruh tabel sekaligus.
 
@@ -553,7 +540,7 @@ klien meminta seluruh tabel sekaligus.
   [`search`], [Teks bebas], [Mencocokkan judul, ringkasan, deskripsi],
   [`category`], [Slug kategori], [Membatasi lewat relasi kategori],
   [`technology`], [Slug teknologi], [Membatasi lewat relasi teknologi],
-  [`sort`], [`oldest`, `title`, `project_date`], [Menentukan urutan hasil],
+  [`sort`], [`newest`, `oldest`, `title`, `project_date`], [Menentukan urutan hasil],
   [`per_page`], [`9`, `18`, `27`], [Ukuran halaman; nilai lain kembali ke 9],
   align: (left, left, left),
   size: 9pt,
@@ -573,7 +560,6 @@ pada API sesuai dengan jumlah proyek yang benar-benar terlihat publik.
 Endpoint teknologi memakai pola yang sama.
 
 #codeblock(
-  breakable: true,
   ```php
   $categories = Category::query()
       ->withCount(['projects' => fn ($query) => $query->published()])
@@ -585,13 +571,15 @@ Endpoint teknologi memakai pola yang sama.
   file: "app/Http/Controllers/Api/CategoryController.php",
 )
 
+Kutipan berikut menampilkan dua kategori pertama dari lima kategori yang
+dikembalikan endpoint; respons penuh diurutkan berdasarkan nama.
+
 #codeblock(
-  breakable: true,
   ```json
   {
       "data": [
-          {"id": 5, "name": "Web", "slug": "web", "projects_count": 7},
-          {"id": 2, "name": "API", "slug": "api", "projects_count": 1}
+          {"id": 2, "name": "API", "slug": "api", "projects_count": 1},
+          {"id": 5, "name": "Web", "slug": "web", "projects_count": 7}
       ]
   }
   ```,
@@ -607,7 +595,6 @@ Keduanya memakai cache `database`, jadi counter tidak hilang saat request
 selesai.
 
 #codeblock(
-  breakable: true,
   ```php
   public function boot(): void
   {
@@ -631,7 +618,6 @@ Hasilnya 60 respons 200 dan satu respons 429. Request ke-61 juga membawa
 `X-RateLimit-Reset` berupa timestamp.
 
 #codeblock(
-  breakable: true,
   ```bash
   for i in $(seq 1 61); do
     curl -s -o /dev/null -w "%{http_code}\n" \
@@ -642,7 +628,6 @@ Hasilnya 60 respons 200 dan satu respons 429. Request ke-61 juga membawa
 )
 
 #codeblock(
-  breakable: true,
   ```text
        60 200
         1 429
@@ -651,7 +636,16 @@ Hasilnya 60 respons 200 dan satu respons 429. Request ke-61 juga membawa
 )
 
 #codeblock(
-  breakable: true,
+  ```bash
+  curl -sD - -o /dev/null \
+    -H 'Accept: application/json' \
+    http://127.0.0.1:8000/api/projects \
+    | grep -iE 'HTTP/|X-RateLimit|Retry-After'
+  ```,
+  file: "terminal",
+)
+
+#codeblock(
   ```text
   HTTP/1.1 429 Too Many Requests
   X-RateLimit-Limit: 60
@@ -671,7 +665,6 @@ terlalu pendek; pesan yang valid disimpan ke `contact_messages` dengan
 `is_read = false`.
 
 #codeblock(
-  breakable: true,
   ```php
   public function store(Request $request): RedirectResponse
   {
@@ -701,12 +694,11 @@ terlalu pendek; pesan yang valid disimpan ke `contact_messages` dengan
 )
 
 Pengujian contact mengirim tiga pesan valid lalu pesan keempat. Tiga pesan
-pertama tersimpan dan diarahkan kembali ke form; pesan keempat dijawab 429.
+pertama tersimpan dan direspons dengan redirect; pesan keempat dijawab 429.
 Jumlah baris di `contact_messages` tetap tiga, sehingga throttle bekerja
 sebelum controller sempat menyimpan data.
 
 #codeblock(
-  breakable: true,
   ```text
   ✓ contact form is public
   ✓ a valid message is stored
@@ -725,7 +717,6 @@ sebelum halaman dirender, sehingga status pada daftar berubah dari “Belum
 dibaca” menjadi “Sudah dibaca”.
 
 #codeblock(
-  breakable: true,
   ```php
   public function show(ContactMessage $contactMessage): View
   {
@@ -746,7 +737,7 @@ dibaca” menjadi “Sudah dibaca”.
 
 #fig(
   image("assets/admin-message-detail.png", width: 82%),
-  caption: [Detail pesan; status berubah menjadi sudah dibaca.],
+  caption: [Detail pesan pada panel admin.],
 )
 
 Dashboard menambahkan dua kartu: jumlah seluruh pesan dan jumlah pesan yang
@@ -754,7 +745,6 @@ belum dibaca. Keduanya dihitung dari model `ContactMessage`; kartu unread
 memakai scope `unread()` yang membungkus `where('is_read', false)`.
 
 #codeblock(
-  breakable: true,
   ```php
   'totalMessages' => ContactMessage::count(),
   'unreadMessages' => ContactMessage::unread()->count(),
@@ -763,7 +753,7 @@ memakai scope `unread()` yang membungkus `where('is_read', false)`.
 )
 
 #fig(
-  image("assets/admin-dashboard.png", width: 72%),
+  image("assets/admin-dashboard.png", width: 70%),
   caption: [Dashboard dengan kartu Messages dan Unread messages.],
 )
 
@@ -776,7 +766,6 @@ request ke-61 yang harus 429; pengujian juga memeriksa header
 `X-RateLimit-Limit` dan `Retry-After`.
 
 #codeblock(
-  breakable: true,
   ```text
   Tests:    100 passed (431 assertions)
   Duration: 4.89s
@@ -799,15 +788,10 @@ request ke-61 yang harus 429; pengujian juga memeriksa header
 
 == Adaptasi terhadap kondisi proyek
 
-Proyek memakai Laravel 13.32.0 dan sudah memiliki tabel `contacts` untuk link
-kontak pada halaman About. Karena itu pesan contact disimpan di
-`contact_messages`, sedangkan tabel `contacts` tidak diubah. Perbedaan ini
-menjaga data lama tetap valid dan menghindari migrasi yang merusak halaman
-About.
-
-Route admin mengikuti konvensi aplikasi. Seluruh panel memakai prefix
-`/admin`, sehingga route pesan adalah `/admin/messages`. Daftar pesan, detail,
-status baca, dan perlindungan admin tetap sama.
+Proyek sudah memiliki tabel `contacts`; pesan contact disimpan di
+`contact_messages` agar data lama tetap valid tanpa migrasi. Route admin
+memakai prefix `/admin`, sehingga route pesan adalah `/admin/messages` dengan
+daftar, detail, status baca, dan perlindungan admin yang sama.
 
 #pagebreak()
 
