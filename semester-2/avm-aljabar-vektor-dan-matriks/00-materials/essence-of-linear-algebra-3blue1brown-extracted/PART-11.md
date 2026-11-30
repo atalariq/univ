@@ -1757,4 +1757,4 @@ Pada Part 12, kita akan buat **grand summary** dan peta hubungan antar-konsep.
 ---
 
 **Navigasi:**
-← [Part 10: Eigenvector dan Eigenvalue, Arah Spesial yang Tidak Berubah](part-10.md) | [Part 12: Peta Besar Linear Algebra](part-12.md) →
+← [Part 10: Eigenvector dan Eigenvalue, Arah Spesial yang Tidak Berubah](PART-10.md) | [Part 12: Peta Besar Linear Algebra](PART-12.md) →

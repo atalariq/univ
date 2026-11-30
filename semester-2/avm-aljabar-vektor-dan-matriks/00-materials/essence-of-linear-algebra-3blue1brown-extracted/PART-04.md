@@ -1398,4 +1398,4 @@ Dan dari situ kita akan paham kenapa determinan nol berarti ruang “runtuh”.
 ---
 
 **Navigasi:**
-← [Part 3: Matriks sebagai Transformasi Linear](part-03.md) | [Part 5: Determinan sebagai Perubahan Luas](part-05.md) →
+← [Part 3: Matriks sebagai Transformasi Linear](PART-03.md) | [Part 5: Determinan sebagai Perubahan Luas](PART-05.md) →

@@ -1384,4 +1384,4 @@ Poin besarnya nanti:
 ---
 
 **Navigasi:**
-← [Part 7: Span, Column Space, dan Null Space](part-07.md) | [Part 9: Change of Basis, Ketika Koordinat Bergantung pada Sudut Pandang](part-09.md) →
+← [Part 7: Span, Column Space, dan Null Space](PART-07.md) | [Part 9: Change of Basis, Ketika Koordinat Bergantung pada Sudut Pandang](PART-09.md) →

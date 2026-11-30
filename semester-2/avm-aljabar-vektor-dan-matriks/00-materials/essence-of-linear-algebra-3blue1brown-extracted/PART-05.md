@@ -1256,4 +1256,4 @@ Dari sini konsep sistem persamaan linear juga akan mulai terasa jauh lebih masuk
 ---
 
 **Navigasi:**
-← [Part 4: Perkalian Matriks sebagai Komposisi Transformasi](part-04.md) | [Part 6: Invers Matriks sebagai Tombol Undo](part-06.md) →
+← [Part 4: Perkalian Matriks sebagai Komposisi Transformasi](PART-04.md) | [Part 6: Invers Matriks sebagai Tombol Undo](PART-06.md) →

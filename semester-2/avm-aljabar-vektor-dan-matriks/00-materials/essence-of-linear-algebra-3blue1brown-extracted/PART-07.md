@@ -2076,4 +2076,4 @@ Ini bagian penting sebelum masuk ke perubahan basis dan eigenvector.
 ---
 
 **Navigasi:**
-← [Part 6: Invers Matriks sebagai Tombol Undo](part-06.md) | [Part 8: Rank, Dimensi dari Output yang Mungkin](part-08.md) →
+← [Part 6: Invers Matriks sebagai Tombol Undo](PART-06.md) | [Part 8: Rank, Dimensi dari Output yang Mungkin](PART-08.md) →

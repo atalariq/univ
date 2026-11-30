@@ -8,7 +8,7 @@ Praktikum pemrograman web sisi klien dan server dasar, dari HTML, link, frame,
 table, form, stylesheet, layout responsive, Bootstrap, desain website, JavaScript,
 PHP, sampai CRUD PHP dan penyerahan repo. Tiap folder pertemuan menyimpan modul
 atau slides dari dosen, kode latihan di `src/` atau `exercises/`, lembar tugas
-`task.md`, dan laporan praktikum berbasis Typst (`report.typ`).
+`TASK.md`, dan laporan praktikum berbasis Typst (`report.typ`).
 
 Folder `00-materials/` menyimpan modul kuliah bab 1 sampai 14 dalam bentuk asli
 dari dosen, ditambah dua modul tambahan CRUD PHP. Penomoran bab tidak sama dengan

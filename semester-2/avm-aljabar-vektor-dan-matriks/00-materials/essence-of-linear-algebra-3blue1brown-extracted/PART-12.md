@@ -2120,4 +2120,4 @@ Itulah essence dari linear algebra.
 ---
 
 **Navigasi:**
-← [Part 11: Abstract Vector Space, Saat Fungsi dan Polinomial Menjadi Vektor](part-11.md)
+← [Part 11: Abstract Vector Space, Saat Fungsi dan Polinomial Menjadi Vektor](PART-11.md)
