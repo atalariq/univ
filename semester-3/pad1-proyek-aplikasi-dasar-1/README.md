@@ -14,6 +14,15 @@ repo proyek terpisah, `citra-productions`, karena dokumen itu dipakai saat
 membangun aplikasi, bukan saat menulis laporan. Yang tersimpan di sini adalah
 catatan perjalanan pengerjaannya.
 
+## Artefak
+
+- `NOTES.md`: traceback proyek per pekan, dari weekly report, riwayat commit,
+  dan artefak di repo proyek. Setiap klaim diberi status bukti.
+- `PM-PLAYBOOK.md`: praktik kerja PM yang bisa dipakai di PAD2, mulai dari
+  perencanaan man-days, budgeting, ritme mingguan, risk log, UAT, sampai
+  release checklist.
+- `summary.typ`: retrospektif proyek versi ringkas. Hasil PDF tidak di-commit.
+
 ## Pekan
 
 | Nomor | Topik | Status | Tanggal |
@@ -34,6 +43,6 @@ Keduanya materi pihak ketiga atau bahan pribadi, jadi tidak ikut masuk repo.
 
 ## Status
 
-Dua entri log sudah ada. Bagian yang belum ditulis adalah pekan-pekan setelah
-Oktober, dan rencananya seluruh entri akan diolah menjadi satu artikel narasi
-tentang perjalanan proyek ini.
+Dua entri log sudah ada, ditambah traceback lengkap dan playbook PM di root
+mata kuliah. Traceback menandai bagian yang hanya punya klaim laporan, bagian
+yang terverifikasi commit, dan bagian yang belum punya bukti repo.
