@@ -11,6 +11,9 @@
 
 ## Naming convention
 
+Aturan yang mengikat ada di `README.md` bagian Konvensi. Bagian di bawah ini
+ringkasan operasional untuk agen.
+
 ### Folders
 
 - **Top-level**: `<abbr>-<full-name-kebab-case>/` (e.g., `pbo-pemrograman-berorientasi-objek/`).
@@ -24,7 +27,8 @@
 
 ### General conventions
 
-- **lowercase** for all names.
+- **lowercase** untuk folder dan berkas non-Markdown. Berkas Markdown memakai
+  basename UPPERCASE dengan suffix lowercase (`NOTES.md`, `NOTES.local.md`).
 - **kebab-case** (hyphens for spaces).
 - **No spaces** in filenames.
 - **No parentheses** — remove `()` from names.
