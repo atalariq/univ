@@ -52,6 +52,11 @@ Isi `00-materials.local/`:
 - `p14-deployment.module.pdf`: modul deployment.
 - `p14-deployment-docker-ci_cd.module.pdf`: modul deployment dengan Docker dan CI/CD.
 
+## Artefak
+
+- `summary.typ`: ringkasan praktikum lintas pertemuan. Hasil PDF dikompilasi
+  secara lokal dan tidak di-commit.
+
 ## Status
 
 Dari 11 pertemuan, semuanya sudah punya catatan.
