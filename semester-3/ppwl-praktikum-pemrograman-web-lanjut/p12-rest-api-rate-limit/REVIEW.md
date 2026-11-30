@@ -1,6 +1,14 @@
 # Review Laporan P12 — REST API dan Rate Limiting
 
-**Status: perlu revisi kecil sebelum dikumpulkan.** Ada 11 temuan: 3 wajib, 3 sebaiknya, 5 minor. Sebagian besar isi teknis cocok dengan kode; masalah utamanya ada di urutan perintah reproduksi dan beberapa contoh keluaran yang tidak persis.
+**Status: sudah direvisi 25 November 2026.** Sebelas temuan di bawah sudah ditutup pada `report.typ` dan PDF final; dokumen ini disimpan sebagai catatan review.
+
+## Revisi format 25 November 2026
+
+- Indentasi paper 17pt dan `par-spacing: 0.65em`; paragraf tidak lagi memakai jarak 1,2em.
+- `Lampiran` dipindah sebelum `Daftar Pustaka` (urutan IEEE).
+- Tanggal akses pustaka memakai `url: { value, date }`; entry repo lengkap dengan author, tahun, dan GitHub.
+- Blok JSON respons dipecah dan blok kode memakai jarak eksplisit agar tidak menabrak paragraf.
+- PDF final 18 halaman.
 
 Yang wajib diperbaiki:
 
