@@ -9,6 +9,12 @@
 - Preserve semantic meaning when renaming; ask before ambiguous renames.
 - Preserve third-party/book/reference titles when the original title carries meaning (e.g., ITB Algeo modules, Oracle Academy PDFs).
 
+## Laporan praktikum
+
+- Setiap tugas laprak, laporan, codelab, paper, atau revisi laporan wajib memuat skill `typst-lab-report` lebih dulu dan mengikuti workflow-nya secara otomatis. Sub-skill `codelab`/`paper`, `research`, `writing`, dan `review` dipanggil oleh orchestrator; pengguna tidak perlu memanggilnya manual.
+- Gunakan `lab-report 5.0.0` dan `codelab 2.0.0`: page number polos di tengah, cover paper tanpa nomor, TOC saja, identitas codelab inline, code block Zebraw, diagram fletcher, dan tanpa bagian meta checklist (`Cocokkan kode akhir`, `Ringkasan penugasan`, `Tabel sembilan konsep`, `Batas hasil praktikum`, duplikasi `Lampiran`).
+- Jangan mengubah folder pertemuan lain saat mengerjakan satu laporan; tulis hanya di folder pertemuan yang menjadi scope.
+
 ## Naming convention
 
 Aturan yang mengikat ada di `README.md` bagian Konvensi. Bagian di bawah ini
