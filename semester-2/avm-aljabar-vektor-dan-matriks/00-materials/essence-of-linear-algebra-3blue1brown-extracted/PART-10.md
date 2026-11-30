@@ -2002,4 +2002,4 @@ Ini bagian yang membuat linear algebra terasa jauh lebih luas dari sekadar matri
 ---
 
 **Navigasi:**
-← [Part 9: Change of Basis, Ketika Koordinat Bergantung pada Sudut Pandang](part-09.md) | [Part 11: Abstract Vector Space, Saat Fungsi dan Polinomial Menjadi Vektor](part-11.md) →
+← [Part 9: Change of Basis, Ketika Koordinat Bergantung pada Sudut Pandang](PART-09.md) | [Part 11: Abstract Vector Space, Saat Fungsi dan Polinomial Menjadi Vektor](PART-11.md) →

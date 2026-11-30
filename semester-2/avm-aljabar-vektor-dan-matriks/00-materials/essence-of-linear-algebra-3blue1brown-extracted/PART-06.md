@@ -1642,4 +1642,4 @@ Ini bagian yang mulai terasa seperti linear algebra "beneran", tapi kalau fondas
 ---
 
 **Navigasi:**
-← [Part 5: Determinan sebagai Perubahan Luas](part-05.md) | [Part 7: Span, Column Space, dan Null Space](part-07.md) →
+← [Part 5: Determinan sebagai Perubahan Luas](PART-05.md) | [Part 7: Span, Column Space, dan Null Space](PART-07.md) →

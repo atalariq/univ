@@ -1538,4 +1538,4 @@ Pada Part 10, kita akan membahas eigenvector dan eigenvalue sebagai “arah spes
 ---
 
 **Navigasi:**
-← [Part 8: Rank, Dimensi dari Output yang Mungkin](part-08.md) | [Part 10: Eigenvector dan Eigenvalue, Arah Spesial yang Tidak Berubah](part-10.md) →
+← [Part 8: Rank, Dimensi dari Output yang Mungkin](PART-08.md) | [Part 10: Eigenvector dan Eigenvalue, Arah Spesial yang Tidak Berubah](PART-10.md) →

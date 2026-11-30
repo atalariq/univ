@@ -1596,4 +1596,4 @@ $$
 ---
 
 **Navigasi:**
-← [Part 2: Transformasi Linear, Fungsi yang Mengubah Seluruh Ruang](part-02.md) | [Part 4: Perkalian Matriks sebagai Komposisi Transformasi](part-04.md) →
+← [Part 2: Transformasi Linear, Fungsi yang Mengubah Seluruh Ruang](PART-02.md) | [Part 4: Perkalian Matriks sebagai Komposisi Transformasi](PART-04.md) →
