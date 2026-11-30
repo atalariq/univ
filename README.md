@@ -61,11 +61,23 @@ menemukan berkasnya di mesin saya.
 
 ## Konvensi
 
-- Nama berkas dan folder memakai huruf kecil dan tanda hubung.
-- Berkas pribadi atau materi pihak ketiga diberi akhiran `.local` sebelum
-  ekstensi, dan sudah diabaikan git.
-- Laporan ditulis dengan Typst. Berkas sumbernya masuk repo, hasil PDF-nya
+Aturan nama yang dipakai di repo ini:
+
+- **Folder** memakai huruf kecil dan tanda hubung. Folder pertemuan memakai
+  `pNN-<topik>` dengan nomor dua digit.
+- **Berkas Markdown** memakai basename huruf besar, sedangkan suffix tetap
+  huruf kecil: `README.md`, `NOTES.md`, `NOTES.local.md`, `CRITIQUE.draft.md`.
+- **Berkas selain Markdown** memakai huruf kecil: `quickref.typ`,
+  `summary.typ`, `module.local.pdf`.
+- **Materi pihak ketiga** boleh mempertahankan judul aslinya, termasuk spasi
+  dan kapitalisasi, supaya masih bisa dicocokkan dengan sumbernya.
+- **Berkas pribadi** diberi akhiran `.local` sebelum ekstensi dan sudah
+  diabaikan git. Suffix `.local` selalu huruf kecil.
+- **Laporan** ditulis dengan Typst. Berkas sumbernya masuk repo, hasil PDF-nya
   tidak.
+- **Commit** memakai scope mata kuliah, misalnya `docs(adpl): ...` atau
+  `docs(ppwl): ...`. Satu commit berisi satu mata kuliah, kecuali perubahannya
+  benar-benar lintas repo.
 - Berkas di atas 2 MB, PDF, dokumen office, arsip, dan video ditolak oleh
   pemeriksaan sebelum commit.
 
