@@ -2,6 +2,8 @@
 
 Folder `mmpl-metode-dan-model-pengembangan-perangkat-lunak`, semester 3.
 
+Catatan lengkap ada di [`NOTES.md`](NOTES.md), referensi kerja di [`quickref.typ`](quickref.typ), dan ringkasan hafalan di [`cheatsheet.typ`](cheatsheet.typ).
+
 ## Overview
 
 Mata kuliah ini membahas cara membangun perangkat lunak secara terstruktur, dari proses pengembangan dan model sekuensial klasik sampai metodologi iteratif dan kerangka kerja Agile. Catatan pertemuan 2 memakai kerangka software engineering layers (quality focus, process, methods, tools) lalu menurunkan software process menjadi specification, design and implementation, dan seterusnya.
@@ -19,6 +21,10 @@ Folder p13 memuat berkas pendukung per framework (`CRYSTAL-METHOD.md`, `DSDM.md`
 | 3 | Waterfall model | catatan | 2026-09-07 iirc |
 | 6 | Incremental, iterative, dan spiral | catatan | 2026-11-24 iirc |
 | 7 | RAD dan Agile | catatan | 2026-11-24 iirc |
+| 8 | Agile methodology | catatan | - |
+| 9 | Introduction to Scrum | catatan | - |
+| 10 | Tugas eksplorasi Scrum | tugas | - |
+| 11 | Scrum framework 2 | catatan | - |
 | 12 | Other agile frameworks | catatan | 2026-11-24 iirc |
 | 13 | Other agile frameworks: tugas dan kuis | catatan | 2026-11-22 iirc |
 
@@ -32,5 +38,5 @@ Folder p13 memuat berkas pendukung per framework (`CRYSTAL-METHOD.md`, `DSDM.md`
 
 ## Status
 
-Dari 7 pertemuan, 6 sudah punya catatan, 0 masih berupa stub, dan 1 baru berisi materi. Materi sepanjang semester ada di `00-materials/`, 5 berkas.
+Dari 11 pertemuan, 10 sudah punya catatan dan 1 berisi tugas eksplorasi. Materi sepanjang semester ada di `00-materials/`, 5 berkas.
 
