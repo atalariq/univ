@@ -20,6 +20,14 @@ Buku PMBOK Guide edisi ke-7 tahun 2021 tersimpan di `00-materials/` sebagai ruju
 
 - `Project-Management-Institute-A-Guide-to-the-Project-Management-Body-of-Knowledge-PMBOK-R-Guide-PMBOK®️-Guide-Project-Management-Institute-2021.local.pdf`
 
+## Artefak
+
+- `NOTES.md`: rangkuman kuliah lintas pertemuan.
+- `quickref.typ`: referensi cepat untuk istilah dan proses PMBOK.
+- `cheatsheet.typ`: ringkasan satu halaman untuk review.
+
+Ketiga berkas Typst dikompilasi ke PDF secara lokal; PDF tidak di-commit.
+
 ## Status
 
 Dari 3 pertemuan, semuanya sudah punya catatan. Materi sepanjang semester ada di `00-materials/`, 1 berkas.
