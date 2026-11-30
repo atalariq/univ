@@ -1,155 +1,367 @@
-package com.example.notes.ui
+package com.example.notes
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.notes.data.Note
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.notes.ui.theme.NotesTheme
+import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun NotesScreen(viewModel: NoteViewModel) {
-    val notes by viewModel.notes.collectAsState()
-    var editing by remember { mutableStateOf<Note?>(null) }
-    var showForm by remember { mutableStateOf(false) }
-    var pendingDelete by remember { mutableStateOf<Note?>(null) }
+fun NotesScreen(
+    modifier: Modifier = Modifier,
+    vm: NotesViewModel = viewModel()
+) {
+    val notes by vm.notes.collectAsState()
+    var inputTitle by rememberSaveable { mutableStateOf("") }
+    var inputNote by rememberSaveable { mutableStateOf("") }
+    var editingId by rememberSaveable { mutableStateOf<Long?>(null) }
+    var editingTitle by rememberSaveable { mutableStateOf("") }
+    var editingNote by rememberSaveable { mutableStateOf("") }
+    var noteToDelete by remember { mutableStateOf<Note?>(null) }
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val focusManager = LocalFocusManager.current
 
-    Scaffold(
-        topBar = { TopAppBar(title = { Text("Catatan") }) },
-        floatingActionButton = {
-            FloatingActionButton(onClick = {
-                editing = null
-                showForm = true
-            }) { Text("+") }
-        },
-    ) { inner ->
-        if (notes.isEmpty()) {
-            Column(
-                modifier = Modifier.fillMaxSize().padding(inner),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-            ) {
-                Text("Belum ada catatan", style = MaterialTheme.typography.bodyLarge)
-            }
-        } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize().padding(inner),
-                contentPadding = PaddingValues(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                items(notes, key = { it.id }) { note ->
-                    Card(modifier = Modifier.fillMaxWidth()) {
-                        Column(modifier = Modifier.padding(16.dp)) {
-                            Text(note.title, style = MaterialTheme.typography.titleMedium)
-                            Text(note.note, style = MaterialTheme.typography.bodyMedium)
-                            Row(
-                                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                                horizontalArrangement = Arrangement.End,
-                            ) {
-                                TextButton(onClick = {
-                                    editing = note
-                                    showForm = true
-                                }) { Text("Edit") }
-                                TextButton(onClick = { pendingDelete = note }) { Text("Hapus") }
+    val pendingDelete = noteToDelete
+    if (pendingDelete != null) {
+        AlertDialog(
+            onDismissRequest = { noteToDelete = null },
+            title = { Text("Hapus catatan?") },
+            text = { Text("Catatan \"${pendingDelete.title}\" akan dihapus.") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        noteToDelete = null
+                        vm.deleteNote(pendingDelete)
+                        scope.launch {
+                            val result = snackbarHostState.showSnackbar(
+                                message = "Catatan dihapus",
+                                actionLabel = "Urungkan",
+                                withDismissAction = true,
+                                duration = SnackbarDuration.Long
+                            )
+                            if (result == SnackbarResult.ActionPerformed) {
+                                vm.restoreNote(pendingDelete)
                             }
                         }
+                    }
+                ) {
+                    Text("Hapus")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { noteToDelete = null }) {
+                    Text("Batal")
+                }
+            }
+        )
+    }
+
+    Scaffold(
+        modifier = modifier.fillMaxSize(),
+        snackbarHost = { SnackbarHost(snackbarHostState) }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .imePadding()
+                .padding(16.dp)
+        ) {
+            Text(
+                text = "Catatan Saya",
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(Modifier.height(12.dp))
+
+            NoteInputForm(
+                title = inputTitle,
+                note = inputNote,
+                onTitleChange = { inputTitle = it },
+                onNoteChange = { inputNote = it },
+                onAdd = {
+                    vm.addNote(inputTitle, inputNote)
+                    inputTitle = ""
+                    inputNote = ""
+                    focusManager.clearFocus()
+                }
+            )
+
+            Text(
+                text = "Jumlah catatan: ${notes.size}",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(vertical = 8.dp)
+            )
+
+            if (notes.isEmpty()) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "Belum ada catatan",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            } else {
+                LazyColumn(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                ) {
+                    items(notes, key = { it.id }) { note ->
+                        if (editingId == note.id) {
+                            NoteItemEditing(
+                                title = editingTitle,
+                                note = editingNote,
+                                onTitleChange = { editingTitle = it },
+                                onNoteChange = { editingNote = it },
+                                onSave = {
+                                    vm.updateNote(note, editingTitle, editingNote)
+                                    editingId = null
+                                    focusManager.clearFocus()
+                                },
+                                onCancel = {
+                                    editingId = null
+                                    focusManager.clearFocus()
+                                }
+                            )
+                        } else {
+                            NoteItem(
+                                note = note,
+                                onEdit = {
+                                    editingId = note.id
+                                    editingTitle = note.title
+                                    editingNote = note.note
+                                },
+                                onDelete = { noteToDelete = note }
+                            )
+                        }
+                        HorizontalDivider()
                     }
                 }
             }
         }
     }
+}
 
-    if (showForm) {
-        NoteFormDialog(
-            initial = editing,
-            onDismiss = { showForm = false },
-            onSave = { title, body ->
-                viewModel.save(editing, title, body)
-                showForm = false
-            },
+@Composable
+private fun NoteInputForm(
+    title: String,
+    note: String,
+    onTitleChange: (String) -> Unit,
+    onNoteChange: (String) -> Unit,
+    onAdd: () -> Unit
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(
+            value = title,
+            onValueChange = onTitleChange,
+            label = { Text("Judul") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
         )
-    }
-
-    pendingDelete?.let { note ->
-        AlertDialog(
-            onDismissRequest = { pendingDelete = null },
-            title = { Text("Hapus catatan?") },
-            text = { Text("Catatan \"${note.title}\" akan dihapus.") },
-            confirmButton = {
-                Button(onClick = {
-                    viewModel.delete(note)
-                    pendingDelete = null
-                }) { Text("Hapus") }
-            },
-            dismissButton = {
-                TextButton(onClick = { pendingDelete = null }) { Text("Batal") }
-            },
+        OutlinedTextField(
+            value = note,
+            onValueChange = onNoteChange,
+            label = { Text("Isi catatan") },
+            minLines = 2,
+            maxLines = 4,
+            modifier = Modifier.fillMaxWidth()
         )
+        Button(
+            onClick = onAdd,
+            enabled = title.isNotBlank(),
+            modifier = Modifier.align(Alignment.End)
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_add),
+                contentDescription = null,
+                modifier = Modifier.size(ButtonDefaults.IconSize)
+            )
+            Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+            Text("Tambah")
+        }
     }
 }
 
 @Composable
-private fun NoteFormDialog(
-    initial: Note?,
-    onDismiss: () -> Unit,
-    onSave: (title: String, note: String) -> Unit,
+fun NoteItem(
+    note: Note,
+    onEdit: () -> Unit = {},
+    onDelete: () -> Unit = {}
 ) {
-    var title by remember(initial) { mutableStateOf(initial?.title.orEmpty()) }
-    var body by remember(initial) { mutableStateOf(initial?.note.orEmpty()) }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(if (initial == null) "Tambah catatan" else "Edit catatan") },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    value = title,
-                    onValueChange = { title = it },
-                    label = { Text("Title") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                OutlinedTextField(
-                    value = body,
-                    onValueChange = { body = it },
-                    label = { Text("Note") },
-                    modifier = Modifier.fillMaxWidth(),
+    ListItem(
+        overlineContent = {
+            Text(
+                text = "ID: ${note.id}",
+                style = MaterialTheme.typography.labelSmall
+            )
+        },
+        headlineContent = {
+            Text(
+                text = note.title,
+                fontWeight = FontWeight.SemiBold
+            )
+        },
+        supportingContent = if (note.note.isBlank()) {
+            null
+        } else {
+            {
+                Text(
+                    text = note.note,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         },
-        confirmButton = {
-            Button(
-                enabled = title.isNotBlank() && body.isNotBlank(),
-                onClick = { onSave(title.trim(), body.trim()) },
-            ) { Text("Simpan") }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Batal") }
-        },
+        trailingContent = {
+            Row {
+                IconButton(onClick = onEdit) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_edit),
+                        contentDescription = "Edit",
+                        tint = Color(0xFF2196F3)
+                    )
+                }
+                IconButton(onClick = onDelete) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_delete),
+                        contentDescription = "Hapus",
+                        tint = Color(0xFFF44336)
+                    )
+                }
+            }
+        }
     )
+}
+
+@Composable
+fun NoteItemEditing(
+    title: String,
+    note: String,
+    onTitleChange: (String) -> Unit,
+    onNoteChange: (String) -> Unit,
+    onSave: () -> Unit,
+    onCancel: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        OutlinedTextField(
+            value = title,
+            onValueChange = onTitleChange,
+            label = { Text("Judul") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+        OutlinedTextField(
+            value = note,
+            onValueChange = onNoteChange,
+            label = { Text("Isi catatan") },
+            minLines = 2,
+            maxLines = 4,
+            modifier = Modifier.fillMaxWidth()
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.End
+        ) {
+            IconButton(onClick = onSave, enabled = title.isNotBlank()) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_check),
+                    contentDescription = "Simpan",
+                    tint = Color(0xFF4CAF50)
+                )
+            }
+            IconButton(onClick = onCancel) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_close),
+                    contentDescription = "Batal"
+                )
+            }
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun NoteItemPreview() {
+    NotesTheme {
+        NoteItem(
+            note = Note(
+                id = 1,
+                title = "Belajar Room Database",
+                note = "Membuat entity, DAO, dan database."
+            )
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun NoteItemEditingPreview() {
+    NotesTheme {
+        NoteItemEditing(
+            title = "Belajar Room Database",
+            note = "Membuat entity, DAO, dan database.",
+            onTitleChange = {},
+            onNoteChange = {},
+            onSave = {},
+            onCancel = {}
+        )
+    }
 }
