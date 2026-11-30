@@ -1,6 +1,6 @@
 # Pertemuan 12: REST API dan Rate Limit
 
-Modul membuka dengan pemetaan method dan status code yang dipakai API: GET untuk mengambil data, POST untuk membuat data, serta kode 200, 404, 422, dan 429 (hlm. 3). Laravel 12 tidak menyertakan `routes/api.php` secara default, sehingga `php artisan install:api` harus dijalankan lebih dulu; setelah itu berkas route didaftarkan pada `withRouting()` di `bootstrap/app.php` (hlm. 4-5). Supaya galat di jalur `/api/*` selalu berbentuk JSON, modul menambahkan `shouldRenderJsonWhen()` pada konfigurasi exception (hlm. 6).
+Modul membuka dengan pemetaan method dan status code yang dipakai API: GET untuk mengambil data, POST untuk membuat data, serta kode 200, 404, 422, dan 429 (hlm. 3). Laravel 13 tidak menyertakan `routes/api.php` secara default, sehingga `php artisan install:api` harus dijalankan lebih dulu; setelah itu berkas route didaftarkan pada `withRouting()` di `bootstrap/app.php` (hlm. 4-5). Supaya galat di jalur `/api/*` selalu berbentuk JSON, modul menambahkan `shouldRenderJsonWhen()` pada konfigurasi exception (hlm. 6).
 
 Rate limiting dijelaskan sebagai pembatas jumlah request per client dalam rentang waktu tertentu, misalnya 60 request per menit untuk API dan 3 pesan per menit untuk form kontak. Tanpa batas, bot dapat membanjiri form, mengambil seluruh isi API, atau menebak password (hlm. 7). Hitungan disimpan di cache dengan key berupa IP untuk tamu atau user id untuk pengguna login, dan bila melewati batas server menjawab 429 beserta header `Retry-After` (hlm. 8-9). Pemasangannya bisa memakai angka langsung seperti `throttle:60,1` atau named limiter yang didefinisikan lewat `RateLimiter::for()` di `AppServiceProvider` (hlm. 10-11).
 
@@ -10,7 +10,7 @@ Laporan praktikum lengkap untuk pertemuan ini ada di `report.typ` beserta `repor
 
 ## Poin kunci
 
-- Laravel 12 butuh `php artisan install:api` sebelum `routes/api.php` dipakai (hlm. 4-5).
+- Laravel 13 butuh `php artisan install:api` sebelum `routes/api.php` dipakai (hlm. 4-5).
 - `shouldRenderJsonWhen()` membuat galat `/api/*` selalu JSON (hlm. 6).
 - Rate limit menghitung per IP atau user id dan menyimpan hitungan di cache (hlm. 8).
 - Melewati batas menghasilkan 429 dengan `Retry-After` dan `X-RateLimit-Reset` (hlm. 9).
