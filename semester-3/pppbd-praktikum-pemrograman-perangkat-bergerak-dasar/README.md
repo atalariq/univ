@@ -27,6 +27,11 @@ Tidak ada folder `00-materials` karena materi dosen semester ini disimpan sebaga
 
 Belum ada folder `00-materials`. Modul dari dosen disimpan di folder pertemuan masing-masing sebagai `module.local.pdf`, ditambah `slides.local.pdf` di p11 dan dua modul layout 2025 di p03.
 
+## Artefak
+
+- `summary.typ`: ringkasan praktikum lintas pertemuan. Hasil PDF dikompilasi
+  secara lokal dan tidak di-commit.
+
 ## Status
 
 Dari delapan folder pertemuan, empat sudah punya catatan (p03, p04, p06, p08) dan empat masih stub (p09 sampai p12). Catatan p08 bernama `notes.md` dan isinya tentang penyusunan laporan, bukan rangkuman materi. Nomor 1, 2, 5, dan 7 tidak punya folder maupun materi, jadi nomornya dilewati.
