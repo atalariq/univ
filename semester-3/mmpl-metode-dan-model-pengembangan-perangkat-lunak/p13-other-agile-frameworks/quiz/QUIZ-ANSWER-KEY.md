@@ -1,6 +1,6 @@
 # Kunci Jawaban Post-Test FDD
 
-Soal dan kunci ini diturunkan dari `fdd-expert-brief.md`. Rujukan bagian memakai judul bagian di brief tersebut.
+Soal dan kunci ini diturunkan dari `FDD-EXPERT-BRIEF.md`. Rujukan bagian memakai judul bagian di brief tersebut.
 
 | No | Jawaban benar | Alasan | Bagian brief |
 | --- | --- | --- | --- |

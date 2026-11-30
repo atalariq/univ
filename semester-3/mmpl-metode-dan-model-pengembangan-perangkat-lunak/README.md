@@ -8,7 +8,7 @@ Mata kuliah ini membahas cara membangun perangkat lunak secara terstruktur, dari
 
 Setelah fondasi proses, urutan materi berjalan ke model Waterfall, incremental dan iterative, Spiral, RAD, lalu Agile Manifesto beserta framework turunannya. Pertemuan 7 memuat RAD (James Martin, 1991) lengkap dengan fase dan pendekatannya, kemudian Agile Manifesto dengan empat values dan dua belas principles. Pertemuan 12 merangkum lima framework Agile (Crystal, DSDM, FDD, Nexus, SAFe) dalam catatan bertopik plus tabel perbandingan lintas framework.
 
-Folder p13 memuat berkas pendukung per framework (`crystal-method.md`, `dsdm.md`, `fdd-expert-brief.md`, `fdd-suplemen.md`, `nexus.md`, `safe.md`), rekaman masukan expert brief, tugas kelompok berisi lima studi kasus, dan kuis Kahoot. Folder p03 menyimpan dua paper Waterfall dan laporan Typst tugas pengganti kuliah minggu ke-3. Folder `00-materials/` berisi lima slide dosen yang dipakai sepanjang semester.
+Folder p13 memuat berkas pendukung per framework (`CRYSTAL-METHOD.md`, `DSDM.md`, `FDD-EXPERT-BRIEF.md`, `FDD-SUPLEMEN.md`, `NEXUS.md`, `SAFE.md`), rekaman masukan expert brief, tugas kelompok berisi lima studi kasus, dan kuis Kahoot. Folder p03 menyimpan dua paper Waterfall dan laporan Typst tugas pengganti kuliah minggu ke-3. Folder `00-materials/` berisi lima slide dosen yang dipakai sepanjang semester.
 
 ## Pertemuan
 

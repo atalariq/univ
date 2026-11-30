@@ -8,7 +8,7 @@ Mata kuliah ini membahas keputusan arsitektur pada level sistem. Catatan pertemu
 
 Pertemuan 7 dipakai untuk UTS. Pertemuan 8 sampai 11 berisi group assessment: delapan deck produk nyata dinilai, yaitu KAI, GitLab, Steam, Halodoc, Wikipedia, WordPress, Moodle, dan Traveloka. Pertemuan 12 membandingkan monolith, modular monolith, service-based, dan microservices, sedangkan pertemuan 13 membahas event-driven architecture.
 
-Materi berasal dari dua kumpulan deck di `00-materials/`: catatan kuliah CSSE6400 dari University of Queensland dan deck dosen `arpl-p1` sampai `arpl-p6`. Ringkasan lintas pertemuan ada di `architecture-quickref.md` pada level mata kuliah.
+Materi berasal dari dua kumpulan deck di `00-materials/`: catatan kuliah CSSE6400 dari University of Queensland dan deck dosen `arpl-p1` sampai `arpl-p6`. Ringkasan lintas pertemuan ada di `ARCHITECTURE-QUICKREF.md` pada level mata kuliah.
 
 ## Pertemuan
 

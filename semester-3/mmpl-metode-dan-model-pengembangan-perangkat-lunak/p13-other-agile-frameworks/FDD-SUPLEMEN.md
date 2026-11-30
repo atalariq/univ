@@ -1,6 +1,6 @@
 # Suplemen: tiga pertanyaan yang belum terjawab
 
-Tiga pertanyaan lanjutan dari [fdd-expert-brief.md](fdd-expert-brief.md): seberapa kecil sebuah fitur, mengapa strukturnya hierarkis, dan seperti apa praktiknya.
+Tiga pertanyaan lanjutan dari [FDD-EXPERT-BRIEF.md](FDD-EXPERT-BRIEF.md): seberapa kecil sebuah fitur, mengapa strukturnya hierarkis, dan seperti apa praktiknya.
 
 ## Seberapa kecil sebuah fitur
 

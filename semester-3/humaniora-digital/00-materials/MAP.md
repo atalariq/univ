@@ -2,7 +2,7 @@
 
 ## Pengantar Literasi Digital
 
-> [Literasi Digital](./literasi-digital.md)
+> [Literasi Digital](./LITERASI-DIGITAL.md)
 
 - Dasar dan Konsep Literasi Digital
 - Dasar Penyaringan Informasi Digital
