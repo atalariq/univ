@@ -27,6 +27,14 @@ Folder p09 berisi tugas validasi kebutuhan berupa studi kasus dan draft laporan.
 - `Microsoft.Software.Requirements.3rd.Edition.0735679665.local.pdf`: buku Wiegers dan Beatty, Software Requirements edisi ketiga.
 - `p1-rencana-pembelajaran.pdf`: rencana pembelajaran mata kuliah.
 
+## Artefak
+
+- `NOTES.md`: rangkuman kuliah lintas pertemuan.
+- `quickref.typ`: referensi cepat untuk istilah dan alur requirements engineering.
+- `cheatsheet.typ`: ringkasan satu halaman untuk review.
+
+Ketiga berkas Typst dikompilasi ke PDF secara lokal; PDF tidak di-commit.
+
 ## Status
 
 Dari 7 pertemuan, semuanya sudah punya catatan. Materi sepanjang semester ada di `00-materials/`, 2 berkas.
