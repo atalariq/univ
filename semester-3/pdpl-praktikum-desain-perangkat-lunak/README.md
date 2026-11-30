@@ -24,6 +24,11 @@ Pertemuan 12 berisi tugas usability testing memakai Maze terhadap prototipe Figm
 
 Belum ada materi yang berlaku sepanjang semester. Slide dan buku panduan tersimpan di folder pertemuan masing-masing.
 
+## Artefak
+
+- `summary.typ`: ringkasan praktikum lintas pertemuan. Hasil PDF dikompilasi
+  secara lokal dan tidak di-commit.
+
 ## Status
 
 Lima pertemuan punya folder. Dua pertemuan berisi catatan kuliah, yaitu 6 dan 7. Pertemuan 12 berisi `TASK.md` tanpa catatan kuliah. Pertemuan 5 punya `NOTES.md` yang masih kosong, dan pertemuan 2 baru berisi stub.
