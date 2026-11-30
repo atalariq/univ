@@ -792,4 +792,4 @@ $$
 ---
 
 **Navigasi:**
-[Part 2: Transformasi Linear, Fungsi yang Mengubah Seluruh Ruang](part-02.md) →
+[Part 2: Transformasi Linear, Fungsi yang Mengubah Seluruh Ruang](PART-02.md) →

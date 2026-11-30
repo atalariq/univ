@@ -11,8 +11,8 @@ PL/SQL function. Hampir setiap pertemuan menyimpan satu laporan praktikum yang
 ditulis dengan Typst (`report.typ`) di folder pertemuannya, ditambah berkas SQL
 dan aset gambar.
 
-Pertemuan 3 dan 4 punya catatan tugas sendiri (`readme.md`), pertemuan 12 punya
-`task.md` dan `learn.md` tentang trigger. Pertemuan lain hanya berisi laporan,
+Pertemuan 3 dan 4 punya catatan tugas sendiri (`README.md`), pertemuan 12 punya
+`TASK.md` dan `LEARN.md` tentang trigger. Pertemuan lain hanya berisi laporan,
 skrip SQL, dan PDF hasil ekspor, tanpa catatan terpisah.
 
 Bahan ujian tidak disimpan per pertemuan. `uts/` berisi cheatsheet, skrip

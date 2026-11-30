@@ -6,7 +6,7 @@ Soal dibagi menjadi tujuh bagian. Bagian pertama meminta identifikasi minimal ti
 
 Jawaban yang dikerjakan memilih tiga class: Buku, Anggota, dan Petugas. Buku dan Anggota digolongkan sebagai entity class, sedangkan Petugas sebagai control class yang memproses peminjaman dan pengembalian. Seluruh attribute dibuat private dengan alasan menjaga konsistensi status, dan setiap class diberi method publik untuk manipulasi serta method privat untuk validasi. Jawaban juga menambahkan analisis bahwa satu anggota boleh meminjam beberapa buku, tetapi satu eksemplar hanya boleh dipinjam satu anggota pada satu waktu, dan menyarankan class Transaksi untuk menyimpan riwayat peminjaman.
 
-Berkas jawaban tersedia dalam bentuk `answer.md` dan `PBOBB_557554_Atalariq Barra Hadinugraha.pdf`. Folder ini juga menyimpan dua jawaban alternatif, `ANSWER-CLAUDE.md` dan `ANSWER-GEMINI.md`, yang isinya tidak dipakai sebagai jawaban utama.
+Berkas jawaban tersedia dalam bentuk `ANSWER.md` dan `PBOBB_557554_Atalariq Barra Hadinugraha.pdf`. Folder ini juga menyimpan dua jawaban alternatif, `ANSWER-CLAUDE.md` dan `ANSWER-GEMINI.md`, yang isinya tidak dipakai sebagai jawaban utama.
 
 ## Poin kunci
 
@@ -28,5 +28,5 @@ Berkas jawaban tersedia dalam bentuk `answer.md` dan `PBOBB_557554_Atalariq Barr
 ## Sumber
 
 - `study-case.local.pdf`, hlm. 1-3
-- `answer.md`
+- `ANSWER.md`
 - `PBOBB_557554_Atalariq Barra Hadinugraha.pdf`, hlm. 1-7

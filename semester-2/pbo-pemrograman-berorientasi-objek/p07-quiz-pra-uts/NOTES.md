@@ -29,6 +29,6 @@ Berkas jawaban tersedia dalam bentuk `main.typ` dan `PBOBB_P7_557554_Atalariq Ba
 
 ## Sumber
 
-- `quiz.md`
+- `QUIZ.md`
 - `main.typ`
 - `PBOBB_P7_557554_Atalariq Barra Hadinugraha.pdf`, hlm. 1-5

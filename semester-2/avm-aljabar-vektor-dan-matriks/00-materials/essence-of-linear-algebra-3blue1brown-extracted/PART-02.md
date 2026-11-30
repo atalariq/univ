@@ -934,4 +934,4 @@ Pada Part 3 kita akan melihat bahwa:
 ---
 
 **Navigasi:**
-← [Part 1: Vektor, Bukan Sekadar Panah](part-01.md) | [Part 3: Matriks sebagai Transformasi Linear](part-03.md) →
+← [Part 1: Vektor, Bukan Sekadar Panah](PART-01.md) | [Part 3: Matriks sebagai Transformasi Linear](PART-03.md) →
