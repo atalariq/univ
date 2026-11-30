@@ -1,0 +1,83 @@
+putrianasari2024:
+  type: article
+  title: "Problems in the Adoption of Agile-Scrum Software Development Process in Small Organization: A Systematic Literature Review"
+  author:
+    - "Putrianasari, Rahmawati"
+    - "Budiardjo, Eko Kuswardono"
+    - "Mahatma, Kodrat"
+    - "Raharjo, Teguh"
+  date: 2024
+  parent:
+    type: periodical
+    title: "Sinkron: Jurnal dan Penelitian Teknik Informatika"
+    volume: 9
+    issue: 1
+  page-range: "495-503"
+  doi: "10.33395/sinkron.v9i1.13271"
+  url: "https://doi.org/10.33395/sinkron.v9i1.13271"
+
+maulana2021:
+  type: article
+  title: "Identification of Challenges, Critical Success Factors, and Best Practices of Scrum Implementation: An Indonesia Telecommunication Company Case Study"
+  author:
+    - "Maulana, Feisal Ramadhan"
+    - "Raharjo, Teguh"
+  date: 2021
+  parent:
+    type: periodical
+    title: "Journal of Physics: Conference Series"
+    volume: 1811
+    issue: 1
+  page-range: "012120"
+  doi: "10.1088/1742-6596/1811/1/012120"
+  url: "https://doi.org/10.1088/1742-6596/1811/1/012120"
+
+ozieranska2016:
+  type: article
+  title: "The critical factors of Scrum implementation in IT project – the case study"
+  author:
+    - "Ozierańska, Aneta"
+    - "Skomra, Agnieszka"
+    - "Kuchta, Dorota"
+    - "Rola, Paweł"
+  date: 2016
+  parent:
+    type: periodical
+    title: "Journal of Economics and Management"
+    volume: 25
+    issue: 3
+  page-range: "79-97"
+  doi: "10.22367/jem.2016.25.06"
+  url: "https://doi.org/10.22367/jem.2016.25.06"
+
+wan2013:
+  type: article
+  title: "Case Study on Critical Success Factors of Running Scrum"
+  author:
+    - "Wan, Jiangping"
+    - "Zhu, Yahui"
+    - "Zeng, Ming"
+  date: 2013
+  parent:
+    type: periodical
+    title: "Journal of Software Engineering and Applications"
+    volume: 6
+    issue: 2
+  page-range: "59-64"
+  doi: "10.4236/jsea.2013.62010"
+  url: "https://doi.org/10.4236/jsea.2013.62010"
+
+hron2022:
+  type: article
+  title: "Why and how is Scrum being adapted in practice: A systematic review"
+  author:
+    - "Hron, Michal"
+    - "Obwegeser, Nikolaus"
+  date: 2022
+  parent:
+    type: periodical
+    title: "Journal of Systems and Software"
+    volume: 183
+  page-range: "111110"
+  doi: "10.1016/j.jss.2021.111110"
+  url: "https://doi.org/10.1016/j.jss.2021.111110"
