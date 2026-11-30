@@ -30,6 +30,14 @@ Deck pertemuan 1, 2, 5, dan 7 ada di `00-materials/` tanpa folder pertemuan.
 - `adpl-p7-sequence_diagram.pdf`
 - `adpl-ucd-example.pdf`
 
+## Artefak
+
+- `NOTES.md`: rangkuman kuliah lintas pertemuan.
+- `quickref.typ`: referensi cepat untuk istilah dan diagram kunci.
+- `cheatsheet.typ`: ringkasan satu halaman untuk review.
+
+Ketiga berkas Typst dikompilasi ke PDF secara lokal; PDF tidak di-commit.
+
 ## Status
 
 Dari 5 pertemuan, 3 sudah punya catatan, 0 masih berupa stub, dan 2 baru berisi materi. Materi sepanjang semester ada di `00-materials/`, 5 berkas.
