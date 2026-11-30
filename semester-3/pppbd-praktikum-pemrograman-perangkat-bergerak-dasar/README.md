@@ -21,7 +21,7 @@ Tidak ada folder `00-materials` karena materi dosen semester ini disimpan sebaga
 | 9 | RecyclerView | stub | 2026-10-28 iirc |
 | 10 | Retrofit | stub | 2026-11-10 iirc |
 | 11 | Jetpack Compose | stub | 2026-11-12 iirc |
-| 12 | CRUD | stub | 2026-11-18 iirc |
+| 12 | CRUD | laporan | 2026-11-24 |
 
 ## Materi
 
@@ -34,4 +34,4 @@ Belum ada folder `00-materials`. Modul dari dosen disimpan di folder pertemuan m
 
 ## Status
 
-Dari delapan folder pertemuan, empat sudah punya catatan (p03, p04, p06, p08) dan empat masih stub (p09 sampai p12). Catatan p08 bernama `NOTES.md` dan isinya tentang penyusunan laporan, bukan rangkuman materi. Nomor 1, 2, 5, dan 7 tidak punya folder maupun materi, jadi nomornya dilewati.
+Dari delapan folder pertemuan, empat sudah punya catatan (p03, p04, p06, p08) dan p12 sudah punya laporan lengkap. Status p09–p11 mengikuti catatan masing-masing. Catatan p08 bernama `NOTES.md` dan isinya tentang penyusunan laporan, bukan rangkuman materi. Nomor 1, 2, 5, dan 7 tidak punya folder maupun materi, jadi nomornya dilewati.
