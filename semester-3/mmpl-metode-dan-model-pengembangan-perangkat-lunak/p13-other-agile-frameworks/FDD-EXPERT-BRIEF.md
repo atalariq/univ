@@ -100,7 +100,7 @@ Peran pendukung bersifat opsional dan biasanya baru muncul saat proyek cukup bes
 
 Struktur ini menjaga kualitas dan konsistensi: satu class dijaga satu orang, inspection berlapis, dan keputusan arsitektur berada di satu tangan. Konsekuensinya, keputusan menumpuk pada chief architect dan chief programmer, sehingga keduanya menjadi bottleneck saat banyak fitur berjalan bersamaan. Class ownership juga bisa memunculkan silo pengetahuan karena pemahaman satu class berhenti pada pemiliknya. Pada sebagian sumber, Development Manager muncul sebagai peran primer keenam dan feature team dihitung sebagai cara kerja, jadi batas keduanya perlu dicek.
 
-Pembahasan kenapa struktur ini hierarkis, plus kritiknya, ada di [fdd-suplemen.md](fdd-suplemen.md).
+Pembahasan kenapa struktur ini hierarkis, plus kritiknya, ada di [FDD-SUPLEMEN.md](FDD-SUPLEMEN.md).
 
 ## Alur menjelaskan 5 menit
 
@@ -145,7 +145,7 @@ Sketsa peta lima proses:
         laporan progres mingguan chief programmer
 ```
 
-Lanjutan soal ukuran fitur, alasan struktur hierarkis, praktik lapangan, dan studi kasus ada di [fdd-suplemen.md](fdd-suplemen.md).
+Lanjutan soal ukuran fitur, alasan struktur hierarkis, praktik lapangan, dan studi kasus ada di [FDD-SUPLEMEN.md](FDD-SUPLEMEN.md).
 
 ## Referensi
 
