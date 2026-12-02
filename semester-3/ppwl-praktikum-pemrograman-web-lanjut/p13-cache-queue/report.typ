@@ -27,8 +27,10 @@
 #let appendix-content = appendix(title: [Lampiran])[
   == Keluaran pengukuran query
 
-  Pengukuran dijalankan pada commit `17fe485b5aed62831295f75bce88051bf986370b`, sebelum perbaikan invalidasi teknologi, dengan `CACHE_STORE=database` dan
-  `QUEUE_CONNECTION=database`. Setiap halaman dimuat dua kali setelah
+  Pengukuran dijalankan pada commit `17fe485b5aed62831295f75bce88051bf986370b`,
+  sebelum perbaikan invalidasi teknologi, dengan `CACHE_STORE=database`,
+  `QUEUE_CONNECTION=database`, dan `SESSION_DRIVER=file`. Skrip:
+  `database/scripts/measure-queries.php`. Setiap halaman dimuat dua kali setelah
   `cache()->flush()`. Kolom `total` menghitung semua query, kolom `domain`
   menghitung query di luar tabel `cache`.
 
@@ -124,7 +126,7 @@ disimpan sebagai salinan sementara di cache, sedangkan notifikasi dikerjakan
 oleh worker di belakang layar. Keduanya menimbulkan pertanyaan baru: salinan
 cache bisa basi setelah admin mengubah data, dan job yang gagal harus terlihat
 serta bisa diulang. Laporan ini membahas implementasi tersebut pada commit
-`4516f976427c482fbebd658bf5d726ea4128182e` @repo_p13.
+`ebb1a5a091366724e84d669ce4be855611f2000c` @repo_p13.
 
 == Rumusan Masalah
 
@@ -303,13 +305,15 @@ ini pada implementasi sebenarnya.
 == Lingkungan dan reproduksi
 
 Pekerjaan dilakukan pada repository `ppwl-portfolio` di branch `pertemuan13`,
-dengan commit acuan `4516f976427c482fbebd658bf5d726ea4128182e`. Lingkungan
+dengan commit acuan `ebb1a5a091366724e84d669ce4be855611f2000c`. Lingkungan
 pengujian memakai PHP 8.4.26, Laravel 13.32.0, Node.js 24.22.3, dan SQLite dari
 lingkungan Nix. Repositori mem-pin PHP 8.5.12 dan Node.js 24.21.0 melalui
 `.mise.toml`; selisih versi patch ini tidak mengubah API yang dipakai. Berkas
 konfigurasi proyek tetap memakai MariaDB 11 melalui `compose.yaml`; verifikasi
 manual di mesin ini memakai SQLite karena socket Docker tidak dapat diakses oleh
-pengguna. Pengujian otomatis juga memakai SQLite in-memory sesuai `phpunit.xml`.
+pengguna. Pengukuran query memakai `SESSION_DRIVER=file` agar query sesi tidak
+masuk hitungan; skripnya ada di `database/scripts/measure-queries.php`.
+Pengujian otomatis juga memakai SQLite in-memory sesuai `phpunit.xml`.
 
 Perintah `mise run setup` pada commit ini sudah menjalankan `composer install`
 sebelum `php artisan key:generate`, sehingga clone bersih tidak berhenti pada
@@ -319,7 +323,7 @@ sebelum `php artisan key:generate`, sehingga clone bersih tidak berhenti pada
   ```bash
   git clone https://github.com/atalariq/ppwl-portfolio.git
   cd ppwl-portfolio
-  git checkout 4516f976427c482fbebd658bf5d726ea4128182e
+  git checkout ebb1a5a091366724e84d669ce4be855611f2000c
   mise run setup
   php artisan serve
   ```,
@@ -450,9 +454,11 @@ karena bergantung pada filter.
 
 == Hasil pengukuran
 
-Pengukuran dijalankan pada commit `17fe485b5aed62831295f75bce88051bf986370b`, sebelum perbaikan invalidasi teknologi, dengan prosedur yang sama seperti
-baseline, ditambah `CACHE_STORE=database`. Kolom "pertama" adalah muatan yang
-mengisi cache, sedangkan "kedua" adalah muatan yang seharusnya memakai cache.
+Pengukuran dijalankan pada commit `17fe485b5aed62831295f75bce88051bf986370b`,
+sebelum perbaikan invalidasi teknologi, dengan prosedur yang sama seperti
+baseline, ditambah `CACHE_STORE=database`, `QUEUE_CONNECTION=database`, dan
+`SESSION_DRIVER=file`. Kolom "pertama" adalah muatan yang mengisi cache,
+sedangkan "kedua" adalah muatan yang seharusnya memakai cache.
 
 #tab(
   caption: [Jumlah query sebelum dan sesudah cache, dipisahkan antara total dan query domain.],
