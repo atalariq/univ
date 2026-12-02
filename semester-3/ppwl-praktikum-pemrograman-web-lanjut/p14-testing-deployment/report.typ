@@ -453,7 +453,7 @@ ke daemon dan mengembalikan:
 )
 
 Daemon rootless hidup kembali, tetapi image dan container hilang. Mesin
-praktikum memiliki 14 GiB RAM dengan 10 GiB terpakai dan 8,8 GiB swap; kompilasi
+praktikum memiliki 14 GiB RAM dengan 10 GiB terpakai dan 8,8 GiB swap terpakai; kompilasi
 ekstensi PHP di dalam build tidak selesai pada kondisi itu. Karena itu
 verifikasi browser terhadap stack production belum dapat diselesaikan pada
 mesin ini. Konfigurasi Compose tetap tervalidasi, dan suite test berjalan penuh.
