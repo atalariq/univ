@@ -51,4 +51,4 @@ tersimpan, diproses `php artisan queue:work`, dan menulis log berisi
 
 - `module.local.pdf`, bagian Cache, Invalidation, Queue, dan Latihan Mandiri.
 - `report.typ` dan `report.pdf`, laporan praktikum pertemuan 13.
-- Kode: `code/` branch `pertemuan13`, commit `4516f97`.
+- Kode: `code/` branch `pertemuan13`, commit `ebb1a5a`.
