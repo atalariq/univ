@@ -1,5 +1,14 @@
 # Changelog Kompendium
 
+## [2026-12-03] — Edisi P13
+
+- Menambahkan bab P11 (search, filter, sorting), P12 (REST API dan rate limiting),
+  dan P13 (cache dan queue).
+- Memperbarui route map, skema data, design system, roadmap, commit map, dan
+  status laporan ke kondisi P13.
+- Menghapus Daftar Gambar dan Daftar Tabel; TOC saja.
+- Compile: 13 halaman.
+
 ## [2026-11-05] — Edisi P10
 
 - Menambahkan cover, kata pengantar, gambaran project, skema data, route map.
