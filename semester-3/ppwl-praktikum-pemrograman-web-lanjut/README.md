@@ -58,6 +58,10 @@ Isi `00-materials.local/`:
 
 - `summary.typ`: ringkasan praktikum lintas pertemuan. Hasil PDF dikompilasi
   secara lokal dan tidak di-commit.
+- `00-compendium/RINGKASAN.md` dan `ringkasan.pdf`: tanya-jawab singkat untuk
+  review dan pertanyaan asprak.
+- `p14-testing-deployment/QUESTIONS.md`: daftar pertanyaan P14, Laravel Rust,
+  industri, AI, dan semester 4.
 
 ## Status
 
