@@ -7,8 +7,9 @@ catatan review.
 ## Acuan
 
 - Berkas yang direview: `report.typ`, `references.yaml`, `diagrams.typ`, `assets/`.
-- Kode: branch `pertemuan13`, commit `4516f97`.
-- Pengukuran query: commit `17fe485`, sebelum perbaikan invalidasi teknologi.
+- Kode: branch `pertemuan13`, commit `ebb1a5a`.
+- Pengukuran query: commit `17fe485`, sebelum perbaikan invalidasi teknologi;
+  skrip `database/scripts/measure-queries.php` dengan `SESSION_DRIVER=file`.
 - PDF final: 18 halaman; artifact `PPWL-B2-P13-557554-AtalariqBarraHadinugraha.pdf`
   memiliki hash SHA-256 yang sama dengan `report.pdf`.
 
@@ -20,8 +21,9 @@ catatan review.
 | `tests/Feature/PortfolioCacheTest.php` | Belum ada test untuk invalidasi teknologi. | Dua test baru: update dan delete teknologi menghapus cache featured. Suite menjadi 115 test, 477 assertion. |
 | `report.typ` Tabel 5 dan 3.5 | Matriks invalidasi tidak memuat `technologies`; klaim “setiap jalur tulis” tidak benar. | Baris `technologies` ditambahkan dan narasi diperbarui. |
 | `report.typ` 3.1 | Versi PHP 8.4.26/Node 24.22.3 tidak dijelaskan terhadap pin `.mise.toml` 8.5.12/24.21.0. | Ditambahkan keterangan bahwa pengujian memakai lingkungan Nix; pin repositori tetap 8.5.12/24.21.0. |
+| `database/scripts/measure-queries.php` | Angka Lampiran tidak punya skrip yang bisa dijalankan. | Skrip ditambahkan; `SESSION_DRIVER=file` didokumentasikan; outputnya cocok dengan Lampiran. |
 | `report.typ` block `queue:work` dan log | Output terminal memakai nomor baris. | Keduanya memakai `file: "terminal"` tanpa nomor. |
-| `report.typ` sitasi | SHA pendek `17fe485`. | Sitasi dan URL memakai SHA penuh `4516f976427c482fbebd658bf5d726ea4128182e`; pengukuran tetap menyebut `17fe485`. |
+| `report.typ` sitasi | SHA pendek `17fe485`. | Sitasi dan URL memakai SHA penuh `ebb1a5a091366724e84d669ce4be855611f2000c`; pengukuran tetap menyebut `17fe485`. |
 | `report.typ` 3.13 | Menyebut “Modul memakai Laravel 12…”. | Ditulis ulang sebagai penjelasan proyek, tanpa referensi modul. |
 | `report.typ` 3.8 | Klaim “0,12 detik” tanpa perintah/output. | Angka dihapus; diganti “response kembali tanpa menunggu job”. |
 | `report.typ` Gambar 3–5 | Lebar 92%/84%, di atas pedoman 70–80%. | Gambar 3–4 menjadi 80%, Gambar 5 menjadi 78%. |
@@ -30,16 +32,15 @@ catatan review.
 ## Verifikasi
 
 - Suite: **115 passed (477 assertions)**, 16,61 s, PHP 8.4.26, SQLite in-memory.
+- Skrip pengukuran: output `database/scripts/measure-queries.php` sama dengan
+  Lampiran (home 7/2, about 5/3, experience 3/1, education 3/1, projects 9/7).
 - PDF: 18 halaman, compile Typst 0.15.1 tanpa warning.
-- Artifact: SHA-256 `ca6d7ae02e457199d67d1cc5896bade63f19c53d5341e711a86a8b03d068b413`.
+- Artifact: SHA-256 `579e0b9c6d68c16d72527dc27fdcced9a86246b624e85a7de1b2a5ca30193029`.
 - Semua halaman dirender dan diperiksa: Tabel 5 muat, Gambar 3–5 terbaca,
   block terminal tanpa nomor, TOC dan nomor halaman cocok.
 
 ## Sisa
 
-- Skrip pengukuran `DB::listen` belum di-commit. Angka Lampiran masih berasal
-  dari pengukuran manual di `17fe485`; untuk reproduksi penuh, skripnya perlu
-  ditambahkan ke repo kode dan perintahnya dicantumkan di laporan.
-- Commit `4516f97` masih lokal; branch `pertemuan13` perlu di-push agar URL
+- Commit `ebb1a5a` masih lokal; branch `pertemuan13` perlu di-push agar URL
   sitasi di PDF dapat dibuka.
 - `main` belum memuat P12/P13; kompendium masih edisi P10.
