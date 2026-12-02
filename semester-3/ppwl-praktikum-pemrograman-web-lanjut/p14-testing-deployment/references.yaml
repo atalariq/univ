@@ -1,0 +1,44 @@
+repo_p14:
+  type: web
+  title: "PPWL Portfolio: testing dan deployment"
+  author: "Atalariq Barra Hadinugraha"
+  date: 2026
+  publisher: "GitHub"
+  url:
+    value: "https://github.com/atalariq/ppwl-portfolio/tree/9cb20d9910e1f99505a58d5b5ed47a344796c1f7"
+    date: 2026-12-03
+
+laravel_testing:
+  type: web
+  title: "Testing, Laravel 13.x Documentation"
+  url:
+    value: "https://laravel.com/docs/13.x/testing"
+    date: 2026-12-03
+
+laravel_deployment:
+  type: web
+  title: "Deployment, Laravel 13.x Documentation"
+  url:
+    value: "https://laravel.com/docs/13.x/deployment"
+    date: 2026-12-03
+
+docker_multistage:
+  type: web
+  title: "Multi-stage builds, Docker Documentation"
+  url:
+    value: "https://docs.docker.com/build/building/multi-stage/"
+    date: 2026-12-03
+
+docker_compose:
+  type: web
+  title: "Docker Compose, Docker Documentation"
+  url:
+    value: "https://docs.docker.com/compose/"
+    date: 2026-12-03
+
+phpunit:
+  type: web
+  title: "PHPUnit Documentation"
+  url:
+    value: "https://docs.phpunit.de/"
+    date: 2026-12-03
