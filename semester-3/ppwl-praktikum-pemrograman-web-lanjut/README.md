@@ -26,6 +26,7 @@ Materi dosen dikumpulkan di `00-materials.local/` dalam bentuk modul dan slide d
 | 11 | Search, filter, dan sorting | catatan | 2026-11-12 iirc |
 | 12 | REST API dan rate limit | catatan | 2026-11-17 iirc |
 | 13 | Cache dan queue | catatan | 2026-11-26 iirc |
+| 14 | Testing dan deployment | catatan | 2026-12-03 iirc |
 
 ## Materi
 
@@ -60,5 +61,5 @@ Isi `00-materials.local/`:
 
 ## Status
 
-Dari 12 pertemuan, semuanya sudah punya catatan. Pertemuan 7 tidak punya slot submission, jadi hanya berisi catatan dan tugas.
+Dari 13 pertemuan, semuanya sudah punya catatan. Pertemuan 7 tidak punya slot submission, jadi hanya berisi catatan dan tugas.
 
