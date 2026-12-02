@@ -1,6 +1,6 @@
 #import "@atalariq/lab-report:3.0.0": *
 
-#set par(justify: true)
+#set par(justify: false)
 #show: report.with(bib: bibliography("references.yaml", style: "ieee"))
 #set heading(numbering: "1.1.1")
 
@@ -146,6 +146,289 @@ Aplikasi memakai token Tailwind 4 dan komponen Blade sendiri.
 - Layout: publik, admin, auth.
 - Tidak ada library komponen, Alpine, atau JavaScript framework.
 - Route styleguide sudah dihapus; komponen dipakai langsung di halaman.
+
+= Peta Konsep
+
+Peta ini merangkum konsep yang dipakai dari pertemuan 4 sampai 14. Setiap baris
+menjawab empat hal: apa definisinya, masalah apa yang diselesaikan, kapan dan
+kenapa dipakai, serta bagaimana cara memakainya di proyek ini. Sumber utamanya
+modul P4–P14; rujukan lengkap ada di Daftar Pustaka. Versi ringkas untuk review
+cepat ada di `RINGKASAN.md` dan `ringkasan.pdf`.
+
+#let mcell(body) = block[
+  #set par(justify: false)
+  #body
+]
+
+#let maptbl(caption: none, columns: auto, ..rows) = {
+  set text(size: 9pt)
+  let cells = rows.pos()
+  let wrapped = cells.enumerate().map(((i, cell)) => {
+    if calc.rem(i, 2) == 1 { mcell(cell) } else { cell }
+  })
+  tbl(caption: caption, columns: columns, ..wrapped)
+}
+
+== Dasar HTTP dan Laravel
+
+#maptbl(
+  caption: [Konsep dasar request dan komponen Laravel.],
+  columns: (0.8fr, 4.2fr),
+  [Konsep], [Definisi, masalah, kapan, cara pakai],
+  [`Request lifecycle`], [*Definisi.* Alur request dari `public/index.php` ke HTTP kernel, middleware, router, controller, lalu response. \
+  *Masalah.* Tanpa alur yang jelas, sulit tahu di mana bug terjadi. \
+  *Kapan.* Saat debugging middleware, route, atau response. \
+  *Cara.* \
+Ikuti urutan `index.php → Kernel → middleware → route → controller → response`.],
+  [`Routing`], [*Definisi.* Memetakan URL dan method HTTP ke handler. \
+  *Masalah.* URL tersebar dan sulit diubah. \
+  *Kapan.* Setiap halaman atau endpoint baru. \
+  *Cara.* \
+  `Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');`],
+  [`Controller`], [*Definisi.* Kelas yang menerima request dan mengembalikan view, redirect, atau JSON. \
+  *Masalah.* Logika request bercampur dengan template. \
+  *Kapan.* Semua aksi halaman dan API. \
+  *Cara.* \
+`public function index(): View { return view('portfolio.projects'); }`],
+  [`Middleware`], [*Definisi.* Lapisan yang memeriksa request sebelum/sesudah controller. \
+  *Masalah.* Pemeriksaan auth/role ditulis ulang di setiap route. \
+  *Kapan.* Proteksi admin, rate limit, atau redirect tamu. \
+  *Cara.* \
+`->middleware(['auth', 'admin'])` atau `throttle:contact`.],
+  [`Blade, layout, komponen`], [*Definisi.* Template server-side dengan directive dan komponen. \
+  *Masalah.* HTML berulang di banyak halaman. \
+  *Kapan.* Semua view; komponen untuk tombol, card, field, alert. \
+  *Cara.* \
+`@extends('layouts.app')`, `@section('content')`, `<x-ui.button>`.],
+  [`CSRF, session, flash`], [*Definisi.* Token CSRF melindungi form; session menyimpan state; flash bertahan satu redirect. \
+  *Masalah.* Form palsu dan pesan sukses yang hilang setelah redirect. \
+  *Kapan.* Form POST/PUT/DELETE dan pesan setelah aksi. \
+  *Cara.* \
+`@csrf`, `session()->regenerate()`, `return back()->with('success', '...')`.],
+  [`Validasi`], [*Definisi.* Aturan yang memeriksa input sebelum disimpan. \
+  *Masalah.* Data kosong, email salah, atau file terlalu besar masuk ke database. \
+  *Kapan.* Semua input dari pengguna. \
+  *Cara.* \
+`$validated = $request->validate(['email' => 'required|email|max:100']);`],
+)
+
+== Data dan Eloquent
+
+#maptbl(
+  caption: [Konsep penyimpanan data dan Eloquent.],
+  columns: (0.8fr, 4.2fr),
+  [Konsep], [Definisi, masalah, kapan, cara pakai],
+  [`Migration`], [*Definisi.* Skema database sebagai kode yang bisa dijalankan dan dibatalkan. \
+  *Masalah.* Perubahan kolom tidak tercatat dan sulit disamakan antar mesin. \
+  *Kapan.* Setiap tabel atau kolom baru. \
+  *Cara.* \
+`php artisan make:migration`, lalu `$table->string('title');` dan `php artisan migrate`.],
+  [`Model dan Eloquent`], [*Definisi.* ORM yang memetakan baris tabel ke objek PHP. \
+  *Masalah.* Query SQL manual berulang dan rawan salah. \
+  *Kapan.* Semua akses data aplikasi. \
+  *Cara.* \
+`Project::query()->where('status', 'published')->get();`],
+  [`Mass assignment`], [*Definisi.* Pengisian banyak kolom dari array sekaligus. \
+  *Masalah.* Input pengguna bisa mengisi kolom yang tidak boleh diubah. \
+  *Kapan.* `create()` dan `update()` dari request. \
+  *Cara.* \
+Daftarkan `$fillable` di model, lalu `$project->update($validated);`.],
+  [`Relasi`], [*Definisi.* Hubungan antar tabel: `belongsTo`, `hasMany`, `belongsToMany`. \
+  *Masalah.* Join manual dan data relasi yang tidak konsisten. \
+  *Kapan.* Proyek–kategori, proyek–gambar, proyek–teknologi. \
+  *Cara.* \
+`return $this->belongsTo(Category::class);` lalu `$project->category->name`.],
+  [`Eager loading dan N+1`], [*Definisi.* Memuat relasi dalam satu query tambahan, bukan satu query per baris. \
+  *Masalah.* N+1 query membuat halaman lambat tanpa terlihat di data kecil. \
+  *Kapan.* Daftar yang menampilkan relasi, misalnya card proyek. \
+  *Cara.* \
+`Project::with(['category', 'technologies', 'images'])->get();`],
+  [`Query scope`], [*Definisi.* Method model yang membungkus kondisi query yang sering dipakai. \
+  *Masalah.* Kondisi `published` atau `search` ditulis berulang. \
+  *Kapan.* Filter yang dipakai di beberapa halaman. \
+  *Cara.* \
+`public function scopePublished(Builder $q): Builder { return $q->where('status', 'published'); }`],
+  [`Pagination`], [*Definisi.* Memecah hasil query menjadi halaman. \
+  *Masalah.* Semua baris dimuat sekaligus dan halaman menjadi berat. \
+  *Kapan.* Daftar proyek, pesan, atau data admin. \
+  *Cara.* \
+`Project::paginate(9)->withQueryString();` lalu `{{ $projects->links() }}`.],
+  [`Seeder dan factory`], [*Definisi.* Seeder mengisi data awal; factory membuat data untuk test. \
+  *Masalah.* Database kosong saat demo dan test sulit disiapkan. \
+  *Kapan.* Setup aplikasi dan setiap feature test. \
+  *Cara.* \
+`php artisan db:seed`; `Project::factory()->create()` di test.],
+)
+
+== Autentikasi dan keamanan
+
+#maptbl(
+  caption: [Konsep autentikasi, otorisasi, dan keamanan input.],
+  columns: (0.8fr, 4.2fr),
+  [Konsep], [Definisi, masalah, kapan, cara pakai],
+  [`Authentication`], [*Definisi.* Membuktikan identitas pengguna lewat login dan session. \
+  *Masalah.* Halaman admin dapat dibuka siapa saja. \
+  *Kapan.* Area admin dan profil. \
+  *Cara.* \
+Breeze login, `Auth::attempt($credentials)`, `auth()->user()`.],
+  [`RBAC dan authorization`], [*Definisi.* Membatasi aksi berdasarkan peran atau izin. \
+  *Masalah.* User biasa bisa mengubah data admin. \
+  *Kapan.* Route admin, tombol edit/hapus, API tertentu. \
+  *Cara.* \
+Kolom `role`, middleware `EnsureAdmin`, `abort(403)` untuk non-admin.],
+  [`Password hashing`], [*Definisi.* Menyimpan password sebagai hash satu arah. \
+  *Masalah.* Password plain text bocor saat database dibuka. \
+  *Kapan.* Registrasi, reset password, seeder akun. \
+  *Cara.* \
+`Hash::make($password)`; verifikasi dengan `Hash::check()`.],
+  [`Upload dan storage`], [*Definisi.* Menyimpan file di disk dan mencatat path di database. \
+  *Masalah.* File besar, tipe salah, atau file lama menumpuk. \
+  *Kapan.* Thumbnail, avatar, gallery proyek. \
+  *Cara.* \
+`$path = $request->file('thumbnail')->store('projects/thumbnails', 'public');` dan validasi `image|max:4096`.],
+  [`Rate limiting`], [*Definisi.* Membatasi jumlah request per IP dalam jendela waktu. \
+  *Masalah.* Bot membanjiri form atau endpoint API. \
+  *Kapan.* Form kontak, API publik, login. \
+  *Cara.* \
+`RateLimiter::for('contact', fn ($request) => Limit::perMinute(3)->by($request->ip()));` lalu `throttle:contact`.],
+)
+
+== Pencarian, API, dan rate limit
+
+#maptbl(
+  caption: [Konsep discovery dan REST API.],
+  columns: (0.8fr, 4.2fr),
+  [Konsep], [Definisi, masalah, kapan, cara pakai],
+  [`Search, filter, sorting`], [*Definisi.* Menyaring dan mengurutkan data berdasarkan parameter request. \
+  *Masalah.* Pengguna tidak menemukan data di daftar panjang. \
+  *Kapan.* Halaman proyek dan admin. \
+  *Cara.* \
+`->when($search, fn ($q) => $q->where('title', 'like', "%{$search}%"))` dan `->orderBy('project_date', 'desc')`.],
+  [`REST API`], [*Definisi.* Endpoint JSON yang memakai resource dan method HTTP. \
+  *Masalah.* Data hanya bisa dipakai halaman server-side. \
+  *Kapan.* Klien mobile, dashboard eksternal, integrasi. \
+  *Cara.* \
+`Route::get('/projects', [Api\ProjectController::class, 'index']);` di `routes/api.php`.],
+  [`API Resource`], [*Definisi.* Lapisan transformasi model menjadi bentuk JSON yang stabil. \
+  *Masalah.* Field database bocor atau berubah tanpa sengaja. \
+  *Kapan.* Semua respons API yang memuat model. \
+  *Cara.* \
+`return ProjectResource::collection($projects);` dan `whenLoaded('category')`.],
+  [`Status code dan JSON`], [*Definisi.* Kode HTTP dan body JSON yang menyatakan hasil request. \
+  *Masalah.* Klien tidak bisa membedakan sukses, validasi gagal, dan tidak ditemukan. \
+  *Kapan.* Semua endpoint API dan error handler. \
+  *Cara.* \
+200 sukses, 201 dibuat, 404 tidak ada, 422 validasi, 429 rate limit.],
+)
+
+== Cache dan queue
+
+#maptbl(
+  caption: [Konsep performa dan pekerjaan asinkron.],
+  columns: (0.8fr, 4.2fr),
+  [Konsep], [Definisi, masalah, kapan, cara pakai],
+  [`Cache-aside`], [*Definisi.* Baca cache dulu; jika kosong, query database lalu simpan. \
+  *Masalah.* Query yang sama diulang pada setiap kunjungan. \
+  *Kapan.* Data sering dibaca, jarang berubah, sama untuk semua pengunjung. \
+  *Cara.* \
+`Cache::remember('portfolio.featured', 1800, fn () => Project::...->get());`],
+  [`TTL dan invalidation`], [*Definisi.* TTL membatasi umur cache; invalidation menghapus cache saat data berubah. \
+  *Masalah.* Data basi setelah admin mengubah data. \
+  *Kapan.* Semua cache yang menampilkan data admin. \
+  *Cara.* \
+`Cache::forget('portfolio.featured')` setelah `update()`, `create()`, atau `delete()`.],
+  [`Pengukuran query`], [*Definisi.* Menghitung query sebelum/sesudah cache, dipisah total dan domain. \
+  *Masalah.* Cache terasa cepat tetapi tidak terbukti mengurangi query. \
+  *Kapan.* Saat menambah cache atau mengukur performa. \
+  *Cara.* \
+`DB::listen(...)`, muat halaman dua kali, bandingkan query domain.],
+  [`Queue, job, worker`], [*Definisi.* Job disimpan di antrean dan dijalankan worker di luar request. \
+  *Masalah.* Notifikasi lambat menahan response form. \
+  *Kapan.* Pekerjaan lambat atau gagal yang tidak harus selesai saat request. \
+  *Cara.* \
+`SendContactNotification::dispatch($message);` lalu `php artisan queue:work`.],
+  [`Failed job dan retry`], [*Definisi.* Job yang melewati batas percobaan dicatat di `failed_jobs`. \
+  *Masalah.* Job gagal hilang tanpa jejak dan tidak bisa diulang. \
+  *Kapan.* Job eksternal, email, atau notifikasi. \
+  *Cara.* \
+`$tries = 2`, `failed()`, `php artisan queue:failed`, `queue:retry all`.],
+  [`Idempotency`], [*Definisi.* Menjalankan pekerjaan yang sama berulang tanpa efek ganda. \
+  *Masalah.* Retry bisa mengirim notifikasi dua kali. \
+  *Kapan.* Job yang mungkin diulang setelah gagal. \
+  *Cara.* \
+Cek status/ID unik sebelum mengirim; jangan mengandalkan retry untuk efek samping.],
+)
+
+== Testing dan deployment
+
+#maptbl(
+  caption: [Konsep kualitas dan operasi.],
+  columns: (0.8fr, 4.2fr),
+  [Konsep], [Definisi, masalah, kapan, cara pakai],
+  [`Feature test`], [*Definisi.* Test yang mengirim request HTTP dan memeriksa response/database. \
+  *Masalah.* Perubahan satu fitur merusak fitur lain tanpa terlihat. \
+  *Kapan.* Setiap fitur yang punya route dan perilaku. \
+  *Cara.* \
+`$this->get('/projects')->assertOk()->assertSee('...');`],
+  [`Test database dan phpunit`], [*Definisi.* Environment test terpisah dengan SQLite in-memory dan cache array. \
+  *Masalah.* Test mengotori database pengembangan. \
+  *Kapan.* Semua test otomatis. \
+  *Cara.* \
+`RefreshDatabase`, `phpunit.xml`, `php artisan test`.],
+  [`Docker image, container, volume`], [*Definisi.* Image adalah paket; container adalah proses; volume adalah data persisten. \
+  *Masalah.* “Berjalan di laptop” tetapi tidak di server. \
+  *Kapan.* Deployment dan reproduksi environment. \
+  *Cara.* \
+`docker compose up -d --build`; volume `db-data` dan `app-storage`.],
+  [`Multi-stage build`], [*Definisi.* Beberapa tahap build; hanya artifact yang dibutuhkan masuk ke image akhir. \
+  *Masalah.* Image besar karena Node/Composer dan dev dependency ikut. \
+  *Kapan.* Build production. \
+  *Cara.* \
+Tahap `vendor`, `assets`, lalu `runtime`; `COPY --from=...`.],
+  [`Docker Compose`], [*Definisi.* Menjalankan beberapa service dan network dengan satu file. \
+  *Masalah.* Menjalankan app, queue, dan db secara manual tidak konsisten. \
+  *Kapan.* Development dan production kecil. \
+  *Cara.* \
+Service `app`, `queue`, `db`; host database `db`, bukan `127.0.0.1`.],
+  [`Production environment`], [*Definisi.* Konfigurasi server: debug mati, aset build, cache config/route/view. \
+  *Masalah.* Stack trace dan `.env` bocor; aplikasi lambat karena config dibaca ulang. \
+  *Kapan.* Sebelum deploy. \
+  *Cara.* \
+`APP_DEBUG=false`, `php artisan config:cache`, `route:cache`, `view:cache`, `optimize`.],
+  [`Deployment dan rollback`], [*Definisi.* Proses memindahkan image baru ke server dan mengembalikan versi lama bila gagal. \
+  *Masalah.* Deploy tanpa rencana rollback memperpanjang downtime. \
+  *Kapan.* Setiap rilis. \
+  *Cara.* \
+Build → up → migrate → optimize → verifikasi; simpan image sebelumnya untuk rollback.],
+)
+
+== Frontend dan aset
+
+#maptbl(
+  caption: [Konsep UI, aksesibilitas, dan aset.],
+  columns: (0.8fr, 4.2fr),
+  [Konsep], [Definisi, masalah, kapan, cara pakai],
+  [`Tailwind dan komponen`], [*Definisi.* Utility CSS dan komponen Blade yang dipakai ulang. \
+  *Masalah.* CSS dan markup duplikat di banyak halaman. \
+  *Kapan.* Semua halaman. \
+  *Cara.* \
+Token di `app.css`, komponen `x-ui.button`, `x-ui.card`, `x-ui.field`.],
+  [`Responsive layout`], [*Definisi.* Layout yang berubah sesuai lebar layar. \
+  *Masalah.* Tabel/form rusak di ponsel. \
+  *Kapan.* Halaman publik dan admin. \
+  *Cara.* \
+`grid`, `md:grid-cols-3`, `overflow-x-auto`, `container-page`.],
+  [`Dialog aksesibel`], [*Definisi.* Dialog native dengan fokus terkelola dan label yang jelas. \
+  *Masalah.* Konfirmasi hapus tidak terbaca screen reader atau fokus keluar dialog. \
+  *Kapan.* Konfirmasi aksi destruktif dan form tambahan. \
+  *Cara.* \
+`<dialog>`, `showModal()`, `aria-labelledby`, tombol cancel/confirm.],
+  [`Vite dan aset`], [*Definisi.* Build tool yang mengelola CSS/JS dan cache busting. \
+  *Masalah.* Aset lama masih dipakai browser setelah deploy. \
+  *Kapan.* Development dan build production. \
+  *Cara.* \
+`@vite([...])`, `npm run build`, manifest di `public/build`.],
+)
 
 = Pertemuan 4 — Routing dan View
 
@@ -480,10 +763,9 @@ Bab ini diperbarui setiap Kamis setelah modul baru dibagikan.
 - Laporan P14: `../p14-testing-deployment/report.pdf`
 - Laporan P4–P8: folder `../p4-*` sampai `../p8-*`
 
-== Cara memperbarui kompendium
+#text(size: 1.1em, weight: "bold")[Cara memperbarui kompendium]
 
 1. Baca modul pertemuan baru dan laporan yang sesuai.
 2. Tambahkan bab dengan tabel modul vs implementasi.
 3. Perbarui route map, skema, roadmap, dan commit map bila berubah.
-4. Perbarui `CHANGELOG.md` kompendium.
-5. Jalankan `typst compile compendium.typ compendium.pdf`.
+4. Perbarui `CHANGELOG.md`, lalu compile `typst compile compendium.typ compendium.pdf`.
