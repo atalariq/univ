@@ -27,7 +27,7 @@
 #let appendix-content = appendix(title: [Lampiran])[
   == Keluaran pengukuran query
 
-  Pengukuran dijalankan pada commit `17fe485` dengan `CACHE_STORE=database` dan
+  Pengukuran dijalankan pada commit `17fe485b5aed62831295f75bce88051bf986370b`, sebelum perbaikan invalidasi teknologi, dengan `CACHE_STORE=database` dan
   `QUEUE_CONNECTION=database`. Setiap halaman dimuat dua kali setelah
   `cache()->flush()`. Kolom `total` menghitung semua query, kolom `domain`
   menghitung query di luar tabel `cache`.
@@ -124,7 +124,7 @@ disimpan sebagai salinan sementara di cache, sedangkan notifikasi dikerjakan
 oleh worker di belakang layar. Keduanya menimbulkan pertanyaan baru: salinan
 cache bisa basi setelah admin mengubah data, dan job yang gagal harus terlihat
 serta bisa diulang. Laporan ini membahas implementasi tersebut pada commit
-`17fe485` @repo_p13.
+`4516f976427c482fbebd658bf5d726ea4128182e` @repo_p13.
 
 == Rumusan Masalah
 
@@ -303,11 +303,13 @@ ini pada implementasi sebenarnya.
 == Lingkungan dan reproduksi
 
 Pekerjaan dilakukan pada repository `ppwl-portfolio` di branch `pertemuan13`,
-dengan commit acuan `17fe485`. Lingkungan pengujian memakai PHP 8.4.26, Laravel
-13.32.0, Node.js 24.22.3, dan SQLite. Berkas konfigurasi proyek tetap memakai
-MariaDB 11 melalui `compose.yaml`; verifikasi manual di mesin ini memakai SQLite
-karena socket Docker tidak dapat diakses oleh pengguna. Pengujian otomatis juga
-memakai SQLite in-memory sesuai `phpunit.xml`.
+dengan commit acuan `4516f976427c482fbebd658bf5d726ea4128182e`. Lingkungan
+pengujian memakai PHP 8.4.26, Laravel 13.32.0, Node.js 24.22.3, dan SQLite dari
+lingkungan Nix. Repositori mem-pin PHP 8.5.12 dan Node.js 24.21.0 melalui
+`.mise.toml`; selisih versi patch ini tidak mengubah API yang dipakai. Berkas
+konfigurasi proyek tetap memakai MariaDB 11 melalui `compose.yaml`; verifikasi
+manual di mesin ini memakai SQLite karena socket Docker tidak dapat diakses oleh
+pengguna. Pengujian otomatis juga memakai SQLite in-memory sesuai `phpunit.xml`.
 
 Perintah `mise run setup` pada commit ini sudah menjalankan `composer install`
 sebelum `php artisan key:generate`, sehingga clone bersih tidak berhenti pada
@@ -317,7 +319,7 @@ sebelum `php artisan key:generate`, sehingga clone bersih tidak berhenti pada
   ```bash
   git clone https://github.com/atalariq/ppwl-portfolio.git
   cd ppwl-portfolio
-  git checkout 17fe485
+  git checkout 4516f976427c482fbebd658bf5d726ea4128182e
   mise run setup
   php artisan serve
   ```,
@@ -448,7 +450,7 @@ karena bergantung pada filter.
 
 == Hasil pengukuran
 
-Pengukuran dijalankan pada commit `17fe485` dengan prosedur yang sama seperti
+Pengukuran dijalankan pada commit `17fe485b5aed62831295f75bce88051bf986370b`, sebelum perbaikan invalidasi teknologi, dengan prosedur yang sama seperti
 baseline, ditambah `CACHE_STORE=database`. Kolom "pertama" adalah muatan yang
 mengisi cache, sedangkan "kedua" adalah muatan yang seharusnya memakai cache.
 
@@ -484,9 +486,10 @@ masih memuat data dinamis.
 Pemetaan key mengikuti tabel yang memengaruhi isinya. Proyek mengubah
 `portfolio.featured`. Kategori mengubah dua key, `portfolio.categories` dan
 `portfolio.featured`, karena card proyek unggulan memuat nama kategori. Skill
-mengubah `portfolio.skills`. Experience dan Education mengubah key masing-masing.
-Baris `featured` pada hasil bulk juga harus menghapus key, karena aksi itu
-mengubah proyek tanpa melewati form edit.
+mengubah `portfolio.skills`. Teknologi mengubah `portfolio.featured` karena card
+yang sama juga memuat nama teknologi. Experience dan Education mengubah key
+masing-masing. Baris `featured` pada hasil bulk juga harus menghapus key, karena
+aksi itu mengubah proyek tanpa melewati form edit.
 
 #tab(
   caption: [Matriks invalidasi per tabel dan aksi.],
@@ -496,6 +499,7 @@ mengubah proyek tanpa melewati form edit.
   [`project_images`], [store, update, destroy], [`featured`],
   [`categories`], [store, update, quickUpdate, \ bulk, bulkStore, destroy], [`categories`, `featured`],
   [`skills`], [store, update, quickUpdate, \ bulk, bulkStore, destroy], [`skills`],
+  [`technologies`], [update, quickUpdate, bulk, destroy], [`featured`],
   [`experiences`], [save, delete], [`experiences`],
   [`educations`], [save, delete], [`educations`],
   align: (left, left, left),
@@ -581,14 +585,14 @@ memakai token CSRF. Method `clearCache()` menghapus kelima key lalu kembali ke
 dashboard dengan pesan sukses.
 
 #fig(
-  image("assets/admin-dashboard.png", width: 92%),
+  image("assets/admin-dashboard.png", width: 80%),
   caption: [Dashboard dengan widget cache dan antrean. Kelima key berstatus Tersimpan.],
 )
 
 #v(0.8em)
 
 #fig(
-  image("assets/admin-dashboard-cache-cleared.png", width: 92%),
+  image("assets/admin-dashboard-cache-cleared.png", width: 80%),
   caption: [Setelah tombol ditekan, kelima key berstatus Kosong dan konfirmasi tampil.],
 )
 
@@ -652,27 +656,27 @@ pesan tersimpan.
   file: "app/Http/Controllers/ContactMessageController.php",
 )
 
-Dengan worker dimatikan, satu pesan dikirim melalui form. Response kembali dalam
-0,12 detik, sedangkan tabel `jobs` berisi satu baris. Setelah worker dijalankan,
-job selesai dalam tiga detik dan baris `jobs` kembali kosong.
+Dengan worker dimatikan, satu pesan dikirim melalui form. Response kembali
+tanpa menunggu job, sedangkan tabel `jobs` berisi satu baris. Setelah worker
+dijalankan, job selesai dalam tiga detik dan baris `jobs` kembali kosong.
 
 #codeblock(
   ```text
   2026-11-28 18:36:54 App\Jobs\SendContactNotification ............... RUNNING
   2026-11-28 18:36:57 App\Jobs\SendContactNotification ............... 3s DONE
   ```,
-  file: "queue:work --once",
+  file: "terminal",
 )
 
 #codeblock(
   ```text
   [2026-11-28 18:36:57] local.INFO: Notifikasi pesan kontak dikirim. {"contact_message_id":1,"name":"Atalariq","email":"atalariq.dev@outlook.com"}
   ```,
-  file: "storage/logs/laravel.log",
+  file: "terminal",
 )
 
 #fig(
-  image("assets/contact-success.png", width: 84%),
+  image("assets/contact-success.png", width: 78%),
   caption: [Form kontak setelah pesan tersimpan. Notifikasi belum tentu selesai saat halaman ini tampil.],
 )
 
@@ -726,9 +730,9 @@ pernah dikirim.
 == Serializable classes pada driver database
 
 Implementasi pertama menghasilkan gejala yang tidak menunjuk ke konfigurasi.
-Halaman proyek memunculkan peringatan `Attempt to read property "slug" on
-string`, lalu `on array`, lalu `on false`. Pemeriksaan nilai cache menunjukkan
-objek `__PHP_Incomplete_Class`, bukan koleksi model. Penyebabnya
+Halaman proyek memunculkan peringatan bahwa properti `slug` dibaca dari string,
+lalu dari array, lalu dari `false`. Pemeriksaan nilai cache menunjukkan objek
+`__PHP_Incomplete_Class`, bukan koleksi model. Penyebabnya
 `serializable_classes` bernilai `false` pada `config/cache.php`: Laravel membaca
 nilai cache dengan `allowed_classes` terbatas, sehingga kelas yang tidak
 terdaftar tidak dibentuk kembali @php_unserialize.
@@ -783,7 +787,7 @@ bertambah, worker tidak berjalan.
 
 == Pengujian otomatis
 
-Seluruh suite berisi 113 pengujian dengan 470 assertion dan lulus. Sebanyak 13
+Seluruh suite berisi 115 pengujian dengan 477 assertion dan lulus. Sebanyak 15
 pengujian baru mencakup cache dan antrean. Pengujian cache memakai store `array`
 agar hit dan miss bisa dibuat dalam satu proses, sedangkan pengujian antrean
 memakai `Queue::fake()` sehingga job tidak benar-benar dijalankan dan `sleep(3)`
@@ -793,7 +797,7 @@ tidak memperlambat suite.
   caption: [Berkas pengujian baru dan perilaku yang dicakup.],
   columns: (2.3fr, 3.2fr),
   header: ([Berkas], [Perilaku]),
-  [`PortfolioCacheTest`], [Cache terisi, muatan kedua tanpa query proyek, invalidasi project/category/skill, model event, tombol bersihkan, akses tamu],
+  [`PortfolioCacheTest`], [Cache terisi, muatan kedua tanpa query proyek, invalidasi project/category/skill/technology, model event, tombol bersihkan, akses tamu],
   [`ContactQueueTest`], [Dispatch job, `$tries`, log `failed()`, angka widget antrean],
   align: (left, left),
   size: 9pt,
@@ -801,8 +805,8 @@ tidak memperlambat suite.
 
 #codeblock(
   ```text
-  Tests:    113 passed (470 assertions)
-  Duration: 16.65s
+  Tests:    115 passed (477 assertions)
+  Duration: 16.61s
   ```,
   file: "test output",
 )
@@ -814,11 +818,10 @@ assertion status 200, misalnya cache yang terisi tetapi tidak pernah dibaca.
 
 == Adaptasi terhadap kondisi proyek
 
-Modul memakai Laravel 12 dan model `Contact`, sedangkan proyek ini memakai
-Laravel 13 dan sudah memiliki `ContactMessage` dari pertemuan 12. API cache dan
-queue yang dipakai sama, sehingga perbedaan versi tidak mengubah kode. Nama
-model disesuaikan agar tidak bertabrakan dengan `Contact` yang menyimpan tautan
-kontak halaman About.
+Proyek ini memakai Laravel 13 dan sudah memiliki `ContactMessage` dari
+pertemuan 12. API cache dan queue yang dipakai sama dengan Laravel 12, sehingga
+perbedaan versi tidak mengubah kode. Nama model disesuaikan agar tidak
+bertabrakan dengan `Contact` yang menyimpan tautan kontak halaman About.
 
 Experience dan Education belum punya CRUD admin, sehingga invalidasi dipasang
 pada model event. Jika kelak keduanya mendapat CRUD, pemanggilan `forget()` dapat
@@ -841,8 +844,9 @@ kedua, sedangkan experience dan education turun dari satu menjadi nol. Halaman
 dinamis.
 
 Invalidasi dipasang pada setiap jalur tulis. Proyek menghapus `featured`,
-kategori menghapus `categories` dan `featured`, skill menghapus `skills`, dan
-perubahan experience atau education dihapus melalui model event. Demonstrasi
+kategori menghapus `categories` dan `featured`, skill menghapus `skills`,
+teknologi menghapus `featured`, dan perubahan experience atau education dihapus
+melalui model event. Demonstrasi
 data basi menunjukkan cache berisi lima proyek sementara database berisi empat,
 lalu kembali sesuai setelah `Cache::forget()`.
 
@@ -850,7 +854,7 @@ Notifikasi kontak dipindahkan ke job `SendContactNotification` dengan dua
 percobaan. Response form kembali tanpa menunggu notifikasi, job tercatat di
 tabel `jobs`, dan kegagalan tercatat di `failed_jobs` beserta ID pesan pada log.
 Setelah kode diperbaiki, `queue:retry all` mengembalikan job ke antrean dan
-pekerjaan selesai. Seluruh alur diverifikasi oleh 113 pengujian dengan 470
+pekerjaan selesai. Seluruh alur diverifikasi oleh 115 pengujian dengan 477
 assertion.
 
 == Saran
