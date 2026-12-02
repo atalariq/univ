@@ -38,8 +38,6 @@
 
 #pagebreak()
 #toc(break-page: false)
-#tof(break-page: false)
-#tot(break-page: false)
 #pagebreak()
 
 = Kata Pengantar
@@ -61,19 +59,24 @@ Cara membaca:
 
 Website portofolio adalah aplikasi Laravel 13 dengan PHP 8.5, Tailwind 4, dan
 MariaDB 11. Aplikasi memiliki halaman publik (home, about, experience, education,
-projects) dan area admin `/post` (dashboard, projects, categories, technologies,
-skills, profile, styleguide).
+projects), area admin `/admin` (dashboard, projects, categories, technologies,
+skills, about, contacts, messages, profile, cache), dan API publik `/api`.
 
 == Arsitektur
 
-- `routes/web.php` memisahkan route publik dan area `/post`.
+- `routes/web.php` memisahkan route publik, form kontak, dan area `/admin`.
+- `routes/api.php` mengekspos proyek, kategori, dan teknologi.
 - `routes/auth.php` menangani login, logout, dan reset password.
-- Controller publik: `PortfolioController`, `ProjectController`.
+- Controller publik: `PortfolioController`, `ProjectController`,
+  `ContactMessageController`.
 - Controller admin: `DashboardController`, `ProjectController`,
   `ProjectGalleryController`, `CategoryController`, `TechnologyController`,
-  `SkillController`, `ProfileController`.
+  `SkillController`, `AboutController`, `ContactController`,
+  `AdminContactMessageController`, `ProfileController`.
+- Controller API: `Api\ProjectController`, `Api\CategoryController`,
+  `Api\TechnologyController`.
 - Model: `Project`, `Category`, `Technology`, `Skill`, `ProjectImage`,
-  `Experience`, `Education`, `User`.
+  `Experience`, `Education`, `AboutProfile`, `Contact`, `ContactMessage`, `User`.
 - View publik, admin, dan auth memakai layout dan komponen UI yang sama.
 
 == Skema data
@@ -82,14 +85,19 @@ skills, profile, styleguide).
   caption: [Tabel utama dan relasinya.],
   columns: (1.1fr, 1.8fr, 1.6fr),
   [Tabel], [Kolom penting], [Relasi],
-  [`projects`], [`title`, `slug`, `status`, `thumbnail`, `category_id`], [belongsTo category, hasMany images, belongsToMany technologies],
+  [`projects`], [`title`, `slug`, `status`, `is_featured`, `project_date`, `thumbnail`, `category_id`], [belongsTo category, hasMany images, belongsToMany technologies],
   [`categories`], [`name`, `slug`], [hasMany projects],
   [`technologies`], [`name`, `slug`], [belongsToMany projects],
-  [`skills`], [`name`, `level`], [mandiri],
+  [`skills`], [`name`, `category`, `sort_order`], [mandiri],
   [`project_images`], [`project_id`, `image`, `caption`, `sort_order`], [belongsTo project],
   [`experiences`], [`role`, `organization`, `period`, `sort_order`], [mandiri],
   [`educations`], [`institution`, `program`, `period`, `details`, `sort_order`], [mandiri],
+  [`about_profiles`], [`name`, `headline`, `bio`, `email`], [mandiri],
+  [`contacts`], [`label`, `url`, `sort_order`], [mandiri],
+  [`contact_messages`], [`name`, `email`, `subject`, `message`, `is_read`], [mandiri],
 )
+
+Tabel infrastruktur: `cache` (driver database), `jobs`, dan `failed_jobs`.
 
 == Route map
 
@@ -98,11 +106,14 @@ skills, profile, styleguide).
   columns: (0.6fr, 1.7fr, 1.7fr),
   [Akses], [URI], [Fungsi],
   [Publik], [`/`, `/about`, `/experience`, `/education`], [Halaman informasi],
-  [Publik], [`/projects`, `/projects/{slug}`], [Daftar dan detail project published],
+  [Publik], [`/projects`, `/projects/{project:slug}`], [Daftar dan detail project published],
+  [Publik], [`/contact`], [Form kontak dan throttle 3/menit],
+  [API], [`/api/projects`, `/api/projects/{project:slug}`, `/api/categories`, `/api/technologies`], [JSON, throttle 60/menit],
   [Auth], [`/login`, `/logout`], [Masuk dan keluar],
-  [Admin], [`/post/dashboard`], [Agregat dan ringkasan],
-  [Admin], [`/post/projects`, `/post/categories`, `/post/technologies`, `/post/skills`], [CRUD],
-  [Auth], [`/post/profile-saya`], [Profil dan avatar],
+  [Admin], [`/admin/dashboard`], [Agregat, cache, dan antrean],
+  [Admin], [`/admin/projects`, `/admin/categories`, `/admin/technologies`, `/admin/skills`], [CRUD],
+  [Admin], [`/admin/about`, `/admin/contacts`, `/admin/messages`, `/admin/profile`], [Konten dan pesan],
+  [Admin], [`POST /admin/cache/clear`], [Bersihkan lima key portofolio],
 )
 
 = Lingkungan dan Workflow
@@ -134,7 +145,7 @@ Aplikasi memakai token Tailwind 4 dan komponen Blade sendiri.
   `x-ui.avatar`, `x-ui.nav-link`, `x-ui.sidebar-link`.
 - Layout: publik, admin, auth.
 - Tidak ada library komponen, Alpine, atau JavaScript framework.
-- Styleguide admin: `/post/styleguide`.
+- Route styleguide sudah dihapus; komponen dipakai langsung di halaman.
 
 = Pertemuan 4 — Routing dan View
 
@@ -240,8 +251,8 @@ halaman @module_p8.
 
 == Kontrak modul
 
-Modul meminta Breeze, session authentication, grup route `/post`, middleware
-`EnsureAdmin`, dan latihan registrasi/profil/role @module_p9.
+Modul meminta Breeze, session authentication, grup route admin (`/post` saat itu),
+middleware `EnsureAdmin`, dan latihan registrasi/profil/role @module_p9.
 
 == Implementasi
 
@@ -257,7 +268,7 @@ Modul meminta Breeze, session authentication, grup route `/post`, middleware
   [Modul], [Implementasi], [Status],
   [Breeze], [Controller/request/view auth], [Selesai],
   [Login/logout], [Session regenerate, invalidate, CSRF], [Selesai],
-  [`/post` + `auth`], [Grup route admin], [Selesai],
+  [`/post` + `auth`], [Grup route admin; pindah ke `/admin` pada P11], [Selesai],
   [`EnsureAdmin`], [Role `admin`, 403 non-admin], [Selesai],
   [Latihan], [Registrasi 404, navbar, profil, role], [Selesai],
 )
@@ -291,6 +302,105 @@ hapus file lama, gallery multiple upload, disk public, dan penugasan lanjutan
   [Pengayaan], [Published/Draft, Skill Teratas, `withCount`, experience/education], [Selesai],
 )
 
+= Pertemuan 11 — Search, Filter, dan Sorting
+
+== Kontrak modul
+
+Modul meminta pencarian, filter kategori dan teknologi, sorting, pagination,
+halaman detail proyek, serta pengelolaan data yang lebih lengkap di admin
+@module_p11.
+
+== Implementasi
+
+- Scope `search` dan `sorted`, filter kategori/teknologi, empat mode sorting,
+  pagination dengan `withQueryString()`, dan detail berdasarkan slug.
+- Admin pindah dari `/post` ke `/admin`, dengan quick edit, bulk action, dan bulk
+  add untuk proyek, kategori, skill, dan teknologi.
+- Commit `d78b48b`; laporan rinci ada di
+  `../p11-search-filter-sorting/report.pdf` @repo_p11.
+
+== Modul vs laprak
+
+#tbl(
+  caption: [Pertemuan 11: modul dan implementasi.],
+  columns: (1.7fr, 2fr, 0.8fr),
+  [Modul], [Implementasi], [Status],
+  [Pencarian], [`scopeSearch`, input `search`], [Selesai],
+  [Filter], [Kategori dan teknologi, `withQueryString()`], [Selesai],
+  [Sorting], [Terbaru, terlama, judul, tanggal proyek], [Selesai],
+  [Pagination], [9/18/27 per halaman, tiga kolom desktop], [Selesai],
+  [Detail proyek], [`/projects/{project:slug}`, draft 404], [Selesai],
+  [Admin], [`/admin`, quick edit, bulk, bulk add], [Selesai],
+)
+
+= Pertemuan 12 — REST API dan Rate Limiting
+
+== Kontrak modul
+
+Modul meminta REST API untuk proyek, kategori, dan teknologi, API Resource,
+rate limiting, form kontak, serta pengelolaan pesan di admin @module_p12.
+
+== Implementasi
+
+- `routes/api.php` dengan empat endpoint publik, `ProjectResource`, dan
+  `CategoryResource`/`TechnologyResource` bergaya `whenCounted`.
+- Named limiter `portfolio-api` 60/menit per IP dan `contact` 3/menit per IP.
+- Tabel `contact_messages`, form `/contact`, daftar/detail pesan admin, dan
+  hitungan pesan belum dibaca di dashboard.
+- Commit `93d0833`; laporan rinci ada di
+  `../p12-rest-api-rate-limit/report.pdf` @repo_p12.
+
+== Modul vs laprak
+
+#tbl(
+  caption: [Pertemuan 12: modul dan implementasi.],
+  columns: (1.7fr, 2fr, 0.8fr),
+  [Modul], [Implementasi], [Status],
+  [API proyek], [`/api/projects`, filter, sorting, pagination], [Selesai],
+  [Detail proyek], [`/api/projects/{project:slug}`, draft 404], [Selesai],
+  [Kategori dan teknologi], [Endpoint dengan `projects_count`], [Selesai],
+  [Rate limit], [`portfolio-api` 60/menit, `contact` 3/menit], [Selesai],
+  [Form kontak], [Validasi, simpan, throttle, CSRF], [Selesai],
+  [Admin messages], [Daftar, detail, status baca, dashboard], [Selesai],
+)
+
+= Pertemuan 13 — Cache dan Queue
+
+== Kontrak modul
+
+Modul meminta cache halaman publik dengan `Cache::remember()` dan
+`Cache::forget()`, pengukuran query, job notifikasi kontak, worker, failed job,
+retry, dan widget status di admin @module_p13.
+
+== Implementasi
+
+- `PortfolioCache` dengan lima key: `portfolio.featured` (30 menit),
+  `portfolio.categories`, `portfolio.skills`, `portfolio.experiences`, dan
+  `portfolio.educations` (60 menit).
+- Invalidasi pada jalur tulis proyek, kategori, skill, teknologi, experience,
+  dan education.
+- `SendContactNotification` dengan `$tries = 2`, `failed()` log, dan pengelolaan
+  `failed_jobs`; dashboard menampilkan status cache, pending jobs, dan failed jobs.
+- Skrip `database/scripts/measure-queries.php` mereproduksi angka query dengan
+  `SESSION_DRIVER=file`; suite 115 test dan 477 assertion.
+- Commit `ebb1a5a`; laporan rinci ada di
+  `../p13-cache-queue/report.pdf` @repo_p13.
+
+== Modul vs laprak
+
+#tbl(
+  caption: [Pertemuan 13: modul dan implementasi.],
+  columns: (1.7fr, 2fr, 0.8fr),
+  [Modul], [Implementasi], [Status],
+  [Cache featured], [`portfolio.featured`, TTL 1800 detik], [Selesai],
+  [Cache taxonomy], [Kategori, skill, experience, education, TTL 3600 detik], [Selesai],
+  [Invalidasi], [Proyek, kategori, skill, teknologi, model event], [Selesai],
+  [Pengukuran], [Skrip `DB::listen`, total dan domain query], [Selesai],
+  [Queue], [`SendContactNotification`, driver database], [Selesai],
+  [Failed job], [`$tries = 2`, `failed()`, `queue:retry`], [Selesai],
+  [Widget admin], [Status cache, pending jobs, failed jobs], [Selesai],
+)
+
 = Roadmap Pertemuan Berikutnya
 
 Bab ini diperbarui setiap Kamis setelah modul baru dibagikan.
@@ -299,10 +409,10 @@ Bab ini diperbarui setiap Kamis setelah modul baru dibagikan.
   caption: [Rencana pertemuan berikutnya dan status kompendium.],
   columns: (0.7fr, 1.8fr, 1.2fr, 0.8fr),
   [Pertemuan], [Topik], [Rencana tanggal], [Status],
-  [11], [Export/Import], [12 November 2026], [Akan datang],
-  [12], [Email/Notification/Queue atau REST API], [19 November 2026], [Akan datang],
-  [13], [API], [26 November 2026], [Akan datang],
-  [14], [Deployment, Docker, CI/CD], [3 Desember 2026], [Akan datang],
+  [11], [Search, filter, dan sorting], [12 November 2026], [Selesai],
+  [12], [REST API dan rate limiting], [18 November 2026], [Selesai],
+  [13], [Cache dan queue], [26 November 2026], [Selesai],
+  [14], [Testing dan deployment], [3 Desember 2026], [Akan datang],
 )
 
 = Lampiran
@@ -319,13 +429,19 @@ Bab ini diperbarui setiap Kamis setelah modul baru dibagikan.
   [8], [`3b0ed22`, `74a4feb`], [Seeder, pagination, environment],
   [9], [`cc227ab`], [Breeze, role, middleware],
   [10], [`43a5291` … `17a64d1`], [Dashboard, upload, gallery],
-  [Final], [`d78b48b`], [Design system, mise, container],
+  [11], [`d78b48b`], [Search, filter, sorting, admin `/admin`],
+  [12], [`93d0833`], [REST API, rate limit, contact messages],
+  [13], [`ebb1a5a`], [Cache, queue, pengukuran query],
+  [Final], [`7a72d43`], [Merge P12/P13 ke `main`],
 )
 
 == Status laporan
 
 - Laporan P9: `../p9-authentication/report.pdf`
 - Laporan P10: `../p10-dashboard-upload-gallery/report.pdf`
+- Laporan P11: `../p11-search-filter-sorting/report.pdf`
+- Laporan P12: `../p12-rest-api-rate-limit/report.pdf`
+- Laporan P13: `../p13-cache-queue/report.pdf`
 - Laporan P4–P8: folder `../p4-*` sampai `../p8-*`
 
 == Cara memperbarui kompendium

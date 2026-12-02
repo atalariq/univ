@@ -40,6 +40,24 @@ module_p10:
   author: "Achmad Choirudin Emcha, S.Kom., M.Eng."
   date: 2026-11-03
 
+module_p11:
+  type: misc
+  title: "Search, Filter, dan Sorting: Praktikum Pemrograman Web 2 Pertemuan 11"
+  author: "Achmad Choirudin Emcha, S.Kom., M.Eng."
+  date: 2026-11-12
+
+module_p12:
+  type: misc
+  title: "REST API dan Rate Limiting: Praktikum Pemrograman Web 2 Pertemuan 12"
+  author: "Achmad Choirudin Emcha, S.Kom., M.Eng."
+  date: 2026-11-18
+
+module_p13:
+  type: misc
+  title: "Cache dan Queue: Praktikum Pemrograman Web 2 Pertemuan 13"
+  author: "Achmad Choirudin Emcha, S.Kom., M.Eng."
+  date: 2026-11-26
+
 repo_p4:
   type: web
   title: "PPWL Portfolio, kode Pertemuan 4"
@@ -76,8 +94,20 @@ repo_p10:
   url: "https://github.com/atalariq/ppwl-portfolio/tree/17a64d1"
   urldate: 2026-11-05
 
-repo_final:
+repo_p11:
   type: web
-  title: "PPWL Portfolio, kode final kompendium"
+  title: "PPWL Portfolio, kode Pertemuan 11"
   url: "https://github.com/atalariq/ppwl-portfolio/tree/d78b48b"
-  urldate: 2026-11-05
+  urldate: 2026-12-03
+
+repo_p12:
+  type: web
+  title: "PPWL Portfolio, kode Pertemuan 12"
+  url: "https://github.com/atalariq/ppwl-portfolio/tree/93d0833"
+  urldate: 2026-12-03
+
+repo_p13:
+  type: web
+  title: "PPWL Portfolio, kode Pertemuan 13"
+  url: "https://github.com/atalariq/ppwl-portfolio/tree/ebb1a5a"
+  urldate: 2026-12-03
