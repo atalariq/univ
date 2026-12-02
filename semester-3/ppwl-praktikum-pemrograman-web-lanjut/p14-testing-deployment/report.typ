@@ -43,7 +43,7 @@
     queue
     app
     ```,
-    file: "docker compose config --services",
+    file: "terminal",
   )
 ]
 
@@ -426,7 +426,7 @@ Perintah Compose membaca konfigurasi tanpa menjalankan container:
   queue
   app
   ```,
-  file: "docker compose config --services",
+  file: "terminal",
 )
 
 == Build dan batas lingkungan
@@ -464,7 +464,7 @@ mesin ini. Konfigurasi Compose tetap tervalidasi, dan suite test berjalan penuh.
   caption: [Status verifikasi P14.],
   columns: (1.9fr, 2.3fr, 0.8fr),
   header: ([Pemeriksaan], [Cara], [Status]),
-  [Suite test], [`php artisan test`, 115/477], [Lulus],
+  [Suite test], [`php artisan test` (115/477)], [Lulus],
   [Konfigurasi Compose], [`docker compose config --services`], [Lulus],
   [Dockerfile], [Tinjau tahap dan perintah build], [Lulus],
   [Build image], [`up -d --build`], [Gagal: daemon],
