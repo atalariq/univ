@@ -1,5 +1,11 @@
 # Changelog Kompendium
 
+## [2026-12-03] — Edisi P14
+
+- Menambahkan bab P14 (testing dan deployment), termasuk status build Docker.
+- Memperbarui roadmap, commit map, status laporan, dan referensi ke P14.
+- Compile: 14 halaman.
+
 ## [2026-12-03] — Edisi P13
 
 - Menambahkan bab P11 (search, filter, sorting), P12 (REST API dan rate limiting),

@@ -1,7 +1,7 @@
 #import "@atalariq/lab-report:3.0.0": *
 
 #set par(justify: true)
-#show: report.with(bib: bibliography("references.yaml"))
+#show: report.with(bib: bibliography("references.yaml", style: "ieee"))
 #set heading(numbering: "1.1.1")
 
 // Cover
@@ -157,7 +157,7 @@ home, about, education, dan projects @module_p4.
 == Implementasi
 
 - Route dan view publik di `routes/web.php` dan `resources/views/`.
-- Commit `6d4bdbd` @repo_p4.
+- Commit `6d4bdbd`.
 
 == Modul vs laprak
 
@@ -180,7 +180,7 @@ Modul memperkenalkan controller, model Eloquent, dan form insert @module_p5.
 
 - `ProjectController` dan model `Project`.
 - Form create project.
-- Commit `6fa9cb2` @repo_p5.
+- Commit `6fa9cb2`.
 
 == Modul vs laprak
 
@@ -401,6 +401,40 @@ retry, dan widget status di admin @module_p13.
   [Widget admin], [Status cache, pending jobs, failed jobs], [Selesai],
 )
 
+= Pertemuan 14 — Testing dan Deployment
+
+== Kontrak modul
+
+Modul meminta feature test, `phpunit.xml`, factory, Dockerfile multi-stage,
+Docker Compose untuk app/queue/db, deployment, dan verifikasi pasca-deploy
+@module_p14.
+
+== Implementasi
+
+- Suite 115 test dan 477 assertion; `phpunit.xml` memakai SQLite in-memory,
+  cache array, queue sync, dan session array.
+- Dockerfile tiga tahap (vendor, assets, runtime); `compose.prod.yaml`
+  menjalankan `app`, `queue`, dan `db`. Service `queue` ditambahkan agar worker
+  hidup sebagai proses terpisah.
+- Build image dicoba; daemon Docker rootless berhenti saat kompilasi ekstensi,
+  sehingga verifikasi browser production belum selesai.
+- Commit `9cb20d9`; laporan rinci ada di
+  `../p14-testing-deployment/report.pdf` @repo_p14.
+
+== Modul vs laprak
+
+#tbl(
+  caption: [Pertemuan 14: modul dan implementasi.],
+  columns: (1.7fr, 2fr, 0.8fr),
+  [Modul], [Implementasi], [Status],
+  [Feature test], [115 test, 477 assertion], [Selesai],
+  [`phpunit.xml`], [SQLite, array cache, sync queue], [Selesai],
+  [Factory], [`UserFactory` dan helper test], [Adaptasi],
+  [Dockerfile], [Tiga tahap, nginx + php-fpm + supervisor], [Selesai],
+  [Compose], [`app`, `queue`, `db`, volume, healthcheck], [Selesai],
+  [Deploy], [Build dicoba; daemon berhenti], [Sebagian],
+)
+
 = Roadmap Pertemuan Berikutnya
 
 Bab ini diperbarui setiap Kamis setelah modul baru dibagikan.
@@ -412,7 +446,7 @@ Bab ini diperbarui setiap Kamis setelah modul baru dibagikan.
   [11], [Search, filter, dan sorting], [12 November 2026], [Selesai],
   [12], [REST API dan rate limiting], [18 November 2026], [Selesai],
   [13], [Cache dan queue], [26 November 2026], [Selesai],
-  [14], [Testing dan deployment], [3 Desember 2026], [Akan datang],
+  [14], [Testing dan deployment], [3 Desember 2026], [Selesai],
 )
 
 = Lampiran
@@ -432,7 +466,8 @@ Bab ini diperbarui setiap Kamis setelah modul baru dibagikan.
   [11], [`d78b48b`], [Search, filter, sorting, admin `/admin`],
   [12], [`93d0833`], [REST API, rate limit, contact messages],
   [13], [`ebb1a5a`], [Cache, queue, pengukuran query],
-  [Final], [`7a72d43`], [Merge P12/P13 ke `main`],
+  [14], [`9cb20d9`], [Testing, deployment, queue service],
+  [Final], [`d6cb24c`], [P14 branch dan changelog],
 )
 
 == Status laporan
@@ -442,6 +477,7 @@ Bab ini diperbarui setiap Kamis setelah modul baru dibagikan.
 - Laporan P11: `../p11-search-filter-sorting/report.pdf`
 - Laporan P12: `../p12-rest-api-rate-limit/report.pdf`
 - Laporan P13: `../p13-cache-queue/report.pdf`
+- Laporan P14: `../p14-testing-deployment/report.pdf`
 - Laporan P4–P8: folder `../p4-*` sampai `../p8-*`
 
 == Cara memperbarui kompendium
