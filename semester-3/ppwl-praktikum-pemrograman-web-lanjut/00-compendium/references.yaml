@@ -58,17 +58,11 @@ module_p13:
   author: "Achmad Choirudin Emcha, S.Kom., M.Eng."
   date: 2026-11-26
 
-repo_p4:
-  type: web
-  title: "PPWL Portfolio, kode Pertemuan 4"
-  url: "https://github.com/atalariq/ppwl-portfolio/tree/6d4bdbd"
-  urldate: 2026-11-05
-
-repo_p5:
-  type: web
-  title: "PPWL Portfolio, kode Pertemuan 5"
-  url: "https://github.com/atalariq/ppwl-portfolio/tree/6fa9cb2"
-  urldate: 2026-11-05
+module_p14:
+  type: misc
+  title: "Testing dan Deployment: Praktikum Pemrograman Web 2 Pertemuan 14"
+  author: "Achmad Choirudin Emcha, S.Kom., M.Eng."
+  date: 2026-12-03
 
 repo_p6:
   type: web
@@ -110,4 +104,10 @@ repo_p13:
   type: web
   title: "PPWL Portfolio, kode Pertemuan 13"
   url: "https://github.com/atalariq/ppwl-portfolio/tree/ebb1a5a"
+  urldate: 2026-12-03
+
+repo_p14:
+  type: web
+  title: "PPWL Portfolio, kode Pertemuan 14"
+  url: "https://github.com/atalariq/ppwl-portfolio/tree/9cb20d9"
   urldate: 2026-12-03
