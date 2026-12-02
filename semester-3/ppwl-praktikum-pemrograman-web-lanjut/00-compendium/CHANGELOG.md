@@ -3,9 +3,10 @@
 ## [2026-12-03] — Edisi P14 + Peta Konsep
 
 - Menambahkan bab P14 (testing dan deployment), termasuk status build Docker.
-- Menambahkan Peta Konsep 42 konsep dari P4–P14: definisi, masalah, kapan,
+- Menambahkan Peta Konsep 41 konsep dari P4–P14: definisi, masalah, kapan,
   dan cara pakai.
-- Menambahkan `RINGKASAN.md` dan `ringkasan.pdf` untuk review cepat.
+- Menambahkan `RINGKASAN.md` dan `ringkasan.pdf` berisi 43 tanya-jawab untuk
+  review cepat.
 - Memperbarui roadmap, commit map, status laporan, dan referensi ke P14.
 - Compile: 21 halaman.
 
