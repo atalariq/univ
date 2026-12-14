@@ -18,11 +18,18 @@ Factory berbeda dari seeder: seeder mengisi data awal aplikasi, factory membuat
 data untuk satu test.
 
 Proyek ini sudah memiliki suite feature test lintas pertemuan. Pada P14 suite
-berisi 115 test dan 477 assertion, berjalan sekitar 16,6 detik dengan PHP 8.4.26.
-Sebagian besar test memakai helper privat (`project()`, `admin()`) dan
+berisi 116 test dan 482 assertion, berjalan sekitar 18,4 detik dengan PHP 8.5.8
+statis. Sebagian besar test memakai helper privat (`project()`, `admin()`) dan
 `UserFactory`; factory domain lain belum diperlukan karena test menulis data
 secara eksplisit. Perbedaan ini dicatat sebagai adaptasi, bukan sebagai
 kekurangan cakupan.
+
+Lima test membuat gambar palsu dengan `UploadedFile::fake()->image('*.jpg')`.
+Helper itu memanggil GD di memori, jadi tidak ada berkas gambar yang dibaca.
+PHP yang dipakai `mise` sebelumnya dikompilasi dari source dan GD-nya tidak
+selalu membawa codec JPEG. Sekarang PHP datang dari build statis
+`static-php-cli` 8.5.8 yang dipin, dan `scripts/doctor.php` memeriksa
+`function_exists('imagejpeg')` sebelum PHPUnit mulai.
 
 ## Bagian B: Deployment
 
@@ -52,8 +59,10 @@ baru setelah container diganti.
 - `APP_URL` production proyek adalah `http://127.0.0.1:8080` untuk verifikasi
   lokal. `SESSION_SECURE_COOKIE=true` harus dimatikan atau diganti HTTPS saat
   login diuji lewat HTTP.
-- Tidak ada pipeline CI/CD di repo; deployment dijalankan manual. Modul B1–B13
-  juga tidak membangun pipeline, hanya alur Docker Compose.
+- Repo punya dua remote: GitHub untuk pengembangan dan GitLab untuk alur
+  praktikum. `.gitlab-ci.yml` menjalankan `test` dan `compose:validate`, tanpa
+  job deploy. Modul B1–B13 juga tidak membangun pipeline, hanya alur Docker
+  Compose.
 
 ## Poin kunci
 
@@ -81,4 +90,4 @@ baru setelah container diganti.
 
 - `module.local.pdf`, Bagian A (Testing) dan Bagian B (Production, B1–B13).
 - `report.typ` dan `report.pdf`, laporan praktikum pertemuan 14.
-- Kode: `code/` branch `pertemuan14`, commit `9cb20d9`.
+- Kode: `code/` branch `pertemuan14`, commit `47171ba`.

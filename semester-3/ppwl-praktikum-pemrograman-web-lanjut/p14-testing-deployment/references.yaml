@@ -5,7 +5,7 @@ repo_p14:
   date: 2026
   publisher: "GitHub"
   url:
-    value: "https://github.com/atalariq/ppwl-portfolio/tree/9cb20d9910e1f99505a58d5b5ed47a344796c1f7"
+    value: "https://github.com/atalariq/ppwl-portfolio/tree/aa9c8368a81c7cdf1356a478885ff46ba5affaed"
     date: 2026-12-03
 
 laravel_testing:
@@ -41,4 +41,18 @@ phpunit:
   title: "PHPUnit Documentation"
   url:
     value: "https://docs.phpunit.de/"
+    date: 2026-12-03
+
+static_php:
+  type: web
+  title: "static-php-cli: build standalone PHP binaries"
+  url:
+    value: "https://static-php.dev/en/"
+    date: 2026-12-03
+
+gitlab_ci:
+  type: web
+  title: "CI/CD YAML syntax reference, GitLab Docs"
+  url:
+    value: "https://docs.gitlab.com/ee/ci/yaml/"
     date: 2026-12-03

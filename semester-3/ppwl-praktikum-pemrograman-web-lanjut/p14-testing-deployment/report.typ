@@ -29,8 +29,8 @@
 
   #codeblock(
     ```text
-    Tests:    115 passed (477 assertions)
-    Duration: 15.83s
+    Tests:    116 passed (482 assertions)
+    Duration: 18.36s
     ```,
     file: "test output",
   )
@@ -44,6 +44,34 @@
     app
     ```,
     file: "terminal",
+  )
+
+  == Batas rate limit API
+
+  Enam puluh dua request berurutan ke `/api/projects` dalam satu menit:
+
+  #codeblock(
+    ```text
+    59 200
+     3 429
+    ```,
+    file: "terminal",
+  )
+
+  == Audit dependensi sebelum pembaruan
+
+  #codeblock(
+    ```text
+    high   laravel/framework      >=13.0.0,<13.38.0   DoS via crafted JSON request body
+    medium laravel/framework      >=13.0.0,<13.43.0   Empty array key validation bypass
+    low    laravel/framework      >=13.0.0,<13.40.0   Task output injection
+    high   league/commonmark      >=2.0.0,<=2.10.1    Quadratic-time DoS
+    medium league/commonmark      >=1.3.0,<=2.10.1    DisallowedRawHtml bypass
+    medium symfony/mime           >=7.3.0,<8.1.x      Email header injection
+    medium symfony/routing        >=4.1.0             Host placeholder matching
+    ```,
+    file: "composer audit",
+    numbering: false,
   )
 ]
 
@@ -113,7 +141,7 @@ berbeda dari hasil di laptop.
 
 Pertemuan ini menyatukan dua pekerjaan itu: feature test sebagai bukti perilaku
 dan Docker Compose sebagai cara memindahkan aplikasi. Laporan ini memakai kode
-pada branch `pertemuan14`, commit `9cb20d99` @repo_p14.
+pada branch `pertemuan14`, commit `aa9c836` @repo_p14.
 
 == Rumusan Masalah
 
@@ -258,35 +286,56 @@ login, CRUD, API, rate limit, queue, `.env`, dan log harus diperiksa
 
 == Lingkungan dan reproduksi
 
-Pekerjaan dilakukan pada repository `ppwl-portfolio`, branch `pertemuan14`,
-dengan commit acuan `9cb20d9910e1f99505a58d5b5ed47a344796c1f7`. Pengujian
-memakai PHP 8.4.26, Laravel 13.32.0, Node.js 24.22.3, dan SQLite in-memory.
-Docker yang tersedia adalah Docker 29.9.3 dengan Compose 5.7.1. Repositori
-mem-pin PHP 8.5.12 dan Node.js 24.21.0 melalui `.mise.toml`; selisih versi patch
-ini tidak mengubah API yang dipakai.
+Pekerjaan dilakukan pada repository `ppwl-portfolio`, branch `pertemuan14`.
+Pengujian memakai PHP 8.5.8 (build statis), Laravel 13.45.0, Node.js 24.21.0,
+dan SQLite in-memory. Image production berjalan dengan PHP 8.5.13 dari
+`php:8.5-fpm-alpine`. Docker yang tersedia adalah Docker 29.9.3 dengan Compose
+5.7.1.
+
+`mise` tidak lagi mengompilasi PHP. `.mise.toml` hanya mem-pin Node; PHP dan
+Composer diunduh sebagai build statis oleh `scripts/install-php.sh` dan dipin
+versi serta sha256-nya. Perintah reproduksi menjadi:
 
 #codeblock(
   ```bash
   git clone https://github.com/atalariq/ppwl-portfolio.git
   cd ppwl-portfolio
-  git checkout 9cb20d9910e1f99505a58d5b5ed47a344796c1f7
-  mise run setup
-  php artisan test
+  mise install          # hanya Node
+  mise run setup        # memanggil php:install lebih dulu
+  mise run doctor       # cek PHP, ekstensi, GD/JPEG
+  mise run test
   ```,
   file: "terminal",
 )
 
+#codeblock(
+  ```text
+  PHP             8.5.8 (cli)
+  gd              ok
+  intl            ok
+  zip             ok
+  pdo:mysql       ok
+  pdo:sqlite      ok
+  gd: JPEG        ok
+  gd: imagejpeg   ok
+  node            v24.21.0 (tidak wajib untuk test)
+  Semua pemeriksaan lulus.
+  ```,
+  file: "mise run doctor",
+  numbering: false,
+)
+
 == Suite feature test
 
-Suite berisi 115 test dan 477 assertion. Perintah `php artisan test` selesai
-dalam 15,83 detik. Sebaran test per area:
+Suite berisi 116 test dan 482 assertion. Perintah `php artisan test` selesai
+dalam 18,36 detik. Sebaran test per area:
 
 #tab(
   caption: [Sebaran feature test per area.],
-  columns: (1.7fr, 2.2fr, 0.7fr),
+  columns: (1.3fr, 2.9fr, 0.6fr),
   header: ([Area], [Berkas], [Test]),
   [Autentikasi dan profil], [`AuthTest`, `PasswordResetTest`, `PasswordUpdateTest`, `ProfileTest`], [25],
-  [Proyek], [`ProjectCrudTest`, `ProjectSearchFilterTest`, `ProjectAdminActionsTest`, `ProjectUploadTest`, `ProjectGalleryTest`, `UploadErrorTest`], [35],
+  [Proyek], [`ProjectCrudTest`, `ProjectSearchFilterTest`, `ProjectAdminActionsTest`, `ProjectUploadTest`, `ProjectGalleryTest`, `UploadErrorTest`], [36],
   [Taksonomi], [`TaxonomyCrudTest`, `TaxonomyActionsTest`], [13],
   [Publik, cache, kontak], [`PublicPageTest`, `PortfolioCacheTest`, `ContactMessageTest`, `ContactQueueTest`, `AboutContactTest`, `DashboardTest`, `AdminMessageTest`], [34],
   [API], [`ProjectApiTest`, `CategoryApiTest`, `ApiRateLimitTest`], [7],
@@ -297,8 +346,8 @@ dalam 15,83 detik. Sebaran test per area:
 
 #codeblock(
   ```text
-  Tests:    115 passed (477 assertions)
-  Duration: 15.83s
+  Tests:    116 passed (482 assertions)
+  Duration: 18.36s
   ```,
   file: "test output",
 )
@@ -308,6 +357,79 @@ yang mengembalikan 404 untuk draft, rate limit yang menghasilkan 429 pada reques
 ke-61, validasi kontak yang kembali ke form, dan cache yang tidak menjalankan
 query proyek pada muatan kedua. Test juga menjadi jaring pengaman saat cache dan
 queue ditambahkan pada pertemuan sebelumnya.
+
+== Lingkungan uji yang reproducible
+
+Lima test membuat gambar palsu dengan `UploadedFile::fake()->image('*.jpg')`:
+tiga di `ProjectGalleryTest` dan dua di `ProfileTest`. Helper itu memanggil GD di
+memori, lalu menulis hasilnya ke `tmpfile()`. Tidak ada berkas gambar di disk
+yang dibaca, dan `app/` sendiri tidak pernah memanggil GD: gallery dan avatar
+hanya memindahkan unggahan, sedangkan aturan `dimensions` memakai
+`getimagesize()` dari PHP inti.
+
+Karena itu kegagalan gambar tidak ada hubungannya dengan aset yang hilang.
+Laravel memeriksa dua hal berurutan di `FileFactory`: `imagecreatetruecolor`,
+lalu `image{$extension}`. Pesan galat hanya muncul kalau pemeriksaan pertama
+lolos, dan namanya menyebut fungsi yang tidak ada:
+
+#codeblock(
+  ```text
+  LogicException: imagejpeg function is not defined and image cannot be generated.
+  ```,
+  file: "php artisan test pada PHP tanpa codec JPEG",
+  numbering: false,
+)
+
+Artinya ekstensi GD terpasang, tetapi di-build tanpa codec JPEG.
+
+Kondisi itu muncul di mesin praktikum karena `mise` mengompilasi PHP dari source
+lewat vfox-php. Hasil kompilasinya bergantung pada header library yang tersedia
+saat itu, sehingga GD bisa ada tanpa JPEG. Di mesin NixOS, jalur yang sama gagal
+lebih awal: `make`, `autoconf`, `bison`, dan `re2c` tidak tersedia, dan tidak ada
+`/usr/include` maupun `/usr/lib` tempat `configure` mencari header.
+
+Perbaikannya mengganti sumber PHP, bukan menambal test. `scripts/install-php.sh`
+mengunduh build statis `static-php-cli` (PHP 8.5.8, bundle `bulk`) dan Composer
+2.11.3, memverifikasi keduanya dengan sha256 yang dipin, lalu mengekstraknya ke
+`.php/` @static_php. `.mise.toml` menambahkan `.php/bin` ke `PATH` lewat
+`[env] _.path`, sehingga `mise run`, `mise x -- php`, `composer`, dan
+`vendor/bin/*` memakai interpreter yang sama. Bundle `bulk` membawa `gd` dengan
+JPEG, PNG, dan FreeType, `intl`, `zip`, `pdo_mysql`, serta `pdo_sqlite`. Himpunan
+ini sama dengan yang dikompilasi image production.
+
+Agar kegagalan yang sama tidak lagi muncul sebagai `LogicException` di tengah
+suite, `scripts/doctor.php` memeriksa versi PHP, ekstensi, driver PDO, dan
+`function_exists('imagejpeg')`. `tests/bootstrap.php` menjalankan pemeriksaan itu
+sebelum PHPUnit mulai, dan `composer test` memanggilnya lebih dulu. Efeknya bisa
+dilihat dengan mematikan fungsinya secara sengaja:
+
+#codeblock(
+  ```text
+  $ mise x -- php -d disable_functions=imagejpeg vendor/bin/phpunit \
+        --filter=ProjectGalleryTest
+  Error in bootstrap script: RuntimeException:
+  Environment test belum siap:
+   - Fungsi imagejpeg tidak tersedia, padahal test membuat gambar palsu.
+  Jalankan: mise run php:install && mise run doctor
+  ```,
+  file: "terminal",
+)
+
+Pesan itu menyebut satu fungsi yang hilang dan satu perintah perbaikan.
+Sebelumnya, dua dari lima test di `ProjectGalleryTest` gagal dengan
+`LogicException` yang menunjuk ke dalam `vendor/`.
+
+Menjalankan suite di clone baru memunculkan dua ketergantungan lain yang tidak
+terlihat di mesin pengembangan. Tanpa `.env`, Laravel berhenti dengan
+`MissingAppKeyException`. Tanpa `public/build`, 28 test gagal dengan
+`ViteManifestNotFoundException` karena view memakai `@vite`. Keduanya bukan
+bagian dari modul, tetapi keduanya membuat hasil test bergantung pada sisa
+pekerjaan lokal.
+
+`phpunit.xml` sekarang menetapkan `APP_KEY`, dan `tests/TestCase.php` memanggil
+`withoutVite()`. Pipeline GitLab menyalin `.env.example` menjadi `.env` sebelum
+test, karena phpdotenv membaca berkas itu saat boot dan PHPUnit mengubah
+peringatan berkas hilang menjadi warning.
 
 == Factory dan helper
 
@@ -355,11 +477,12 @@ test. Factory domain dapat ditambahkan kemudian tanpa mengubah perilaku test.
   ```dockerfile
   FROM docker.io/library/php:8.5-fpm-alpine AS runtime
 
+  ARG PHP_EXT_JOBS=2
+
   RUN apk add --no-cache nginx supervisor icu-dev libzip-dev \
           libpng-dev libjpeg-turbo-dev freetype-dev oniguruma-dev \
-      && docker-php-ext-install pdo_mysql zip intl \
       && docker-php-ext-configure gd --with-freetype --with-jpeg \
-      && docker-php-ext-install gd
+      && docker-php-ext-install -j"${PHP_EXT_JOBS}" pdo_mysql zip intl gd
 
   COPY --from=vendor /app /var/www/html
   COPY --from=assets /app/public/build /var/www/html/public/build
@@ -378,32 +501,33 @@ Image akhir tidak membawa Node atau Composer. `docker/entrypoint.sh` menjalankan
 
 `compose.prod.yaml` menjalankan tiga service: `app`, `queue`, dan `db`.
 `app` membuka port 8080, memakai `.env.prod`, dan menunggu `db` sehat. `queue`
-memakai image yang sama, berjalan sebagai `www-data`, dan menjalankan
-`php artisan queue:work --sleep=3 --tries=3 --max-time=3600`. `db` memakai
-MariaDB 11 dengan healthcheck dan volume `db-data`; upload disimpan di volume
-`app-storage`.
+berjalan sebagai `www-data` dan menjalankan
+`php artisan queue:work --sleep=3 --tries=3 --max-time=3600`. Kedua service
+memakai satu image bernama `ppwl-prod:local`, jadi Compose tidak membangun dua
+image dari source yang sama. `db` memakai MariaDB 11 dengan healthcheck dan
+volume `db-data`; upload disimpan di volume `app-storage`.
 
 #codeblock(
   ```yaml
+  x-app: &app
+    build: .
+    image: ppwl-prod:local
+    env_file: [.env.prod]
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - app-storage:/var/www/html/storage/app/public
+
   services:
     app:
-      build: .
-      env_file: [.env.prod]
+      <<: *app
       ports: ["8080:80"]
-      depends_on:
-        db:
-          condition: service_healthy
-      volumes:
-        - app-storage:/var/www/html/storage/app/public
 
     queue:
-      build: .
+      <<: *app
       user: www-data
-      env_file: [.env.prod]
       command: ["php", "artisan", "queue:work", "--sleep=3", "--tries=3"]
-      depends_on:
-        db:
-          condition: service_healthy
 
     db:
       image: docker.io/library/mariadb:11
@@ -429,20 +553,24 @@ Perintah Compose membaca konfigurasi tanpa menjalankan container:
   file: "terminal",
 )
 
-== Build dan batas lingkungan
+== Build image
 
-Build dijalankan dengan:
+Build normal dijalankan lewat script yang memeriksa mesin lebih dulu:
 
 #codeblock(
   ```bash
-  docker compose -f compose.prod.yaml up -d --build
+  ./scripts/build-prod.sh
   ```,
   file: "terminal",
 )
 
-Build berhenti pada tahap `runtime`, saat `docker-php-ext-install` memasang
-`gcc`, `autoconf`, dan dependensi kompilasi. Docker rootless kehilangan koneksi
-ke daemon dan mengembalikan:
+Script menolak build bila RAM tersedia di bawah 4 GiB, menarik base image lebih
+dulu, lalu menjalankan `docker compose build` dengan `COMPOSE_PARALLEL_LIMIT=1`.
+Dockerfile membatasi kompilasi ekstensi lewat `ARG PHP_EXT_JOBS=2`.
+
+Pada percobaan pertama di mesin 14 GiB, build berhenti di tahap `runtime` saat
+`docker-php-ext-install` mengompilasi ekstensi. Daemon Docker rootless kehilangan
+koneksi dan mengembalikan:
 
 #codeblock(
   ```text
@@ -452,67 +580,254 @@ ke daemon dan mengembalikan:
   file: "terminal",
 )
 
-Daemon rootless hidup kembali, tetapi image dan container hilang. Mesin
-praktikum memiliki 14 GiB RAM dengan 10 GiB terpakai dan 8,8 GiB swap terpakai; kompilasi
-ekstensi PHP di dalam build tidak selesai pada kondisi itu. Karena itu
-verifikasi browser terhadap stack production belum dapat diselesaikan pada
-mesin ini. Konfigurasi Compose tetap tervalidasi, dan suite test berjalan penuh.
+Mesin itu memakai 10 GiB RAM dan 8,8 GiB swap. Menggabungkan empat ekstensi ke
+satu pemanggilan dengan `-j"$(nproc)"` masih menjalankan satu kompilasi per
+core, jadi percobaan ulang tetap kehabisan memori. Perbaikannya bukan menambah
+mesin, melainkan menurunkan jumlah job dan memakai satu image untuk `app` dan
+`queue`.
+
+Build tanpa cache untuk memastikan resepnya benar:
+
+#codeblock(
+  ```bash
+  docker compose --env-file .env.prod -p ppwl-prod \
+    -f compose.prod.yaml build --no-cache app
+  ```,
+  file: "terminal",
+)
+
+#codeblock(
+  ```text
+  ...
+  Image ppwl-prod:local Built
+  exit=0
+  ```,
+  file: "terminal",
+)
+
+Kompilasi ekstensi `intl` selesai dalam 1887 detik, jadi cold build sekitar 31
+menit. Build ulang dengan cache jauh lebih cepat. Kalau mesin sedang lega,
+`PHP_EXT_JOBS=4 ./scripts/build-prod.sh` memangkas waktu dengan risiko memori
+yang lebih tinggi. Image akhir memakai PHP 8.5.13 dan Laravel 13.45.0.
+
+== Menjalankan dan memverifikasi stack
+
+Urutan yang dijalankan mengikuti modul, dengan nama project dan port milik
+proyek ini:
+
+#codeblock(
+  ```bash
+  cp .env.prod.example .env.prod
+  # isi APP_KEY, DB_PASSWORD, DB_ROOT_PASSWORD, dan APP_URL
+  ./scripts/build-prod.sh
+  docker compose --env-file .env.prod -p ppwl-prod -f compose.prod.yaml up -d
+  docker compose --env-file .env.prod -p ppwl-prod -f compose.prod.yaml \
+    run --rm app php artisan migrate --seed --force
+  ```,
+  file: "terminal",
+)
+
+Container `queue` sempat restart sebelum migration pertama karena tabel `cache`
+belum ada. Setelah `migrate`, ketiga container stabil:
+
+#codeblock(
+  ```text
+  SERVICE   STATUS
+  app       Up
+  db        Up (healthy)
+  queue     Up
+  ```,
+  file: "docker compose ps",
+  numbering: false,
+)
+
+#fig(
+  image("assets/prod-home.png", width: 100%),
+  caption: [Homepage dari container production di 127.0.0.1:8080, dengan CSS dan data hasil seeder.],
+)
+
+#fig(
+  image("assets/prod-admin-dashboard.png", width: 100%),
+  caption: [Dashboard admin pada stack production: 12 proyek, 24 gambar gallery, 1 pesan kontak, 0 job tertunda, dan 0 job gagal.],
+)
+
+Dashboard itu sekaligus membuktikan worker antrean bekerja. Pesan kontak yang
+dikirim lewat form publik masuk ke tabel `contact_messages`, job
+`SendContactNotification` dijalankan, dan penanda `pending jobs` kembali ke nol:
+
+#codeblock(
+  ```text
+  queue-1  |   App\Jobs\SendContactNotification ............... RUNNING
+  queue-1  |   App\Jobs\SendContactNotification ............... 3s DONE
+  ```,
+  file: "docker compose logs queue",
+  numbering: false,
+)
+
+Log aplikasi dikirim ke `stderr` (`LOG_CHANNEL=stderr`), jadi bukti antrean
+dibaca dari `docker compose logs queue`, bukan dari `storage/logs/laravel.log`
+seperti pada modul yang memakai Apache.
+
+== Bug yang ditemukan saat verifikasi
+
+Menambah satu proyek lewat panel admin mengembalikan halaman 500. Log container
+menunjukkan:
+
+#codeblock(
+  ```text
+  prod.ERROR: SQLSTATE[23000]: Integrity constraint violation: 1048
+  Column 'repository_url' cannot be null
+  ```,
+  file: "docker compose logs app",
+  numbering: false,
+)
+
+`ProjectController::validateProject()` sudah menandai `repository_url` sebagai
+`nullable` sejak pertemuan 11, dan `Project::repositoryLabel()` sudah menangani
+nilai kosong. Kolomnya di database tetap `NOT NULL` karena migrasi pertemuan 11
+hanya mengganti nama `repo` menjadi `repository_url` tanpa mengubah nullability.
+
+Suite test tidak menangkapnya karena setiap test proyek selalu mengirim
+`repository_url`. Yang menemukannya adalah verifikasi production.
+
+Perbaikannya satu migrasi:
+
+#codeblock(
+  ```php
+  Schema::table('projects', function (Blueprint $table) {
+      $table->string('repository_url', 200)->nullable()->change();
+  });
+  ```,
+  file: "database/migrations/2026_12_03_000001_make_repository_url_nullable_on_projects_table.php",
+)
+
+Regression test ditambahkan di `ProjectCrudTest`: proyek tanpa URL repositori
+harus tersimpan, dan `repositoryLabel()` harus mengembalikan `null`. Setelah
+migrasi dijalankan, proyek yang sama tersimpan dengan `repository_url` bernilai
+`NULL` dan tampil di daftar admin maupun API.
+
+Pemeriksaan yang sama juga membuka `composer audit`: 18 advisory pada 7 paket,
+termasuk dua bertingkat tinggi di `laravel/framework` dan `league/commonmark`.
+Versi `laravel/framework` saat itu, 13.32.0, berada di rentang terdampak. Setelah
+`composer update` terbatas pada paket yang terdampak, framework naik ke 13.45.0,
+CommonMark ke 2.10.11, dan Symfony ke 8.2. `composer audit` tidak lagi melaporkan
+advisory, dan 116 test tetap lulus. Daftar lengkapnya ada di Lampiran.
+
+== Pipeline GitLab
+
+Repository punya dua remote: `origin` di GitHub dan `gitlab` di gitlab.com.
+`.gitlab-ci.yml` menjalankan dua job pada shared runner @gitlab_ci.
+
+#fig(
+  flow(
+    dnode((0, 0), [git push], sub: [pertemuan14]),
+    edge((0, 0), (0, 1), "-|>"),
+    dnode((0, 1), [test], sub: [doctor, pint, phpunit]),
+    edge((0, 1), (1, 1), "-|>"),
+    dnode((1, 1), [compose:validate], sub: [config --quiet]),
+  ),
+  caption: [Dua job pipeline GitLab: test lebih dulu, lalu validasi compose.],
+)
+
+Job `test` memakai `php:8.5-cli` dan memasang `gd`, `intl`, `zip`, serta
+`pdo_mysql` dengan perintah yang sama seperti `Dockerfile`. Pipeline karena itu ikut membuktikan
+resep ekstensi yang dipakai image production, bukan hanya menjalankan ulang test
+di lingkungan lain. `scripts/doctor.php` dijalankan sebelum PHPUnit, sehingga
+kegagalan GD/JPEG muncul sebagai satu pesan.
+
+Job `compose:validate` menyalin `.env.prod.example` menjadi `.env.prod` lebih
+dulu. Tanpa berkas itu, interpolasi `${DB_DATABASE}` menghasilkan peringatan dan
+hasil validasi bergantung pada lingkungan runner.
+
+Pipeline pertama gagal. `scripts/doctor.php` berhenti pada `pdo:mysql` karena
+job `test` hanya memasang `gd`, `intl`, dan `zip`.
+Resep ekstensi di `Dockerfile` memang memuat `pdo_mysql`, tetapi daftar di
+`.gitlab-ci.yml` tidak. Setelah `pdo_mysql` ditambahkan, dua job lulus.
+
+#codeblock(
+  ```text
+  (success) • 02m 01s  test              test
+  (success) • 00m 10s  validate          compose:validate
+  Pipeline state: success
+  ```,
+  file: "terminal",
+)
+
+Tidak ada job deploy. Modul menjalankan deployment dari server lewat SSH,
+sedangkan repo ini memverifikasi stack production di mesin lokal; menambahkan job
+deploy tanpa server tujuan hanya akan menjadi langkah yang tidak dapat diuji.
 
 == Verifikasi
 
 #tab(
   caption: [Status verifikasi P14.],
-  columns: (1.9fr, 2.3fr, 0.8fr),
+  columns: (1.7fr, 2.5fr, 0.9fr),
   header: ([Pemeriksaan], [Cara], [Status]),
-  [Suite test], [`php artisan test` (115/477)], [Lulus],
+  [Suite test], [`mise run test` (116/482)], [Lulus],
+  [Preflight lingkungan], [`mise run doctor`], [Lulus],
   [Konfigurasi Compose], [`docker compose config --services`], [Lulus],
-  [Dockerfile], [Tinjau tahap dan perintah build], [Lulus],
-  [Build image], [`up -d --build`], [Gagal: daemon],
-  [Homepage production], [`curl http://127.0.0.1:8080`], [Belum],
-  [Login dan CRUD production], [Browser], [Belum],
-  [API production], [`curl /api/projects`], [Belum],
-  [Queue worker], [`docker compose ps queue`], [Belum],
+  [Build image], [`./scripts/build-prod.sh` (cold 31 menit)], [Lulus],
+  [Homepage production], [`curl -I http://127.0.0.1:8080`], [200],
+  [Login dan CRUD], [Browser: tambah proyek], [Lulus],
+  [API], [`curl /api/projects`], [JSON],
+  [Rate limit kontak], [Form kontak ke-4], [429],
+  [Queue worker], [`docker compose logs queue`], [DONE],
+  [Gambar tersimpan], [`/storage/projects/...`], [200],
+  [Pencarian], [`/projects?search=`], [200],
+  [URL salah], [`/halaman-yang-tidak-ada`], [404],
+  [Berkas `.env`], [`curl /.env`], [403],
+  [Log aplikasi], [`docker compose logs app`], [Bersih],
   align: (left, left, center),
   size: 9pt,
 )
 
-Verifikasi yang belum dijalankan bukan karena fitur belum ada, tetapi karena
-image tidak selesai dibangun. Langkah yang tersisa adalah mengulang build pada
-mesin dengan memori cukup, lalu menjalankan checklist yang sama.
+Halaman `/.env` dijawab nginx dengan 403, bukan 404 seperti di modul, karena
+konfigurasi nginx menolak berkas titik sebelum request mencapai PHP. Yang
+penting sama: isi `.env` tidak dapat diunduh.
 
 == Deploy ulang dan troubleshooting
 
-Deploy ulang pada server mengikuti urutan: `git pull`, `up -d --build`,
-`migrate --force`, `optimize`, lalu cek log. Container `queue` ikut diganti
-sehingga worker memakai kode terbaru. `docker compose down -v` tidak dipakai
-karena menghapus volume database dan upload.
+Deploy ulang pada server mengikuti urutan: `git pull`,
+`./scripts/build-prod.sh`, `up -d`, `migrate --force`, `optimize`, lalu cek
+log. Container `queue` ikut diganti sehingga worker memakai kode terbaru.
+`docker compose down -v` tidak dipakai karena menghapus volume database dan
+upload.
 
 #tab(
   caption: [Gejala deployment dan penanganannya.],
-  columns: (1.7fr, 1.5fr, 1.6fr),
+  columns: (1.3fr, 1.6fr, 1.9fr),
   header: ([Gejala], [Penyebab], [Penanganan]),
-  [`db` unhealthy], [`DB_ROOT_PASSWORD` kosong atau user root], [Isi `.env.prod`, periksa healthcheck],
-  [`Connection refused`], [`DB_HOST=127.0.0.1` di container], [Ganti `DB_HOST=db`, `optimize:clear`],
-  [`Access denied`], [Password berubah setelah volume dibuat], [Kembalikan password atau buat volume baru],
-  [Storage permission], [`artisan` dijalankan sebagai root], [`chown -R www-data:www-data storage bootstrap/cache`],
-  [Job menumpuk], [Container `queue` mati], [`docker compose ps queue`, cek log],
+  [`db` unhealthy], [`DB_ROOT_PASSWORD` kosong], [Isi `.env.prod`],
+  [`Connection refused`], [`DB_HOST=127.0.0.1` di container], [Set `DB_HOST=db`, lalu `optimize`],
+  [`Access denied`], [Password berubah setelah volume dibuat], [Kembalikan password lama],
+  [Storage permission], [`artisan` dijalankan sebagai root], [`chown` ke `www-data`],
+  [Job menumpuk], [Container `queue` mati], [`docker compose ps queue`],
   align: (left, left, left),
-  size: 9pt,
+  size: 8.5pt,
 )
 
 == Adaptasi terhadap kondisi proyek
 
-Modul memakai Apache, PHP 8.3, port 8012, dan GitLab. Proyek memakai nginx +
-php-fpm, PHP 8.5, port 8080, dan GitHub. Perbedaan ini tidak mengubah alur:
-image dibangun, container dijalankan, migration dijalankan, lalu verifikasi.
+Modul memakai Apache, PHP 8.3, port 8012, dan satu repo GitLab. Proyek memakai
+nginx + php-fpm, PHP 8.5, port 8080, dan dua remote: GitHub untuk pengembangan,
+GitLab untuk alur praktikum. Perbedaan ini tidak mengubah urutan kerja: image
+dibangun, container dijalankan, migration dijalankan, lalu verifikasi.
+
 Modul memisahkan container `queue`; proyek menambahkan service yang sama pada
-P14. Modul juga memakai `.env` sebagai volume; proyek memakai `env_file` agar
-nilai production tidak disalin ke dalam image.
+P14. Modul memakai `.env` sebagai volume; proyek memakai `env_file` agar nilai
+production tidak disalin ke dalam image. Modul menulis log ke
+`storage/logs/laravel.log`; proyek memakai `LOG_CHANNEL=stderr` sehingga log
+dibaca lewat `docker compose logs`. Modul memasang ekstensi PHP satu per satu;
+proyek mengompilasinya dalam satu pass paralel.
+
+Factory domain belum dipakai. Test memakai `UserFactory` untuk akun dan helper
+privat untuk model lain, sehingga `HasFactory` belum ditambahkan ke `Project`,
+`Category`, `Profile`, dan `Skill`. Setiap test tetap menyiapkan datanya sendiri
+seperti yang diminta modul, tetapi polanya berbeda dari contoh di modul.
 
 `SESSION_SECURE_COOKIE=true` pada `.env.prod` membuat cookie login hanya dikirim
-lewat HTTPS. Untuk verifikasi lokal di `http://127.0.0.1:8080`, nilai itu harus
-dimatikan sementara atau aplikasi diakses lewat HTTPS. Ini bukan perubahan kode,
-hanya konfigurasi lingkungan.
+lewat HTTPS. Untuk verifikasi lokal di `http://127.0.0.1:8080`, nilai itu
+dimatikan sementara. Ini bukan perubahan kode, hanya konfigurasi lingkungan.
 
 #pagebreak()
 
@@ -520,26 +835,45 @@ hanya konfigurasi lingkungan.
 
 == Kesimpulan
 
-Suite feature test proyek berisi 115 test dan 477 assertion, lulus dalam 15,83
-detik dengan PHP 8.4.26 dan SQLite in-memory. `phpunit.xml` menimpa database,
-cache, queue, dan session selama test; `RefreshDatabase` menjaga isolasi;
-factory dan helper menyiapkan data per test.
+Suite feature test proyek berisi 116 test dan 482 assertion, lulus dalam 18,36
+detik dengan PHP 8.5.8 dan SQLite in-memory. `phpunit.xml` menimpa database,
+cache, queue, dan session selama test; `RefreshDatabase` menjaga isolasi; factory
+dan helper menyiapkan data per test. Pemeriksaan lingkungan dijalankan sebelum
+PHPUnit, sehingga kegagalan GD/JPEG muncul sebagai satu pesan yang menunjuk ke
+perintah perbaikan, bukan sebagai `LogicException` di dalam `vendor/`.
+
+PHP tidak lagi dikompilasi dari source. Build statis yang dipin versi dan
+sha256-nya membuat mesin NixOS dan WSL2 memakai interpreter yang sama, lengkap
+dengan GD ber-JPEG, `intl`, `zip`, `pdo_mysql`, dan `pdo_sqlite`.
 
 Dockerfile memisahkan tahap `vendor`, `assets`, dan `runtime`, sehingga Node dan
-Composer tidak ikut ke image akhir. `compose.prod.yaml` menjalankan `app`,
-`queue`, dan `db`; service `queue` ditambahkan agar worker tidak lagi bergantung
-pada terminal manual. Konfigurasi Compose tervalidasi.
+Composer tidak ikut ke image akhir, dan mengompilasi ekstensi PHP dengan dua job
+paralel. `compose.prod.yaml` menjalankan `app`, `queue`, dan `db` dengan satu
+image untuk `app` dan `queue`. Cold build selesai sekitar 31 menit; build ulang
+dengan cache jauh lebih cepat. Ketiga container berstatus Up, dan seluruh
+checklist verifikasi terpenuhi: homepage 200, login dan CRUD berjalan, API
+mengembalikan JSON, form kontak ke-4 menghasilkan 429, worker antrean
+menyelesaikan job, gambar tersimpan dapat diakses, URL salah menghasilkan 404
+tanpa stack trace, dan `.env` tidak dapat diunduh.
 
-Build image pada mesin ini berhenti karena daemon Docker rootless kehilangan
-koneksi saat kompilasi ekstensi. Verifikasi browser production belum
-diselesaikan; langkah berikutnya adalah mengulang build pada mesin dengan memori
-cukup dan menjalankan checklist yang sama.
+Verifikasi production menemukan satu bug yang tidak tertangkap suite test:
+`projects.repository_url` masih `NOT NULL` meski validasinya sudah `nullable`,
+sehingga menyimpan proyek tanpa URL repositori menghasilkan error 500. Bug itu
+diperbaiki lewat migrasi dan dijaga regression test.
 
 == Saran
 
-Build dapat diulang pada mesin dengan RAM lebih longgar atau dengan mengurangi
-kompilasi ekstensi di image runtime, misalnya memakai paket PHP yang sudah
-menyediakan `pdo_mysql`, `intl`, `zip`, dan `gd`. Pipeline CI dapat ditambahkan
-untuk menjalankan `php artisan test` dan `docker compose config` sebelum deploy.
-Untuk production, `SESSION_SECURE_COOKIE` sebaiknya tetap `true` dan aplikasi
-diakses lewat HTTPS, bukan HTTP lokal.
+Verifikasi production sebaiknya menjadi bagian rutin setiap kali schema atau
+konfigurasi berubah, bukan hanya pada pertemuan deployment. Satu bug nullability
+yang lolos 116 test menunjukkan bahwa SQLite in-memory dan MySQL production tidak
+selalu sepakat soal constraint.
+
+Test dapat dipindahkan ke MySQL selain SQLite untuk menangkap perbedaan sejenis.
+Pipeline GitLab saat ini menjalankan test dan validasi Compose; menambahkan
+service MySQL pada job test akan menutup celah itu.
+
+Untuk production sungguhan, `SESSION_SECURE_COOKIE` tetap `true` dan aplikasi
+diakses lewat HTTPS. `storage/logs` tidak berada di volume, jadi log hilang saat
+container diganti; `LOG_CHANNEL=stderr` sudah menutup kebutuhan itu lewat
+`docker compose logs`, tetapi peninjauan log sebaiknya masuk checklist deploy.
+
