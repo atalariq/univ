@@ -1,20 +1,23 @@
 ---
-name: typst-lab-report
-version: 0.5.0
-description: >
-  Automatically build or revise Indonesian lab reports, codelabs, papers, and
-  articles in Typst for PPPBD, PPWL, and similar courses. Use this skill
-  whenever a task mentions laprak, laporan praktikum, codelab, paper, PPWL,
-  PPPBD, Typst report, or a report revision. It orchestrates codelab/paper
-  structure, research, writing, multimodal visuals, review, compile, and
-  artifact handoff without the user invoking sub-skills manually.
+name: lab-report
+description: >-
+  Automate Indonesian lab reports, codelabs, papers, and coursework reports in
+  Typst. Use when a task mentions laprak, laporan praktikum, codelab, paper,
+  PPWL, PPPBD, Typst report, or revising an existing report. Orchestrates
+  profile selection, claim-evidence mapping, visual layout, review, compile,
+  and artifact handoff. For prose-only editing without report structure, use
+  prosa-akademik.
+license: MIT
+compatibility: Requires Typst 0.15+ and the @atalariq/lab-report 0.5.0 or codelab 0.2.0 package.
+metadata:
+  version: "0.6.0"
 ---
 
-# Typst Lab Report
+# Lab report
 
-This is the single entry point for report work. When a task involves a lab
-report, load this skill before reading or writing report files. It selects the
-course profile, loads the focused skills, and enforces the gates below.
+This is the single entry point for report work. Load it before reading or
+writing report files. It selects the course profile, loads the matching
+reference, and enforces the gates below.
 
 ## Non-negotiables
 
@@ -35,12 +38,12 @@ course profile, loads the focused skills, and enforces the gates below.
 
 Choose the profile from the course config and the requested deliverable.
 
-| Profile | Use | Structure | Code | Outline |
-| --- | --- | --- | --- | --- |
-| `codelab` | PPPBD and guided practicum | steps, checks, screenshots, `Penutup` | Zebraw, line numbers, zebra | none |
-| `paper` | PPWL and course report | Pendahuluan, Teori, Metode, Hasil, Penutup | Zebraw, line numbers, zebra | TOC only |
-| `article` | journal/conference draft | abstract, intro, related, method, results, discussion, conclusion | plain listing, optional numbers | venue style |
-| `docs` | how-to/reference/explanation | Diátaxis type, topic-based | code samples, copy button, no numbers | nav/TOC |
+| Profile | Use | Structure | Code | Outline | Read first |
+| --- | --- | --- | --- | --- | --- |
+| `codelab` | guided practicum, PPPBD | steps, checks, screenshots, `Penutup` | Zebraw, line numbers, zebra | none | `references/codelab.md` |
+| `paper` | PPWL and course report | Pendahuluan, Teori, Metode, Hasil, Penutup | Zebraw, line numbers, zebra | TOC only | `references/course-specific/` |
+| `article` | journal/conference draft | abstract, intro, related, method, results, discussion, conclusion | plain listing, optional numbers | venue style | `references/course-specific/` |
+| `docs` | how-to/reference/explanation | Diátaxis type, topic-based | code samples, copy button, no numbers | nav/TOC | — |
 
 For `paper`, do not add `Daftar Gambar` or `Daftar Tabel` unless there are more
 than five figure/table entries; combine them into one page if needed. The
@@ -61,17 +64,18 @@ Write the reader's outline. For each section, name the question it answers and
 the visual evidence it needs (diagram, table, screenshot, code). Get approval
 before a long draft when the user is present.
 
-### 2. Research
+### 2. Sources
 
-Use `lab-report-research`. Official documentation first, then the repository, module, and
-reputable articles. Record versions, access dates, and verification limits.
-Every bibliography entry must be cited.
+Follow `references/research.md`. Official documentation first, then the
+repository, module, and reputable articles. Record versions, access dates, and
+verification limits. Every bibliography entry must be cited.
 
 ### 3. Draft
 
-Use `writing`. Explain mechanisms in prose; no What/Why/How labels, no document
-narration, no stock AI phrases. Keep technical terms in English where natural.
-Add the visual before a dense section becomes a wall of text.
+Use the `prosa-akademik` skill. Explain mechanisms in prose; no What/Why/How
+labels, no document narration, no stock AI phrases. Keep technical terms in
+English where natural. Add the visual before a dense section becomes a wall of
+text.
 
 ### 4. Visual and layout
 
@@ -101,7 +105,7 @@ Add the visual before a dense section becomes a wall of text.
 
 ### 5. Review
 
-Use `review`. Compile, render every page, inspect:
+Run the gate in `references/review.md`. Compile, render every page, inspect:
 - no code overflow, no orphan header, no page-breaking code block;
 - no half-empty page without a reason; no empty TOF/TOT page;
 - diagrams share node size; captions and tables stay with their content;
@@ -113,15 +117,21 @@ Use `review`. Compile, render every page, inspect:
 Compile the final PDF, copy it to the submission location, update the task with
 paths, verification results, and remaining limits.
 
+## After editing
+
+Compile with `typst compile report.typ report.pdf` and render every page with
+`typst compile report.typ 'page-{p}.png' --format png`. A successful compile is
+not a layout pass.
+
 ## Automatic workflow
 
-- This skill is the only entry the user needs. It loads `codelab`/`paper`,
-  `lab-report-research`, `writing`, and `review` itself.
+- This skill is the only report entry the user needs. The profile references,
+  `prosa-akademik`, and `references/review.md` are loaded by the pipeline.
 - `AGENTS.md` in the report workspace tells every agent to load this skill
   before touching a report file.
 - `/laprak` is an optional shortcut; it is not required.
 - Keep a golden example for each profile and a QA script that compiles and
-  renders pages. Version packages with semantic versions and a changelog.
+  renders pages.
 
 ## Typst environment
 
@@ -129,17 +139,18 @@ paths, verification results, and remaining limits.
 - Requires Typst `0.15.1`; `fletcher 0.6.0` requires Typst 0.15.
 - `zebraw 0.6.3` requires Typst 0.14 and is the default code engine.
 - Keep the `mise.toml` Typst pin aligned with the package requirement.
-- Compile with `typst compile report.typ report.pdf`; render with
-  `typst compile report.typ 'page-{p}.png' --format png` for every-page review.
 
 ## References
 
 - `references/typst-reference.md` — package API and pitfalls.
 - `references/compile-gate.md` — pre-compile checks and layout QA.
+- `references/codelab.md` — codelab profile (steps, checks, screenshots).
+- `references/review.md` — final quality gate.
+- `references/research.md` — source hierarchy and claim-to-citation map.
 - `references/language-rules.md` — Indonesian register and terminology.
 - `references/failure-modes.md` — patterns that produce bad reports.
 - `references/screenshot-splitting.md` — cropping long screenshots.
-- `references/course-specific/` — course overrides.
+- `references/course-specific/` — course overrides (PPWL, PPPBD, template).
 - Diátaxis (tutorial, how-to, reference, explanation) for document modes.
 - DITA topic-based authoring for reusable content; do not implement DITA XML
   unless the deliverable requires it.

@@ -1,0 +1,22 @@
+[
+  { "query": "buatkan laporan praktikum typst untuk pertemuan 14 PPWL", "should_trigger": true },
+  { "query": "lanjutkan laporan codelab PPPBD yang baru dari modul pertemuan 12", "should_trigger": true },
+  { "query": "revisi laprak PPWL: code block overflow dan caption gambar salah", "should_trigger": true },
+  { "query": "compile dan cek layout semua halaman report.typ", "should_trigger": true },
+  { "query": "tulis laporan paper-style dengan sitasi IEEE dan daftar pustaka", "should_trigger": true },
+  { "query": "tulis ulang laporan praktikum ini biar sesuai template dan tanpa bagian meta", "should_trigger": true },
+  { "query": "pindahkan laporan ke folder pxx-uas dan perbarui handoff", "should_trigger": true },
+  { "query": "cek kelengkapan reproduksi dan screenshot laporan praktikum ini", "should_trigger": true },
+  { "query": "buat laporan codelab dengan langkah bernomor dan bukti screenshot", "should_trigger": true },
+  { "query": "perbaiki tampilan halaman cover dan penomoran halaman laporan typst", "should_trigger": true },
+  { "query": "rapikan kalimat pembahasan laporan supaya tidak terasa AI", "should_trigger": false },
+  { "query": "buat cheatsheet UAS tiga kolom", "should_trigger": false },
+  { "query": "perbaiki error sintaks typst di dokumen saya", "should_trigger": false },
+  { "query": "tulis abstrak dan latar belakang skripsi berbahasa Indonesia", "should_trigger": false },
+  { "query": "buat ringkasan materi kuliah dalam bahasa Inggris", "should_trigger": false },
+  { "query": "ubah PDF modul menjadi A4 portrait", "should_trigger": false },
+  { "query": "buat blog post tentang deployment aplikasi web", "should_trigger": false },
+  { "query": "ringkas slide ini menjadi daftar istilah", "should_trigger": false },
+  { "query": "carikan paper tentang rate limiting untuk landasan teori", "should_trigger": false },
+  { "query": "rapikan README repo ini biar tidak seperti AI slop", "should_trigger": false }
+]
