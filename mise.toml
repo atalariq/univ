@@ -31,3 +31,7 @@ run = "pre-commit install"
 [tasks.check]
 description = "Jalankan semua pemeriksaan pada seluruh berkas"
 run = "pre-commit run --all-files"
+
+[tasks."skills"]
+description = "Validasi skill di meta/skills dan symlink .agents/skills"
+run = "python3 scripts/check-skills.py"

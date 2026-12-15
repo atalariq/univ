@@ -1,5 +1,6 @@
 ---
 name: cheatsheet
+license: MIT
 description: >-
   Menyusun cheatsheet ujian padat yang siap cetak dari materi kuliah di repositori Kuliah. Gunakan saat pengguna meminta membuat, merevisi, merapikan, memadatkan, atau memperbaiki cheatsheet UAS/UTS, contekan belajar, ringkasan ujian, atau cheatsheet Typst agar muat satu lembar A4 bolak-balik. Skill ini mengatur pemilihan materi, kepadatan, tata letak tiga kolom, dan verifikasi cetak; bukan untuk membuat laporan praktikum atau paper, bukan pengganti skill typst untuk sintaks umum, dan bukan penyuntingan prosa di luar cheatsheet.
 compatibility: Membutuhkan bash, typst CLI, pdfinfo, pdftotext, dan python3.

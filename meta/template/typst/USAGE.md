@@ -88,7 +88,7 @@ are cropped and honestly sourced.
    table of contents. Get approval before a long draft.
 3. **Research.** Use the `research` skill. Build a claim-source map with
    versions, verification, and limits.
-4. **Draft.** Use the `writing` skill. Write prose, not labels. Explain what,
+4. **Draft.** Use the `prosa-akademik` skill. Write prose, not labels. Explain what,
    why, and how implicitly.
 5. **Humanize.** Remove AI-slop; preserve every fact, number, command,
    citation, and code identifier.

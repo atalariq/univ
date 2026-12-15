@@ -1,12 +1,3 @@
----
-name: lab-report-research
-description: >
-  Find, verify, and map credible sources for Indonesian computer science, IT,
-  and software engineering lab reports. Use before drafting theory or
-  discussion, and again before final citation review. For general research
-  notes outside a lab report, use the global research skill instead.
----
-
 # Research
 
 This skill keeps the report credible. It decides which sources are acceptable,

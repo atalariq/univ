@@ -1,11 +1,3 @@
----
-name: review
-description: >
-  Final quality gate for Indonesian computer science, IT, and software
-  engineering lab reports. Checks layout, citations, reproducibility,
-  self-containment, course format, and AI-slop before handoff.
----
-
 # Review
 
 Review is a gate, not a rewrite. Fix what fails; do not polish what already
@@ -85,7 +77,7 @@ Inspect every page:
 
 ## 5. No-AI-slop pass
 
-Use the `writing` skill checklist:
+Use the `prosa-akademik` skill checklist:
 
 - no explicit What/Why/How labels;
 - no “bukan sekadar”, fake contrasts, one-line closers, forced triads,
@@ -110,7 +102,7 @@ Use subagents when the report is large:
 
 - one subagent renders and inspects layout;
 - one checks citations and bibliography;
-- one runs the writing/no-AI-slop checklist;
+- one runs the `prosa-akademik` checklist;
 - one checks reproducibility and test evidence.
 
 Merge the findings, fix only the justified issues, and re-render. Do not let a
@@ -127,6 +119,6 @@ Do not hand off until:
 - [ ] code, diagrams, figures, and page numbers follow the current template;
 - [ ] the report is self-contained;
 - [ ] citations and evidence are complete;
-- [ ] the writing checklist passes;
+- [ ] the `prosa-akademik` checklist passes;
 - [ ] the course format is correct;
 - [ ] the artifact is copied to the submission location.

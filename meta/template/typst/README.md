@@ -24,11 +24,10 @@ Skills live in `meta/skills/`; `.agents/skills/<name>` links to them:
 
 | Skill | Role |
 |---|---|
-| `typst-lab-report` | Orchestrator: intake, outline, draft, layout QA, handoff. |
-| `writing` | Prose, no-AI-slop, humanizer, proofread. |
-| `lab-report-research` | Sources, citation map, official documentation. |
-| `codelab` | Android/Kotlin codelab structure and evidence. |
-| `review` | Layout, citations, reproducibility, final gate. |
+| `lab-report` | Orchestrator laporan Typst: profil, riset, draft, layout QA, review, handoff. |
+| `prosa-akademik` | Prosa akademik Indonesia: kaidah, anti-slop, kontrak integritas, periksa otomatis. |
+| `cheatsheet` | Cheatsheet ujian padat siap cetak (Typst, 3 kolom, A4). |
+| `typst` | Skill Typst umum (vendored, MIT). |
 
 ## Quick start
 

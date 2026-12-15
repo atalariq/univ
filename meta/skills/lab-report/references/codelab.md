@@ -1,12 +1,3 @@
----
-name: codelab
-description: >
-  Write Android/Kotlin codelab-style lab reports for PPPBD and similar mobile
-  development courses. Use automatically as the codelab profile of
-  `typst-lab-report`: steps, reproducible code, checks, screenshots, and a
-  self-contained Penutup.
----
-
 # Codelab
 
 A codelab is a guided build. The reader should be able to open Android Studio,

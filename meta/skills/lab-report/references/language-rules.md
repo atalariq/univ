@@ -38,7 +38,7 @@ yang terasa aneh.
 
 ## Struktur
 
-- Gunakan skill `writing` untuk prosa dan no-AI-slop. Jangan menulis label eksplisit “Apa itu / Mengapa / Bagaimana / Troubleshooting”.
+- Gunakan skill `prosa-akademik` untuk prosa dan no-AI-slop. Jangan menulis label eksplisit “Apa itu / Mengapa / Bagaimana / Troubleshooting”.
 - Setiap subbab `Hasil dan Pembahasan` adalah pekerjaan, bukan baris dari daftar isi modul.
 - Jangan buat section `Pengujian`, `Latihan`, `Troubleshooting`, `Mengapa`, atau `Adaptasi`. Serap ke subbab terkait.
 - Mapping modul tetap di `NOTES.md`, bukan di PDF.
