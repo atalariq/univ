@@ -2,13 +2,13 @@
 
 ## 1. Install
 
-```bash
-cd trpl-companion
-./setup.sh
-```
+Typst membaca paket `@atalariq/*` lewat symlink
+`~/.local/share/typst/packages/atalariq` ke `packages` di repo ini:
 
-This links `@atalariq/*` into the Typst package directory and links the five
-skills into `~/.agents/skills/`. Re-run it after changing the repository path.
+```bash
+ln -sfn ~/Kuliah/trpl-companion/packages \
+  ~/.local/share/typst/packages/atalariq
+```
 
 Verify:
 
@@ -135,8 +135,9 @@ Do not let parallel writers change the same section. Merge with one voice pass.
 
 ## 8. Troubleshooting
 
-- **Package not found:** re-run `./setup.sh`; check
-  `~/.local/share/typst/packages/atalariq`.
+- **Package not found:** check the symlink
+  `~/.local/share/typst/packages/atalariq` points to
+  `~/Kuliah/trpl-companion/packages`.
 - **Code block has line numbers:** use `code-theme: "thesis"` and the default
   `gutters: ()`; do not pass `gutters: auto`.
 - **Code block has a border:** the `thesis` theme adds it; use `thesis`.

@@ -26,8 +26,6 @@ frontier and cheap models alike.
 ## Quick start
 
 ```bash
-./setup.sh
-
 # Paper-style example
 typst compile packages/lab-report/4.0.0/examples/ppwl.typ
 
