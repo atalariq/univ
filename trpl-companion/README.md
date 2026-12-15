@@ -1,0 +1,53 @@
+# trpl-companion
+
+Typst packages and agent skills for Indonesian lab reports in computer
+science, IT, and software engineering. It supports paper-style reports
+(PPWL) and codelab-style reports (PPPBD), and it is designed to work with
+frontier and cheap models alike.
+
+## Packages
+
+| Package | Version | Use |
+|---|---|---|
+| `lab-report` | 4.0.0 | Paper-style reports: compact cover, booktabs tables, codly `clean` code blocks, optional appendix. |
+| `lab-report` | 3.0.0 | Frozen; old reports keep using it. |
+| `codelab` | 1.0.0 | Android/Kotlin codelab: steps, check boxes, code files, result figures, metadata table. |
+
+## Skills
+
+| Skill | Role |
+|---|---|
+| `typst-lab-report` | Orchestrator: intake, outline, draft, layout QA, handoff. |
+| `writing` | Prose, no-AI-slop, humanizer, proofread. |
+| `research` | Sources, citation map, official documentation. |
+| `codelab` | Android/Kotlin codelab structure and evidence. |
+| `review` | Layout, citations, reproducibility, final gate. |
+
+## Quick start
+
+```bash
+./setup.sh
+
+# Paper-style example
+typst compile packages/lab-report/4.0.0/examples/ppwl.typ
+
+# Codelab example
+typst compile packages/codelab/1.0.0/examples/pppbd-p11.typ
+```
+
+## Design
+
+- **No AI-slop.** Explicit What/Why/How labels, stock AI words, fake
+  contrasts, and generic significance claims are removed.
+- **Self-contained.** The PDF explains every concept the reader needs; it does
+  not depend on the module.
+- **Evidence-first.** Every claim has a citation, command, test, or
+  screenshot.
+- **Model-agnostic.** The same pipeline works for frontier and cheap models;
+  cheap models use smaller scopes and more checkpoints.
+- **Paper-style or codelab.** The course config decides the structure and
+  format.
+
+## License
+
+MIT. See `LICENSE`.
