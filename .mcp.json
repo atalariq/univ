@@ -1,0 +1,38 @@
+{
+  "$schema": "https://pi.dev/schemas/mcp.schema.json",
+  "mcpServers": {
+    "hackmd": {
+      "command": "npx",
+      "args": ["-y", "hackmd-mcp"],
+      "env": {
+        "HACKMD_API_TOKEN": "${HACKMD_API_TOKEN}"
+      },
+      "description": "Baca dan tulis catatan HackMD"
+    },
+    "officecli": {
+      "command": "officecli",
+      "args": ["mcp"],
+      "description": "Buat, baca, dan sunting dokumen Word, Excel, dan PowerPoint"
+    },
+    "zotero": {
+      "command": "uvx",
+      "args": ["zotero-mcp-server"],
+      "env": {
+        "ZOTERO_LOCAL": "true"
+      },
+      "description": "Cari, baca, dan anotasi pustaka Zotero"
+    },
+    "anki": {
+      "command": "npx",
+      "args": ["-y", "@ankimcp/anki-mcp-server", "--stdio"],
+      "env": {
+        "ANKI_CONNECT_URL": "http://localhost:8765"
+      },
+      "description": "Review dan kelola kartu Anki"
+    },
+    "excalidraw": {
+      "url": "https://mcp.excalidraw.com/mcp",
+      "description": "Gambar diagram Excalidraw"
+    }
+  }
+}
