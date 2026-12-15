@@ -1,0 +1,40 @@
+name: Compile Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: typst-community/setup-typst@v3
+        with:
+          typst-version: latest
+
+      - name: Symlink local packages
+        run: |
+          mkdir -p ~/.local/share/typst/packages
+          ln -sf "$PWD/packages" ~/.local/share/typst/packages/atalariq
+
+      - name: Compile lab-report 4.0.0 examples
+        run: |
+          typst compile examples/full.typ
+          typst compile examples/minimal.typ
+          typst compile examples/ppwl.typ
+        working-directory: packages/lab-report/4.0.0
+
+      - name: Compile codelab example
+        run: typst compile examples/pppbd-p11.typ
+        working-directory: packages/codelab/1.0.0
+
+      - name: Scaffold a paper-style report and compile it
+        run: |
+          printf '%s\n' 'CI Test' '1/000/SV/0000' 'A1' 'Matkul Test' \
+            'MT' 'Dr Test' '1' 'Judul Test' \
+            | bash skills/typst-lab-report/scripts/new-laporan.sh \
+              ci-scaffold-test
+          typst compile ci-scaffold-test/report.typ

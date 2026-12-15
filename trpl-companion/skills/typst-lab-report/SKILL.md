@@ -1,0 +1,152 @@
+---
+name: typst-lab-report
+version: 5.0.0
+description: >
+  Automatically build or revise Indonesian lab reports, codelabs, papers, and
+  articles in Typst for PPPBD, PPWL, and similar courses. Use this skill
+  whenever a task mentions laprak, laporan praktikum, codelab, paper, PPWL,
+  PPPBD, Typst report, or a report revision. It orchestrates codelab/paper
+  structure, research, writing, multimodal visuals, review, compile, and
+  artifact handoff without the user invoking sub-skills manually.
+---
+
+# Typst Lab Report
+
+This is the single entry point for report work. When a task involves a lab
+report, load this skill before reading or writing report files. It selects the
+course profile, loads the focused skills, and enforces the gates below.
+
+## Non-negotiables
+
+- Self-contained: no module references, no “lihat modul”, no `module_pN`, no
+  “Laporan ini menjelaskan…” narration.
+- No meta checklist sections: no `Cocokkan kode akhir`, `Ringkasan penugasan`,
+  `Tabel sembilan konsep`, `Batas hasil praktikum`, or duplicate `Lampiran`
+  unless the course explicitly requires them.
+- Page number is a plain number centered at the bottom. Cover is unnumbered;
+  content starts at 1. No “Codelab · x/y”, no header text.
+- Dense explanation carries a visual: diagram, table, screenshot, or code.
+  Visuals add information; no decorative colors or ornaments.
+- Every claim has evidence: command output, test result, screenshot, repository
+  commit, or citation. Never invent a version, result, or screenshot.
+- Do not push. Copy the artifact to the submission location and write a handoff.
+
+## Profiles
+
+Choose the profile from the course config and the requested deliverable.
+
+| Profile | Use | Structure | Code | Outline |
+| --- | --- | --- | --- | --- |
+| `codelab` | PPPBD and guided practicum | steps, checks, screenshots, `Penutup` | Zebraw, line numbers, zebra | none |
+| `paper` | PPWL and course report | Pendahuluan, Teori, Metode, Hasil, Penutup | Zebraw, line numbers, zebra | TOC only |
+| `article` | journal/conference draft | abstract, intro, related, method, results, discussion, conclusion | plain listing, optional numbers | venue style |
+| `docs` | how-to/reference/explanation | Diátaxis type, topic-based | code samples, copy button, no numbers | nav/TOC |
+
+For `paper`, do not add `Daftar Gambar` or `Daftar Tabel` unless there are more
+than five figure/table entries; combine them into one page if needed. The
+appendix holds raw data only; do not duplicate reproduction commands or test
+evidence already in the body.
+
+## Pipeline
+
+### 0. Intake
+
+Read the module/TASK, repository at the target commit, and any prior review.
+Build a claim-evidence map: claim, file/command, evidence, gap. Do not write
+prose yet.
+
+### 1. Outline
+
+Write the reader's outline. For each section, name the question it answers and
+the visual evidence it needs (diagram, table, screenshot, code). Get approval
+before a long draft when the user is present.
+
+### 2. Research
+
+Use `research`. Official documentation first, then the repository, module, and
+reputable articles. Record versions, access dates, and verification limits.
+Every bibliography entry must be cited.
+
+### 3. Draft
+
+Use `writing`. Explain mechanisms in prose; no What/Why/How labels, no document
+narration, no stock AI phrases. Keep technical terms in English where natural.
+Add the visual before a dense section becomes a wall of text.
+
+### 4. Visual and layout
+
+- Code: `codeblock` from `lab-report >=5.0.0`; Zebraw default, Codly optional.
+  Zebraw uses PDF artifacts for line numbers so copied code stays clean.
+  Light zebra, plain file header, language label, no border, non-breakable.
+  Split blocks over roughly 35–40 lines. Terminal/test output has no numbering.
+- Diagrams: `flow` / `dnode` from `lab-report >=5.0.0` (fletcher). Fixed node
+  size for every diagram; 1/2/3 columns stay centered; no decorative color.
+- Figures: 2-up grid at about 30% width and 10.7 cm height for phone
+  screenshots; 70–80% for a single figure. Captions are below and not
+  justified.
+- Tables: booktabs, caption above, no vertical grid, no overflow.
+- Page numbers: centered, plain. Cover unnumbered; content starts at 1.
+- Paragraphs: paper uses a 17pt first-line indent (≈0.6 cm, matching the local
+  `book` template), `par-spacing: 0.65em`, and `justify: true`; the first
+  paragraph after a heading is indented (`all: true`). A strict IEEE article
+  uses 1em; 1.27 cm only when the course rubric requires it.
+- Typst `par.spacing: 0pt` makes paragraph boundaries overlap with Times New
+  Roman. Use 0.65em; do not copy LaTeX's `\parskip 0pt` literally. Captions,
+  table cells, and bibliography entries stay unindented.
+- Appendix order follows IEEE: `Lampiran` before `Daftar Pustaka`
+  (`appendix-position: "before"`). The appendix holds raw data only.
+- Bibliography access dates use Hayagriva `url: { value: ..., date: ... }`,
+  not `urldate`. The CSL language follows the document `lang`: Indonesian
+  reports produce `Diakses`, `[Daring]`, `Tersedia pada`.
+
+### 5. Review
+
+Use `review`. Compile, render every page, inspect:
+- no code overflow, no orphan header, no page-breaking code block;
+- no half-empty page without a reason; no empty TOF/TOT page;
+- diagrams share node size; captions and tables stay with their content;
+- no meta sections, no module references, no duplicated appendix;
+- citations resolve; artifacts are copied.
+
+### 6. Ship
+
+Compile the final PDF, copy it to the submission location, update the task with
+paths, verification results, and remaining limits.
+
+## Automatic workflow
+
+- This skill is the only entry the user needs. It loads `codelab`/`paper`,
+  `research`, `writing`, and `review` itself.
+- `AGENTS.md` in the report workspace tells every agent to load this skill
+  before touching a report file.
+- `/laprak` is an optional shortcut; it is not required.
+- Keep a golden example for each profile and a QA script that compiles and
+  renders pages. Version packages with semantic versions and a changelog.
+
+## Typst environment
+
+- Current package line: `lab-report 5.0.0` and `codelab 2.0.0`.
+- Requires Typst `0.15.1`; `fletcher 0.6.0` requires Typst 0.15.
+- `zebraw 0.6.3` requires Typst 0.14 and is the default code engine.
+- Keep the `mise.toml` Typst pin aligned with the package requirement.
+- Compile with `typst compile report.typ report.pdf`; render with
+  `typst compile report.typ 'page-{p}.png' --format png` for every-page review.
+
+## References
+
+- `references/typst-reference.md` — package API and pitfalls.
+- `references/compile-gate.md` — pre-compile checks and layout QA.
+- `references/language-rules.md` — Indonesian register and terminology.
+- `references/failure-modes.md` — patterns that produce bad reports.
+- `references/screenshot-splitting.md` — cropping long screenshots.
+- `references/course-specific/` — course overrides.
+- Diátaxis (tutorial, how-to, reference, explanation) for document modes.
+- DITA topic-based authoring for reusable content; do not implement DITA XML
+  unless the deliverable requires it.
+
+## Hard rules
+
+- No fabricated evidence, citations, versions, commands, or screenshots.
+- No module references or process docs in the PDF.
+- No AI-slop, no decorative filler, no meta checklist sections.
+- No push.

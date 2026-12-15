@@ -1,0 +1,11 @@
+typst:
+  type: web
+  title: "Typst Documentation"
+  url: "https://typst.app/docs/"
+  urldate: 2026-11-12
+
+zebraw:
+  type: web
+  title: "zebraw: Code blocks with line numbers for Typst"
+  url: "https://github.com/hongjr03/typst-zebraw"
+  urldate: 2026-11-12
