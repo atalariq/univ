@@ -1,0 +1,22 @@
+[
+  { "query": "bikin cheatsheet UAS MMPL dong, A4 landscape 3 kolom, maksimal 2 halaman", "should_trigger": true },
+  { "query": "revisi cheatsheet RKPL: tabelnya makan tempat, ganti list dan lebih enak dibaca", "should_trigger": true },
+  { "query": "rapikan cheatsheet APL supaya muat satu lembar bolak-balik dan tetap gampang di-scan", "should_trigger": true },
+  { "query": "tolong padatkan contekan ujian ManPro, aku belum baca materi aslinya", "should_trigger": true },
+  { "query": "cheatsheet buat UTS ini masih 3 halaman, perkecil font dan margin biar 2 halaman", "should_trigger": true },
+  { "query": "buatkan ringkasan ujian dalam typst, tiga kolom, tanpa header footer", "should_trigger": true },
+  { "query": "file cheatsheet.typ di pxx-uas-cheatsheet kosong, isi materi sampai selesai", "should_trigger": true },
+  { "query": "susun materi UAS jadi lembar contekan A4 dua sisi", "should_trigger": true },
+  { "query": "perbaiki tata letak cheatsheet: ada kolom kosong dan teksnya terpotong", "should_trigger": true },
+  { "query": "aku perlu cheat sheet buat belajar ujian besok, fokus ke inti materi", "should_trigger": true },
+  { "query": "buatkan laporan praktikum typst untuk codelab berikutnya", "should_trigger": false },
+  { "query": "buatkan paper akademik dengan sitasi dan daftar pustaka", "should_trigger": false },
+  { "query": "perbaiki sintaks typst error ini, tabel di dokumenku tidak muncul", "should_trigger": false },
+  { "query": "ringkas artikel ini jadi 5 poin untuk presentasi", "should_trigger": false },
+  { "query": "rapikan tulisan README repo ini biar tidak seperti AI slop", "should_trigger": false },
+  { "query": "buat slide presentasi tentang arsitektur microservices", "should_trigger": false },
+  { "query": "baca PDF slide ini lalu buat catatan pribadi di NOTES.md", "should_trigger": false },
+  { "query": "buatkan ringkasan singkat materi kuliah dalam bahasa Inggris", "should_trigger": false },
+  { "query": "ubah file pdf modul ini menjadi format A4 portrait untuk dicetak", "should_trigger": false },
+  { "query": "perbaiki ejaan dan gaya bahasa paragraf laporan ini", "should_trigger": false }
+]

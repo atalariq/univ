@@ -1,0 +1,6 @@
+# Template version requirements for typst-lab-report skill
+# Format: package >= min-version
+# New reports use the component-based 0.5.0 API; codelab reports use codelab 0.2.0.
+
+lab-report >=0.5.0
+codelab >=0.2.0
