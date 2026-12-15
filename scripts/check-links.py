@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 LINK = re.compile(r"\]\(([^)\s]+)\)")
+CODE_SPAN = re.compile(r"`[^`\n]*`")
 
 
 def iter_markdown(root: Path):
@@ -27,7 +28,7 @@ def check(root: Path) -> int:
     missing = 0
     for md in sorted(iter_markdown(root)):
         try:
-            text = md.read_text(encoding="utf-8")
+            text = CODE_SPAN.sub("", md.read_text(encoding="utf-8"))
         except UnicodeDecodeError:
             continue
         for target in LINK.findall(text):
