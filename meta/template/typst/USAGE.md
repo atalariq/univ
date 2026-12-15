@@ -6,7 +6,7 @@ Typst membaca paket `@atalariq/*` lewat symlink
 `~/.local/share/typst/packages/atalariq` ke `packages` di repo ini:
 
 ```bash
-ln -sfn ~/Kuliah/trpl-companion/packages \
+ln -sfn ~/Kuliah/meta/template/typst/packages \
   ~/.local/share/typst/packages/atalariq
 ```
 
@@ -137,7 +137,7 @@ Do not let parallel writers change the same section. Merge with one voice pass.
 
 - **Package not found:** check the symlink
   `~/.local/share/typst/packages/atalariq` points to
-  `~/Kuliah/trpl-companion/packages`.
+  `~/Kuliah/meta/template/typst/packages`.
 - **Code block has line numbers:** use `code-theme: "thesis"` and the default
   `gutters: ()`; do not pass `gutters: auto`.
 - **Code block has a border:** the `thesis` theme adds it; use `thesis`.

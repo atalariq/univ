@@ -1,11 +1,11 @@
 [package]
 name = "codelab"
-version = "0.1.0"
+version = "0.2.0"
 entrypoint = "lib.typ"
 authors = ["atalariq <https://github.com/atalariq>"]
 license = "MIT"
 description = "Codelab layout components for Indonesian Android/Kotlin lab reports"
-repository = "https://github.com/atalariq/trpl-companion"
+repository = "https://github.com/atalariq/univ"
 keywords = ["codelab", "android", "kotlin", "laporan", "praktikum"]
 categories = ["report"]
 disciplines = ["engineering", "computer-science"]

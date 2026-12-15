@@ -1,9 +1,9 @@
-# trpl-companion
+# Typst lab report packages
 
-Typst packages and agent skills for Indonesian lab reports in computer
-science, IT, and software engineering. It supports paper-style reports
-(PPWL) and codelab-style reports (PPPBD), and it is designed to work with
-frontier and cheap models alike.
+Typst packages for Indonesian lab reports in computer science, IT, and
+software engineering. Supports paper-style reports (PPWL) and codelab-style
+reports (PPPBD), and is designed to work with frontier and cheap models alike.
+The agent skills that drive the reports live in `meta/skills/`.
 
 ## Packages
 
@@ -12,12 +12,15 @@ frontier and cheap models alike.
 | `lab-report` | 0.5.0 | Component-based paper-style reports: compact cover, booktabs tables, Zebraw/Codly code blocks, diagrams, appendix. |
 | `lab-report` | 0.4.0 | Frozen; old reports keep using it. |
 | `lab-report` | 0.3.0 | Frozen; vendors zebraw in `vendor/`. |
+| `lab-report` | 0.2.0 | Frozen; modular 2.0 layout. |
+| `lab-report` | 0.1.0 | Frozen; earliest single-file layout, pairs with `code 0.1.0`. |
 | `codelab` | 0.2.0 | Android/Kotlin codelab on top of `lab-report 0.5.0`: steps, check boxes, code files, result figures, metadata table. |
 | `codelab` | 0.1.0 | Frozen; old codelabs keep using it. |
+| `code` | 0.1.0 | Frozen; code-block wrapper for the 0.1.0 reports. |
 
 ## Skills
 
-The skills live in the Kuliah repo at `.agents/skills/`:
+Skills live in `meta/skills/`; `.agents/skills/<name>` links to them:
 
 | Skill | Role |
 |---|---|
