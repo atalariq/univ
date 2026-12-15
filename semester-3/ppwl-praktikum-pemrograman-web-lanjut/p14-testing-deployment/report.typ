@@ -1,4 +1,4 @@
-#import "@atalariq/lab-report:5.0.0": *
+#import "@atalariq/lab-report:0.5.0": *
 #import "diagrams.typ": deploy-flow
 
 #let labels = (

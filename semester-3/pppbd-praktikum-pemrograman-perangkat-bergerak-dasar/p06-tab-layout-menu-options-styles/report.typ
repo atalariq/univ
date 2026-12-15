@@ -1,4 +1,4 @@
-#import "@atalariq/lab-report:3.0.0": *
+#import "@atalariq/lab-report:0.3.0": *
 
 // ── Komposisi dari komponen (tanpa preset full / minimal) ────────────────────
 

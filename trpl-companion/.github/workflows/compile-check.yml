@@ -20,16 +20,16 @@ jobs:
           mkdir -p ~/.local/share/typst/packages
           ln -sf "$PWD/packages" ~/.local/share/typst/packages/atalariq
 
-      - name: Compile lab-report 4.0.0 examples
+      - name: Compile lab-report 0.4.0 examples
         run: |
           typst compile examples/full.typ
           typst compile examples/minimal.typ
           typst compile examples/ppwl.typ
-        working-directory: packages/lab-report/4.0.0
+        working-directory: packages/lab-report/0.4.0
 
       - name: Compile codelab example
         run: typst compile examples/pppbd-p11.typ
-        working-directory: packages/codelab/1.0.0
+        working-directory: packages/codelab/0.1.0
 
       - name: Scaffold a paper-style report and compile it
         run: |

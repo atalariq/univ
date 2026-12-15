@@ -13,16 +13,16 @@ ln -sfn ~/Kuliah/trpl-companion/packages \
 Verify:
 
 ```bash
-typst compile packages/lab-report/4.0.0/examples/ppwl.typ
-typst compile packages/codelab/1.0.0/examples/pppbd-p11.typ
+typst compile packages/lab-report/0.4.0/examples/ppwl.typ
+typst compile packages/codelab/0.1.0/examples/pppbd-p11.typ
 ```
 
 ## 2. PPWL paper-style
 
-Use `lab-report:4.0.0`:
+Use `lab-report:0.4.0`:
 
 ```typst
-#import "@atalariq/lab-report:4.0.0": *
+#import "@atalariq/lab-report:0.4.0": *
 
 #show: report.with(
   font: ("Times New Roman",),
@@ -52,10 +52,10 @@ meminta…”, “Latihan modul”, or `module_pN`.
 
 ## 3. PPPBD codelab
 
-Use `codelab:1.0.0`:
+Use `codelab:0.1.0`:
 
 ```typst
-#import "@atalariq/codelab:1.0.0": *
+#import "@atalariq/codelab:0.1.0": *
 
 #show: codelab.with(
   footer-center: context align(

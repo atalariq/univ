@@ -12,7 +12,7 @@
 ## Laporan praktikum
 
 - Setiap tugas laprak, laporan, codelab, paper, atau revisi laporan wajib memuat skill `typst-lab-report` lebih dulu dan mengikuti workflow-nya secara otomatis. Sub-skill `codelab`/`paper`, `research`, `writing`, dan `review` dipanggil oleh orchestrator; pengguna tidak perlu memanggilnya manual.
-- Gunakan `lab-report 5.0.0` dan `codelab 2.0.0`: page number polos di tengah, cover paper tanpa nomor, TOC saja, identitas codelab inline, code block Zebraw, diagram fletcher, dan tanpa bagian meta checklist (`Cocokkan kode akhir`, `Ringkasan penugasan`, `Tabel sembilan konsep`, `Batas hasil praktikum`, duplikasi `Lampiran`).
+- Gunakan `lab-report 0.5.0` dan `codelab 0.2.0`: page number polos di tengah, cover paper tanpa nomor, TOC saja, identitas codelab inline, code block Zebraw, diagram fletcher, dan tanpa bagian meta checklist (`Cocokkan kode akhir`, `Ringkasan penugasan`, `Tabel sembilan konsep`, `Batas hasil praktikum`, duplikasi `Lampiran`).
 - Jangan mengubah folder pertemuan lain saat mengerjakan satu laporan; tulis hanya di folder pertemuan yang menjadi scope.
 
 ## Naming convention
