@@ -1,0 +1,10 @@
+[package]
+name = "code"
+version = "0.1.0"
+entrypoint = "src/lib.typ"
+authors = ["atalariq <https://github.com/atalariq>"]
+license = "MIT"
+description = "better codeblock rendering"
+repository = "https://github.com/atalariq/univ"
+keywords = ["code", "sourcecode", "source", "raw"]
+categories = ["components"]

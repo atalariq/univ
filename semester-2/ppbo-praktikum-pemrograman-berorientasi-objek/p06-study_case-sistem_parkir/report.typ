@@ -1,5 +1,5 @@
-#import "@atalariq/lab-report:1.0.0": *
-#import "@atalariq/code:1.0.0": *
+#import "@atalariq/lab-report:0.1.0": *
+#import "@atalariq/code:0.1.0": *
 
 #show: report.with(
   author: "Atalariq Barra Hadinugraha",
