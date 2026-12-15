@@ -96,3 +96,9 @@ bank-soal.local/
 **/node_modules/
 **/.gradle/
 **/dist/
+
+# Repo config, bukan secret: .envrc cuma membaca .env.local
+!.envrc
+
+# direnv / nix-direnv dev shell state
+.direnv/
