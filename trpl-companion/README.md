@@ -9,11 +9,11 @@ frontier and cheap models alike.
 
 | Package | Version | Use |
 |---|---|---|
-| `lab-report` | 5.0.0 | Component-based paper-style reports: compact cover, booktabs tables, Zebraw/Codly code blocks, diagrams, appendix. |
-| `lab-report` | 4.0.0 | Frozen; old reports keep using it. |
-| `lab-report` | 3.0.0 | Frozen; vendors zebraw in `vendor/`. |
-| `codelab` | 2.0.0 | Android/Kotlin codelab on top of `lab-report 5.0.0`: steps, check boxes, code files, result figures, metadata table. |
-| `codelab` | 1.0.0 | Frozen; old codelabs keep using it. |
+| `lab-report` | 0.5.0 | Component-based paper-style reports: compact cover, booktabs tables, Zebraw/Codly code blocks, diagrams, appendix. |
+| `lab-report` | 0.4.0 | Frozen; old reports keep using it. |
+| `lab-report` | 0.3.0 | Frozen; vendors zebraw in `vendor/`. |
+| `codelab` | 0.2.0 | Android/Kotlin codelab on top of `lab-report 0.5.0`: steps, check boxes, code files, result figures, metadata table. |
+| `codelab` | 0.1.0 | Frozen; old codelabs keep using it. |
 
 ## Skills
 
@@ -31,10 +31,10 @@ The skills live in the Kuliah repo at `.agents/skills/`:
 
 ```bash
 # Paper-style example
-typst compile packages/lab-report/5.0.0/examples/ppwl.typ
+typst compile packages/lab-report/0.5.0/examples/ppwl.typ
 
 # Codelab example
-typst compile packages/codelab/2.0.0/examples/pppbd-p11.typ
+typst compile packages/codelab/0.2.0/examples/pppbd-p11.typ
 ```
 
 ## Design

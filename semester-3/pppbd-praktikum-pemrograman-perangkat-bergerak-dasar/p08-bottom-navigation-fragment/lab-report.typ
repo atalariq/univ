@@ -2,7 +2,7 @@
 //
 // Single self-contained file, zero external package imports. Works both
 // copied next to a report (`#import "lab-report.typ": *`) and installed as
-// a package (import path: @atalariq/lab-report:3.0.0, then `: *`).
+// a package (import path: @atalariq/lab-report:0.3.0, then `: *`).
 //
 // Layout of this file:
 //   1. CONTENT      — Indonesian section labels, one place to change them

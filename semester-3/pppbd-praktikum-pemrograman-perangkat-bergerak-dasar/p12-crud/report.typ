@@ -1,4 +1,4 @@
-#import "@atalariq/codelab:2.0.0": *
+#import "@atalariq/codelab:0.2.0": *
 
 #let src(path, lang: "kotlin") = codeblock(
   read(path),

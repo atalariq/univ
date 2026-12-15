@@ -1,7 +1,7 @@
 // Diagram alur untuk laporan P13. Semua node memakai ukuran yang sama
 // melalui komponen flow/dnode dari lab-report.
 
-#import "@atalariq/lab-report:5.0.0": dnode, flow, edge
+#import "@atalariq/lab-report:0.5.0": dnode, flow, edge
 
 #let cache-flow() = flow(
   dnode((0, 0), [Request halaman], sub: [/, /about, /projects]),

@@ -1,4 +1,4 @@
-#import "@atalariq/lab-report:4.0.0": *
+#import "@atalariq/lab-report:0.4.0": *
 #import "diagrams.typ": request-flow, erd, query-pipeline
 
 #let labels = (

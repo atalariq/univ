@@ -1,6 +1,6 @@
 // Diagram deployment P14. Node memakai ukuran tetap dari komponen flow/dnode.
 
-#import "@atalariq/lab-report:5.0.0": dnode, flow, edge
+#import "@atalariq/lab-report:0.5.0": dnode, flow, edge
 
 #let deploy-flow() = flow(
   dnode((0, 0), [Browser], sub: [port 8080]),
