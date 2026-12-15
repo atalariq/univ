@@ -102,3 +102,6 @@ bank-soal.local/
 
 # direnv / nix-direnv dev shell state
 .direnv/
+
+# Data skill typst yang melewati batas 2 MB gate repo publik
+meta/skills/typst/data/api-main.json
