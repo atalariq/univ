@@ -3,7 +3,7 @@
 File ini berisi panduan, Map of Content (MOC), dan instruksi untuk agen penulis laprak Typst dalam menyusun laporan praktikum.
 
 ## Instruksi untuk Agen Penulis (Typst Lab Report Skill)
-Gunakan mode **DRAFT** sesuai dengan aturan di `~/Repos/typst-packages/skills/typst-lab-report/SKILL.md`.
+Gunakan mode **DRAFT** sesuai dengan aturan di `~/Kuliah/.agents/skills/typst-lab-report/SKILL.md`.
 Pastikan untuk membaca `references/course-specific/ppw1.md` terlebih dahulu untuk *course config*.
 
 - **Mata Kuliah:** PPW1 (Pemrograman Web 1)
