@@ -66,8 +66,8 @@ Typst can format the explanation and the citation @typst.
   file: "ProjectController.php",
 )
 
-The block above uses codly 2.x with the `thesis` theme, line numbers, and a
-file badge.
+The block above uses Zebraw (the default engine) with line numbers,
+zebra rows, and a file badge.
 
 == A table
 

@@ -1,4 +1,4 @@
-<!-- Sintesis aturan repo Kuliah; menggabungkan aturan prosa laporan lama dengan prinsip dari blader/humanizer, avoid-ai-writing, academic-humanizer, academic-research-skills, anti-defensive-writing, dan sepia (MIT). Lihat THIRD_PARTY_NOTICES.md. -->
+<!-- Sintesis aturan repo Kuliah; menggabungkan aturan prosa laporan lama dengan prinsip dari blader/humanizer, avoid-ai-writing, academic-humanizer, anti-defensive-writing, dan sepia, serta gagasan (tanpa teks) dari academic-research-skills. Lihat THIRD_PARTY_NOTICES.md untuk lisensi tiap sumber. -->
 
 # Gaya prosa laporan Kuliah
 
@@ -44,7 +44,7 @@ Aturan di sini khusus untuk laporan praktikum dan paper di repo ini
     hedging yang berbasis bukti (`hasil menunjukkan`, `konsisten dengan`), dan
     ubah besaran kabur menjadi angka atau rentang yang bersumber.
 
-## Larangan bentu dan contoh
+## Larangan bentuk dan contoh
 
 - **Staging instead of stating**: "bukan X, tetapi Y", "bukan sekadar X",
   "bukan hanya X, tetapi juga Y", "ini bukan tentang X, ini tentang Y". Tulis Y
@@ -79,7 +79,7 @@ Aturan di sini khusus untuk laporan praktikum dan paper di repo ini
   independen. Mekanisme dijelaskan dalam paragraf. Codelab boleh memakai
   langkah bernomor.
 - **Kalimat terlalu panjang**: pecah di atas ~35 kata atau bila ada dua anak
-  kalimat atau lebih; ratakan 15–22 kata.
+  kalimat atau lebih; variasikan panjang kalimat, jangan menyeragamkannya.
 
 ## Yang tidak boleh diubah saat menyunting
 

@@ -157,11 +157,13 @@ berpoin untuk menjelaskan mekanisme.
 
 ## Pemeriksaan wajib
 
-Skrip hanya petunjuk, bukan putusan: nol temuan tidak berarti teks sudah bagus.
+Skrip hanya petunjuk, bukan putusan: nol temuan tidak berarti teks sudah bagus. `--banding`
+membandingkan token yang dikenali (angka, sitasi, kutipan); keterkaitan angka dengan klaim
+tetap dicek manual.
 
 ```bash
 python3 scripts/periksa.py naskah.md            # label K/G/AI; keluar 1 bila ada K
-python3 scripts/periksa.py --banding asli.md draf.md   # angka/sitasi/kutipan berubah
+python3 scripts/periksa.py --banding asli.md draf.md   # token angka/sitasi/kutipan berubah
 python3 scripts/periksa-gaya.py naskah.md --ragam resmi --json --ketat  # lapisan slop/ragam
 python3 scripts/periksa.py --tes                # uji mandiri skrip
 ```

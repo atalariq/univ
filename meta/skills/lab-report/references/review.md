@@ -3,9 +3,13 @@
 Review is a gate, not a rewrite. Fix what fails; do not polish what already
 passes. Run the checks in order. A successful compile is not a layout pass.
 
+Apply profile-specific items below only when the active profile requires them:
+a codelab has no TOC, no first-line indent, and ends with `Penutup`
+(see `references/codelab.md` and `course-specific/pppbd.md`).
+
 ## 1. Course format
 
-Read `references/course-specific/<code>.md` first (`ppwl.md`, `pppbd.md`, or
+Read the course config in `course-specific/` first (`ppwl.md`, `pppbd.md`, or
 `_template.md` for a new course). The course config lists the page
 format, typography, margins, heading style, and required sections for that
 course. If there is no config, use the course template; otherwise use the UGM
@@ -32,21 +36,22 @@ Inspect every page:
   reason;
 - captions stay with figures/tables; figure captions below, table captions
   above;
-- TOC starts on its own page and page numbers match; TOF/TOT only when
-  justified by the threshold above;
+- when the profile uses a TOC: it starts on its own page and page numbers match;
+  TOF/TOT only when justified by the threshold above (codelab: none);
 - page number is plain and centered; cover unnumbered; content starts at 1;
-- no “Daftar Gambar”/“Daftar Tabel” pages that are almost empty; TOC only
-  unless there are more than five figure/table entries;
+- paper profile: no “Daftar Gambar”/“Daftar Tabel” pages that are almost empty;
+  TOC only unless there are more than five figure/table entries;
 - figures are 70–80% and readable at print size; paired phone screenshots
   use 2-up at about 30% width and 10.7 cm height; captions are not justified;
-- code blocks are 8.5–9pt; line numbers are PDF artifacts and do not enter a
-  copied code selection; diagrams use uniform node sizes;
-- paper paragraphs use 17pt first-line indent and 0.65em spacing; no paragraph
-  boundary overlaps;
+- code blocks follow the profile size (8.5–9pt); line numbers are PDF artifacts
+  and do not enter a copied code selection; diagrams use uniform node sizes;
+- paper profile: paragraphs use 17pt first-line indent and 0.65em spacing; no
+  paragraph boundary overlaps (codelab: no first-line indent);
 - captions, table cells, and bibliography entries are not first-line indented;
 - bibliography access dates render; `references.yaml` uses `url: { value, date }`,
   not `urldate`;
-- the appendix comes before the bibliography and holds raw data only.
+- the appendix (paper profile only) comes before the bibliography and holds raw
+  data only.
 
 ## 3. Self-containment
 
@@ -111,7 +116,8 @@ Do not hand off until:
 
 - [ ] the PDF compiles with no warnings that affect layout;
 - [ ] every page passes the layout checks;
-- [ ] no meta checklist sections, no duplicated appendix, no empty TOC/TOF/TOT page;
+- [ ] no meta checklist sections, no duplicated appendix, no empty TOC/TOF/TOT page
+      (when the profile has a TOC);
 - [ ] code, diagrams, figures, and page numbers follow the current template;
 - [ ] the report is self-contained;
 - [ ] citations and evidence are complete;

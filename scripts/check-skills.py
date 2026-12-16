@@ -54,7 +54,11 @@ def frontmatter(text: str) -> dict:
             raise SystemExit(
                 f"unquoted ': ' in {key}; YAML reads it as a nested mapping and Pi drops the skill"
             )
-        data[key] = value.strip().strip('"').strip("'")
+        stripped = value.strip()
+        if stripped.startswith((">", "|")):
+            data[key] = ""
+        else:
+            data[key] = stripped.strip('"').strip("'")
     return data
 
 
@@ -63,12 +67,14 @@ def check_paths(skill_dir: Path, root: Path) -> int:
     for path in sorted(skill_dir.rglob("*.md")):
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             clean_line = CODE_SPAN.sub("", line)
-            for pattern in (MARKDOWN_LINK, SKILL_PATH):
-                for match in pattern.finditer(clean_line):
+            for pattern, text_line in ((MARKDOWN_LINK, clean_line), (SKILL_PATH, line)):
+                for match in pattern.finditer(text_line):
                     target = match.group(1)
                     if target.startswith(NOT_RELATIVE) or target.startswith("/"):
                         continue
                     clean = target.split("#", 1)[0]
+                    if pattern is SKILL_PATH:
+                        clean = clean.split()[0]
                     if not clean:
                         continue
                     base = path.parent if pattern is MARKDOWN_LINK else skill_dir
@@ -92,8 +98,16 @@ def check_eval(skill_dir: Path, root: Path) -> int:
         return 1
     failures = 0
     for entry in data:
-        if "query" not in entry or "should_trigger" not in entry:
-            print(f"{path.relative_to(root)}: every entry needs query and should_trigger", file=sys.stderr)
+        if (
+            not isinstance(entry, dict)
+            or not isinstance(entry.get("query"), str)
+            or not entry["query"].strip()
+            or not isinstance(entry.get("should_trigger"), bool)
+        ):
+            print(
+                f"{path.relative_to(root)}: every entry needs a non-empty string query and boolean should_trigger",
+                file=sys.stderr,
+            )
             failures += 1
     return failures
 
@@ -137,8 +151,8 @@ def check_root(root: Path) -> int:
             print(f"{skill.name}: {error}", file=sys.stderr)
             failures += 1
             continue
-        if not NAME_RE.match(skill.name):
-            print(f"{skill.name}: name must be lowercase letters, digits, hyphens", file=sys.stderr)
+        if len(skill.name) > 64 or not NAME_RE.match(skill.name):
+            print(f"{skill.name}: name must be 1-64 lowercase letters, digits, hyphens", file=sys.stderr)
             failures += 1
         if meta.get("name") != skill.name:
             print(f"{skill.name}: name is {meta.get('name')!r}", file=sys.stderr)

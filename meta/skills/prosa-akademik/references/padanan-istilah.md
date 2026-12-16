@@ -6,7 +6,7 @@ Prinsip Ivan Lanin: padanan yang baik itu maknanya tepat, bentuknya ringkas, kon
 
 ## Aturan pakai
 
-1. Status **LAZIM** → selalu pakai padanannya, di semua ragam. Menulis *download* padahal *unduh* sudah lazim adalah xenoglosofilia.
+1. Status **LAZIM** → utamakan padanannya, terutama di ragam resmi. Di ragam santai atau bidang yang terbiasa memakai istilah Inggris (lihat `istilah.md`), pertahankan pilihan penulis.
 2. Status **TUMBUH** → pakai di ragam resmi/konsultatif; di ragam santai boleh tetap istilah asing (*miring*) bila padanan terasa kaku bagi audiens.
 3. Status **KAKU** → jangan pakai, kecuali diminta atau untuk instansi yang mewajibkannya; pakai istilah asing (*miring*) atau frasa Indonesia biasa.
 4. Istilah asing yang dipertahankan dan belum terserap KBBI → tulis *miring*. Yang sudah diserap (akun, konten, fitur, hoaks) → tegak.
@@ -70,7 +70,7 @@ Prinsip Ivan Lanin: padanan yang baik itu maknanya tepat, bentuknya ringkas, kon
 | browser | peramban | |
 | podcast | siniar | KBBI & media; publik masih "podcast" |
 | marketplace | lokapasar | pers ekonomi memakainya |
-| error | galat | lazim di antarmuka teknis |
+| error | galat | hanya untuk galat numerik/ukur; pesan error dan "error 404" tetap error |
 | cache | tembolok | ranah TI |
 | default | bawaan | "bawaan" cukup lazim |
 | brand | jenama | pemasaran umum masih "brand"/"merek"; "merek" pilihan aman |

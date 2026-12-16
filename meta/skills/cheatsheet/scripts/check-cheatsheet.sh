@@ -138,14 +138,20 @@ def words_of(page):
 
 pages_el = [el for el in root.iter() if el.tag.endswith("page")]
 if len(pages_el) != pages:
-    print(f"WARN: bbox pages={len(pages_el)} differs from pdfinfo pages={pages}")
+    print(f"FAIL: bbox pages={len(pages_el)} differs from pdfinfo pages={pages}")
+    failed = True
 
 for i, page in enumerate(pages_el, 1):
     try:
         width = float(page.attrib["width"])
         height = float(page.attrib["height"])
     except (KeyError, ValueError):
+        print(f"FAIL: page {i} has no readable dimensions")
+        failed = True
         continue
+    if abs(width - 841.89) > 2 or abs(height - 595.276) > 2:
+        print(f"FAIL: page {i} is {width:.2f} x {height:.2f} pt, expected A4 landscape")
+        failed = True
     words = words_of(page)
     bounds = [0.0, width / 3.0, 2.0 * width / 3.0, width + 1.0]
     gaps = []

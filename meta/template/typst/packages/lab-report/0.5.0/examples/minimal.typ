@@ -1,4 +1,4 @@
-#import "@atalariq/lab-report:0.4.0": *
+#import "@atalariq/lab-report:0.5.0": *
 
 #show: report.with(
   font: ("Times New Roman",),

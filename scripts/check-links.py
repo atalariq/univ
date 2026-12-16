@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 LINK = re.compile(r"\]\(([^)\s]+)\)")
+REF_LINK = re.compile(r"^\[[^\]]+\]:\s*(\S+)", re.M)
 CODE_SPAN = re.compile(r"`[^`\n]*`")
 
 
@@ -31,7 +32,9 @@ def check(root: Path) -> int:
             text = CODE_SPAN.sub("", md.read_text(encoding="utf-8"))
         except UnicodeDecodeError:
             continue
-        for target in LINK.findall(text):
+        targets = LINK.findall(text) + REF_LINK.findall(text)
+        for target in targets:
+            target = target.strip("<>")
             if target.startswith(("http://", "https://", "mailto:", "#")):
                 continue
             clean = target.split("#", 1)[0]

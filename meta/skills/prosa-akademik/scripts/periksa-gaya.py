@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Pemeriksa slop dan salah tulis untuk teks bahasa Indonesia (bahasa-skills).
+"""Pemeriksa slop dan salah tulis untuk teks bahasa Indonesia (periksa-gaya).
 
 Pemakaian:
-  python3 periksa.py draf.md
-  python3 periksa.py --ragam resmi laporan.md
-  cat caption.txt | python3 periksa.py -
-  python3 periksa.py --json --ketat draf.md
+  python3 scripts/periksa-gaya.py draf.md
+  python3 scripts/periksa-gaya.py --ragam resmi laporan.md
+  cat caption.txt | python3 scripts/periksa-gaya.py -
+  python3 scripts/periksa-gaya.py --json --ketat draf.md
 
 Tingkat temuan:
   KERAS   melanggar larangan atau kaidah. Tulis ulang kalimatnya.
@@ -63,7 +63,7 @@ ATURAN = [
      r"|\bmasa depan [^.\n]{1,40} (terlihat|tampak) (sangat )?(cerah|menjanjikan)\b",
      "Akhiri di kalimat terakhir yang berisi informasi, atau beri satu langkah konkret."),
     # ---- L3 paralelisme negatif
-    ("L3", KERAS, "paralelisme negatif",
+    ("L3", TINJAU, "paralelisme negatif",
      r"\b(bukan|tidak|tak|nggak|gak|enggak) (hanya|cuma|sekadar|sekedar|semata|melulu)\b"
      r"[^.!?\n]{0,120}?\b(tetapi|tapi|namun|melainkan)\b"
      r"|\bbukan (lagi )?(sekadar|sekedar)\b|\blebih dari (sekadar|sekedar)\b"
@@ -387,9 +387,9 @@ def periksa(teks, ragam=None, seo=False):
 
         for m in RE_PISAH.finditer(isi):
             rentang = RE_RENTANG.match(isi, m.start()) is not None
-            if rentang and not formal:
+            if rentang:
                 _tambah(temuan, "L10", TINJAU, "tanda pisah untuk rentang", isi[max(0, m.start() - 8):m.end() + 8],
-                        "Sah menurut EYD V; paket ini menyarankan 'sampai'.", no, m.start() + 1)
+                        "Sah menurut EYD V untuk rentang; jangan ubah rentang angka atau sitasi.", no, m.start() + 1)
             else:
                 _tambah(temuan, "L10", KERAS, "tanda pisah sebagai tanda baca gaya",
                         isi[max(0, m.start() - 12):m.end() + 12],
