@@ -34,6 +34,7 @@
             markdownlint-cli2
             uv
             officecli
+            restic
           ];
 
           shellHook = ''

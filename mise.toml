@@ -35,3 +35,7 @@ run = "pre-commit run --all-files"
 [tasks."skills"]
 description = "Validasi skill di meta/skills dan symlink .agents/skills"
 run = "python3 scripts/check-skills.py"
+
+[tasks.backup]
+description = "Backup data lokal/internal ke restic (R2)"
+run = "bash scripts/backup-local.sh run"
