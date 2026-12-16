@@ -66,8 +66,8 @@ the difference and follow the repository, with the reason.
 - Do not cite the module in the PDF if the report is self-contained; use the
   module for scope and keep the mapping outside the PDF. Cite official docs for
   the concepts.
-- Use IEEE for PPWL and for computer science unless the course says otherwise.
-  Use the course-specific config for the exact style.
+- Use the course-specific config for the exact citation style (for example
+  PPWL uses IEEE).
 - Every entry in the bibliography must be cited in the text. Every citation
   must resolve to an entry. Remove unused entries.
 - Include access dates for web sources. Include version numbers for software

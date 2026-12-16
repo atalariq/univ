@@ -5,11 +5,11 @@ Typst report, split it into per-section crops. This file covers the
 general crop mechanics — how to get the section _boundary coordinates_ in
 the first place depends on what you're screenshotting (a browser page, a
 terminal, an IDE), so that step lives in the relevant
-`course-specific/<code>.md` (e.g. `ppw1.md` has the browser-page technique).
+`course-specific/<code>.md` (e.g. `ppwl.md` has the browser-page technique).
 
 ## Step 1: Get section coordinates
 
-However fits the source — for a web page, see `course-specific/ppw1.md`'s
+However fits the source — for a web page, see `course-specific/ppwl.md`'s
 browser-console technique. You need, for each section: its top/bottom
 pixel position relative to the full capture, at the same scale the full
 screenshot was taken at.

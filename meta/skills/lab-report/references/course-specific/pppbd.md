@@ -64,3 +64,15 @@ Penutup
 
 Gunakan `codelab:0.2.0` dan `lab-report:0.5.0`. Contoh ada di repository
 `~/Kuliah/meta/template/typst/packages/codelab/0.2.0`.
+
+## Android/Kotlin specifics
+
+- For ViewBinding, state that it is enabled and that the binding class is
+  generated from the layout.
+- For Compose, state the BOM, `setContent`, and where state lives (`remember`,
+  `rememberSaveable`, `ViewModel`). Use the `viewModel()` factory correctly.
+- For navigation, state the graph, action, argument, and Back behavior.
+- For networking, state base URL, endpoint, converter, asynchronous call, and
+  error path. Do not claim a live response unless observed.
+- For permissions, state the manifest entry and runtime request.
+- For Gradle, state the exact task and its result.
