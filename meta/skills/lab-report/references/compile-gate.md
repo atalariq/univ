@@ -8,18 +8,21 @@ if [ -f references.yaml ]; then
 elif [ -f references.bib ]; then
   grep -E '^\s*@[A-Za-z]+\{' references.bib | sed -E 's/^\s*@[A-Za-z]+\{([^,]+),.*/\1/' | sort > /tmp/bib-keys.txt
 fi
-grep -oE '@[A-Za-z0-9_-]+' report.typ | sed 's/^@//' | grep -v '^preview$' | sort -u > /tmp/used-keys.txt
+grep -v '^#import' report.typ | grep -oE '@[A-Za-z0-9_-]+' | sed 's/^@//' | grep -v '^preview$' | sort -u > /tmp/used-keys.txt
 comm -23 /tmp/bib-keys.txt /tmp/used-keys.txt  # unused entries
 comm -13 /tmp/bib-keys.txt /tmp/used-keys.txt  # missing entries
 ```
 
-Warn on missing entries. Unused entries are acceptable only if the report
-deliberately uses `bib-full: true`.
+This grep is a diagnostic, not a gate: it skips `#import` lines but still
+picks up `@` inside code snippets and does not see included `.typ` files. Add
+those files to the grep or rely on the Typst compiler for unresolved
+references. Warn on missing entries; unused entries are acceptable only if the
+report deliberately uses `bib-full: true`.
 
 ## 2. Image path checker
 
 ```bash
-grep -oE 'image\("[^"]+"' report.typ | sed -E 's/image\("//' | while IFS= read -r f; do
+grep -oE 'image\("[^"]+"\)' report.typ | sed -E 's/^image\("//; s/"\)$//' | while IFS= read -r f; do
   [ -f "$f" ] || echo "MISSING: $f"
 done
 ```
@@ -30,7 +33,7 @@ symlinking across repositories.
 ## 3. Structure checker
 
 ```bash
-grep -nE '^= (Pendahuluan|Dasar Teori|Hasil dan Pembahasan|Kesimpulan dan Saran)$' report.typ
+grep -nE '^= ' report.typ
 grep -nE '^= (Pengujian|Latihan|Troubleshooting|Adaptasi|Mengapa)' report.typ && echo "META SECTION FOUND"
 grep -nE 'Modul meminta|Latihan modul|module_p' report.typ && echo "MODULE REFERENCE FOUND"
 grep -c '^#fig\|^#img' report.typ
@@ -38,10 +41,14 @@ grep -c '^#tab\|^#tbl' report.typ
 grep -n 'appendix:' report.typ
 ```
 
-The report must have `Pendahuluan`, `Dasar Teori`, `Hasil dan Pembahasan`, and
-`Kesimpulan dan Saran`. The bibliography is rendered by `report`; the source
-may not contain a `= Daftar Pustaka` heading. `Lampiran` is optional and is
-passed through `appendix:`. A top-level `Pengujian`, `Latihan`,
+Compare the outline against the profile, not against one fixed chapter list.
+The `paper` profile uses `Pendahuluan`, `Dasar Teori`, `Hasil dan Pembahasan`,
+and `Kesimpulan dan Saran`; the `codelab` profile uses the skeleton in
+`references/codelab.md` (no TOC) and ends with `Penutup`; the `article` and
+`docs` profiles follow their venue or Diátaxis structure; the course-specific
+config wins when it differs. The bibliography is rendered by `report`; the
+source may not contain a `= Daftar Pustaka` heading. `Lampiran` is optional and
+is passed through `appendix:`. A top-level `Pengujian`, `Latihan`,
 `Troubleshooting`, `Adaptasi`, or `Mengapa` section is a failure. A “Modul
 meminta…”, “Latihan modul”, or `module_p` reference in the PDF is also a
 failure: the report must be self-contained.
@@ -64,6 +71,8 @@ typst compile --format png --ppi 110 report.typ "/tmp/opencode/report-{p}.png"
 
 Inspect every page:
 
+- profile-specific items below apply only when the active profile requires
+  them (codelab has no TOC and no first-line indent; see `references/codelab.md`);
 - paper paragraphs use 17pt first-line indent and 0.65em spacing; no paragraph
   boundary overlaps;
 - captions, table cells, and bibliography entries are not first-line indented;

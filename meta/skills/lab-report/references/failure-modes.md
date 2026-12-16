@@ -20,8 +20,8 @@
 | Module references in the PDF | Report depends on an external document | Explain the concept in `Dasar Teori`; keep mapping in `NOTES.md` |
 | Long code header | Collides with the language label | Use a short basename header; put the full path in prose |
 | Grid tables | Looks like a spreadsheet, not a paper | Use booktabs |
-| Header/footer/page numbers in a paper-style report | Looks generic and wastes space | Leave them `none` |
-| Oral-exam or process docs in the report folder | Clutter; the report is the deliverable | Delete `NOTES.md`, `TASK.md`, `LESSONS.md`, `REPORT_GUIDE.md` |
+| Header/footer text in a paper-style report | Looks generic and wastes space | Leave header/footer `none`; the page number stays a plain centered number as the profile requires |
+| Oral-exam or process docs in the report folder | Clutter; the report is the deliverable | Keep `NOTES.md`, `TASK.md`, `LESSONS.md`, `REPORT_GUIDE.md` on disk; do not put them in the PDF or submission bundle |
 | Using 0.3.0 `full`, `minimal`, `col`, `code-figure`, or `#include-code` | 0.5.0 compile fail | Use `report`, `cover`, `#codeblock`, `#fig`, `#tab`, `#flow`, `appendix` |
 | Redefining `img` / `tbl` | Infinite recursion | Use `img.with(...)` / `tbl.with(...)` |
 | One giant code block | Hard to read; page overflow | Split into logical chunks with a short badge each |

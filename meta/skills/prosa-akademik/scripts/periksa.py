@@ -325,8 +325,12 @@ def kalimat_panjang(teks, t, maks=35):
 KUTIPAN = re.compile(r'"[^"\n]{3,}"|“[^”]{3,}”')
 SITASI = re.compile(r"\[\d+(?:\s*[-–,]\s*\d+)*\]"  # [3], [3-5], [1, 4]
                     r"|(?:[A-Z][\w'-]+(?:\s+(?:et al\.|dkk\.)|\s+(?:&|dan)\s+[A-Z][\w'-]+)?\s+)?"
-                    r"\((?=[^()]*\b(?:19|20)\d{2}[a-z]?\b)[^()\n]{1,200}\)")  # (Nama, 2020), Nama (2020)
-ANGKA = re.compile(r"(?:[<>≤≥]\s*)?(?<![\w.,])\d+(?:[.,]\d+)*(?:\s?%)?")
+                    r"\((?=[^()]*\b(?:19|20)\d{2}[a-z]?\b)[^()\n]{1,200}\)"  # (Nama, 2020), Nama (2020)
+                    r"|(?<![\w/])@[A-Za-z][\w-]*")  # @citekey Typst
+ANGKA = re.compile(
+    r"(?:[<>≤≥]\s*)?[+\-−±]?(?<![\w.,])\d+(?:[.,]\d+)*"
+    r"(?:\s?(?:%|°[CF]?|(?:k|M|G|m|µ)?(?:V|A|W|Hz|Ω)|(?:k|M|G|T)?B|ms|s|px|pt))?"
+)
 
 
 def fakta(teks):
@@ -529,7 +533,7 @@ def tes():
         ("Galat turun dari 4,8% menjadi 1,2%.", "Galat turun dari 4,8% menjadi 1,5%.",
          [("ANGKA", "hilang: 1,2%"), ("ANGKA", "baru: 1,5%")]),
         ("Nilai p < 0,05.", "Nilai p > 0,05.", [("ANGKA", "hilang: <0,05"), ("ANGKA", "baru: >0,05")]),
-        ("Tegangan 0.5 V.", "Tegangan 0,5 V.", [("PEMISAH", "0.5 -> 0,5 (cek: koreksi desimal atau nilai berubah?)")]),
+        ("Tegangan 0.5 V.", "Tegangan 0,5 V.", [("PEMISAH", "0.5V -> 0,5V (cek: koreksi desimal atau nilai berubah?)")]),
         ("Hal ini sesuai (Santoso, 2020) dan [3].", "Temuan ini sesuai dengan [3].", [("SITASI", "hilang: (Santoso, 2020)")]),
         ("Menurut Santoso (2020), galat kecil.", "Santoso (2021) menemukan galat kecil.",
          [("SITASI", "hilang: Santoso (2020)"), ("SITASI", "baru: Santoso (2021)")]),
@@ -565,7 +569,7 @@ def main(argv):
         laporan = banding(*(baca(n) for n in argv[1:]))
         for jenis, ket in laporan:
             print(f"[{jenis}] {ket}")
-        print("Angka, sitasi, dan kutipan sama." if not laporan else f"{len(laporan)} perbedaan; periksa satu per satu.")
+        print("Tidak ada perubahan pada token angka, sitasi, atau kutipan yang dikenali." if not laporan else f"{len(laporan)} perbedaan token; periksa satu per satu (keterkaitan klaim tetap cek manual).")
         return 1 if any(j != "PEMISAH" for j, _ in laporan) else 0
     abaikan = set()
     if argv[0] == "--abaikan":

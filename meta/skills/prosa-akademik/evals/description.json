@@ -3,7 +3,7 @@
   { "query": "rapikan bahasa bab pembahasan laprak PPWL biar nggak kaku", "should_trigger": true },
   { "query": "bikin abstrak 250 kata dari hasil pengujian ini, jangan ngarang angka", "should_trigger": true },
   { "query": "cek ejaan dan kalimat laporan saya pakai EYD V", "should_trigger": true },
-  { "query": "tulisan ini terasa seperti hasil AI, tolong sunting jadi lebih manusiawi", "should_trigger": true },
+  { "query": "laporan praktikum ini terasa seperti hasil AI, tolong sunting jadi lebih manusiawi", "should_trigger": true },
   { "query": "perbaiki paragraf ini yang banyak nominalisasi dan verba ringannya", "should_trigger": true },
   { "query": "susun simpulan dan saran dari data hasil ini tanpa menambah klaim", "should_trigger": true },
   { "query": "audit naskah yang sudah disunting Gemini ini, apakah sesuai kaidah", "should_trigger": true },

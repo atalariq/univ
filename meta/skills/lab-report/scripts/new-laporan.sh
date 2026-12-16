@@ -32,20 +32,53 @@ die()  { echo -e "${RED}✗ ERROR:${RESET} $*" >&2; exit 1; }
 [[ -f "$TEMPLATE_DIR/report.typ" ]] || die "Template report.typ not found in $TEMPLATE_DIR"
 [[ -f "$TEMPLATE_DIR/references.yaml" ]] || die "Template references.yaml not found in $TEMPLATE_DIR"
 
-# ── Get folder name ───────────────────────────────────────────────────────────
+# ── CLI args ──────────────────────────────────────────────────────────────────
 
-if [[ $# -ge 1 ]]; then
-    FOLDER_NAME="$1"
-else
-    echo -e "${BOLD}Nama folder laporan:${RESET}"
-    echo -e "${CYAN}(contoh: pertemuan-8-bootstrap)${RESET}"
-    read -r FOLDER_NAME
+usage() {
+    cat <<'USAGE_TEXT'
+Pemakaian: new-laporan.sh [opsi] [nama-folder]
+
+Opsi metadata (bila tak diberikan, ditanyakan; bila stdin bukan TTY, dibaca per baris):
+  --author NAMA        --id NIM           --class KELAS
+  --course NAMA        --course-code KODE --lecturer NAMA
+  --meeting N          --title JUDUL
+  -h, --help
+USAGE_TEXT
+}
+
+FOLDER_NAME=""
+META_AUTHOR="" META_ID="" META_CLASS="" META_COURSE=""
+META_COURSE_CODE="" META_LECTURER="" META_MEETING="" META_TITLE=""
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -h|--help) usage; exit 0 ;;
+        --author) META_AUTHOR="$2"; shift 2 ;;
+        --id) META_ID="$2"; shift 2 ;;
+        --class) META_CLASS="$2"; shift 2 ;;
+        --course) META_COURSE="$2"; shift 2 ;;
+        --course-code) META_COURSE_CODE="$2"; shift 2 ;;
+        --lecturer) META_LECTURER="$2"; shift 2 ;;
+        --meeting) META_MEETING="$2"; shift 2 ;;
+        --title) META_TITLE="$2"; shift 2 ;;
+        -*) die "opsi tidak dikenal: $1 (pakai --help)" ;;
+        *) [[ -z "$FOLDER_NAME" ]] || die "argumen berlebih: $1"; FOLDER_NAME="$1"; shift ;;
+    esac
+done
+
+if [[ -z "$FOLDER_NAME" ]]; then
+    if [[ -t 0 ]]; then
+        echo -e "${BOLD}Nama folder laporan:${RESET}"
+        echo -e "${CYAN}(contoh: pertemuan-8-bootstrap)${RESET}"
+        read -r FOLDER_NAME
+    else
+        die "nama folder wajib diberikan (pakai --help untuk bantuan)"
+    fi
 fi
 
 [[ -n "$FOLDER_NAME" ]] || die "Nama folder tidak boleh kosong."
 [[ -d "$FOLDER_NAME" ]] && die "Folder '$FOLDER_NAME' sudah ada."
 
-# ── Interactive metadata ───────────────────────────────────────────────────────
+# ── Metadata ──────────────────────────────────────────────────────────────────
 
 echo ""
 echo -e "${BOLD}Isi metadata laporan (kosongkan jika belum tahu):${RESET}"
@@ -55,20 +88,29 @@ prompt() {
     local label="$1"
     local var_name="$2"
     local default="${3:-}"
+    local current="${!var_name:-}"
+    if [[ -n "$current" ]]; then
+        return 0
+    fi
     local display_default=""
     [[ -n "$default" ]] && display_default=" [${default}]"
-    read -r -p "  $label$display_default: " value
-    printf '%s' "${value:-$default}"
+    local value=""
+    if [[ -t 0 ]]; then
+        read -r -p "  $label$display_default: " value
+    else
+        IFS= read -r value || value=""
+    fi
+    printf -v "$var_name" '%s' "${value:-$default}"
 }
 
-META_AUTHOR=$(prompt "Nama lengkap" "author" "Atalariq Barra Hadinugraha")
-META_ID=$(prompt "NIM" "id" "25/557554/SV/26192")
-META_CLASS=$(prompt "Kelas" "class" "B2")
-META_COURSE=$(prompt "Nama matkul" "course")
-META_COURSE_CODE=$(prompt "Kode matkul" "course_code")
-META_LECTURER=$(prompt "Nama dosen" "lecturer")
-META_MEETING=$(prompt "Pertemuan ke-" "meeting")
-META_TITLE=$(prompt "Judul praktikum" "title")
+prompt "Nama lengkap" META_AUTHOR "Atalariq Barra Hadinugraha"
+prompt "NIM" META_ID "25/557554/SV/26192"
+prompt "Kelas" META_CLASS "B2"
+prompt "Nama matkul" META_COURSE
+prompt "Kode matkul" META_COURSE_CODE
+prompt "Nama dosen" META_LECTURER
+prompt "Pertemuan ke-" META_MEETING
+prompt "Judul praktikum" META_TITLE
 
 # ── Scaffold ──────────────────────────────────────────────────────────────────
 
@@ -92,16 +134,17 @@ ok "references.yaml"
 
 # Generate report.typ with metadata injected
 YEAR=$(date +%Y)
+esc() { printf '%s' "$1" | sed -e 's/[\\&|]/\\&/g'; }
 
 sed \
-    -e "s|author: \"…\"|author: \"${META_AUTHOR}\"|g" \
-    -e "s|id: \"…\"|id: \"${META_ID}\"|g" \
-    -e "s|class: \"…\"|class: \"${META_CLASS}\"|g" \
-    -e "s|course: \"…\"|course: \"${META_COURSE}\"|g" \
-    -e "s|course-code: \"…\"|course-code: \"${META_COURSE_CODE}\"|g" \
-    -e "s|lecturer: \"…\"|lecturer: \"${META_LECTURER}\"|g" \
-    -e "s|meeting: \"…\"|meeting: \"${META_MEETING}\"|g" \
-    -e "s|title: \"…\"|title: \"${META_TITLE}\"|g" \
+    -e "s|author: \"…\"|author: \"$(esc "${META_AUTHOR}")\"|g" \
+    -e "s|id: \"…\"|id: \"$(esc "${META_ID}")\"|g" \
+    -e "s|class: \"…\"|class: \"$(esc "${META_CLASS}")\"|g" \
+    -e "s|course: \"…\"|course: \"$(esc "${META_COURSE}")\"|g" \
+    -e "s|course-code: \"…\"|course-code: \"$(esc "${META_COURSE_CODE}")\"|g" \
+    -e "s|lecturer: \"…\"|lecturer: \"$(esc "${META_LECTURER}")\"|g" \
+    -e "s|meeting: \"…\"|meeting: \"$(esc "${META_MEETING}")\"|g" \
+    -e "s|title: \"…\"|title: \"$(esc "${META_TITLE}")\"|g" \
     -e "s|year: [0-9]\\{4\\}|year: ${YEAR}|g" \
     "$TEMPLATE_DIR/report.typ" > "$FOLDER_NAME/report.typ"
 

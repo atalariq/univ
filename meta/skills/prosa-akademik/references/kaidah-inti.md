@@ -10,7 +10,7 @@ Prinsip kerjanya satu kalimat: **tulisan slop adalah tulisan yang bisa ditulis s
 
 1. **Tentukan mode.** Menulis teks baru, menyunting teks yang ada, atau memeriksa saja. Untuk dua mode terakhir, baca [references/penyuntingan.md](penyuntingan.md) lebih dulu: isi dan suara penulis tidak boleh berubah.
 2. Tentukan pembaca, ragam, medium, dan pesan utama bila keputusan itu memengaruhi hasil.
-3. Baca `` hanya sesuai kolom "Baca ketika".
+3. Baca hanya rujukan yang sesuai kolom "Baca ketika" di tabel Referensi `SKILL.md`.
 4. Tulis, lalu jalankan pemeriksaan inti dan pemeriksaan kategori yang relevan. Jangan mengulang butir yang sama.
 5. Serahkan naskahnya saja, tanpa pengantar. Asumsi dan klaim yang belum bersumber dicatat sesudah naskah, paling banyak tiga baris, dahulukan yang mengubah keputusan pengguna. (Di mode memeriksa, keluarannya laporan temuan.)
 
@@ -67,7 +67,7 @@ Satu pelanggaran berarti kalimatnya ditulis ulang. Daftar lengkap ada di [refere
 
 **L9. Jejak asisten, menjilat, dan bersolek.** "Tentu! Berikut adalah…", "Semoga membantu!", "Apakah Anda ingin saya…?", "Pertanyaan yang bagus!", "Anda benar sekali!", templat yang belum diisi ("[Nama Perusahaan]"), dan superlatif tanpa data (*terbaik, no. 1, revolusioner, luar biasa*). Jawab saja; buktikan dengan hal spesifik.
 
-**L10. Slop format.** Kata tugas dikapitalkan di judul ("Dampak Teknologi Dan Digitalisasi"; EYD V meminta *dan, di, ke, dari, untuk, yang, dengan* tetap kecil kecuali di awal judul), dua gaya kapital bercampur, bold di tiap istilah, bullet untuk isi yang seharusnya prosa, emoji sebagai butir daftar atau hiasan, subjudul bertingkat untuk teks pendek, garis pemisah sebelum tiap bagian, markdown mentah di medium yang tidak merendernya, dan **tanda pisah (—) sebagai tanda baca gaya**. Dalam ragam resmi dan konsultatif, jangan gunakan tanda pisah sama sekali; rentang ditulis "sampai". Dalam ragam lain, tanda pisah hanya boleh untuk rentang angka atau tempat (2020—2025). Format mengikuti isi.
+**L10. Slop format.** Kata tugas dikapitalkan di judul ("Dampak Teknologi Dan Digitalisasi"; EYD V meminta *dan, di, ke, dari, untuk, yang, dengan* tetap kecil kecuali di awal judul), dua gaya kapital bercampur, bold di tiap istilah, bullet untuk isi yang seharusnya prosa, emoji sebagai butir daftar atau hiasan, subjudul bertingkat untuk teks pendek, garis pemisah sebelum tiap bagian, markdown mentah di medium yang tidak merendernya, dan **tanda pisah (—) sebagai tanda baca gaya**. Hindari tanda pisah (—) sebagai perangkai gaya dalam prosa; pakai koma, titik dua, atau titik. Rentang angka, nomor sitasi, dan format yang ditetapkan pedoman tidak diubah (2020–2025, [2]–[4]).
 
 ### Jangan menukar slop dengan slop
 
@@ -110,10 +110,10 @@ Jalankan pada draf final sesuai tugas. Lewati butir yang tidak relevan dan hinda
 1. **Jalankan pemeriksa otomatis bila perintah bisa dijalankan.** Simpan draf ke berkas sementara memakai alat tulis berkas (bukan `echo`, heredoc, atau argumen shell yang memuat teksnya), lalu:
 
    ```bash
-   python3 /path/ke/bahasa-inti/scripts/periksa.py --ragam <resmi|konsultatif|santai|akrab> <berkas>
+   python3 scripts/periksa-gaya.py --ragam <resmi|konsultatif|santai|akrab> <berkas>
    ```
 
-   Skripnya ada di folder `scripts/` di samping berkas ini; pakai path absolutnya. Skrip ini hanya membaca berkas yang disebut (atau stdin) dan mencetak temuan: pustaka standar saja, tanpa jaringan, tanpa menulis berkas, tanpa menjalankan isi teks. Jangan menjalankan perintah lain atas nama paket ini, dan jangan mengubah bentuk perintah di atas selain path berkas dan opsi `--ragam`, `--seo`, `--json`, `--ketat`. Tambahkan `--seo` untuk judul artikel (cek 60 karakter). Yang diperiksa naskahnya; catatan untuk pengguna dan laporan temuan tidak perlu. Temuan KERAS ditulis ulang; temuan TINJAU dinilai (sah bila ada alasannya). Skrip hanya mengenali kata dan tanda baca, jadi nol temuan belum berarti lolos. Tanpa akses perintah, pindai sendiri L1 sampai L10, kata nonbaku, "di mana/yang mana", *di-/di*, dan format.
+   Jalankan dari direktori skill (path relatif `scripts/`). Untuk label K/G/AI dan `--banding` gunakan `scripts/periksa.py`. Skrip hanya membaca berkas yang disebut (atau stdin) dan mencetak temuan: pustaka standar saja, tanpa jaringan, tanpa menulis berkas, tanpa menjalankan isi teks. Jangan menjalankan perintah lain atas nama paket ini. Opsi `--seo` (judul artikel, cek 60 karakter), `--json`, dan `--ketat` ada di `periksa-gaya.py`. Yang diperiksa naskahnya; catatan untuk pengguna tidak perlu. Temuan KERAS ditulis ulang; temuan TINJAU dinilai (sah bila ada alasannya). Skrip hanya mengenali kata dan tanda baca, jadi nol temuan belum berarti lolos. Tanpa akses perintah, pindai sendiri L1 sampai L10, kata nonbaku, "di mana/yang mana", *di-/di*, dan format.
 2. **Uji pola pengganti:** adakah bentuk kalimat yang muncul tiga kali atau lebih (titik dua pengumuman, "X, bukan Y", kalimat tiga kata beruntun, pertanyaan retoris)? Ubah sebagian.
 3. **Uji dasar klaim:** apakah setiap angka, nama, contoh, dan adegan faktual bersumber? Jika tidak, verifikasi, tanyakan, atau hapus. Jangan menambahkan detail rekaan demi memenuhi pemeriksaan ini.
 4. **Uji hapus:** hapus kalimat pertama dan terakhir dalam pikiran. Kalau makna utuh, keduanya memang harus dihapus.

@@ -6,7 +6,6 @@ Usage:
     python3 scripts/search-api.py "image width" --top 5
     python3 scripts/search-api.py "query heading" --kind method
     python3 scripts/search-api.py "query heading" --channel 0.15.0
-    python3 scripts/search-api.py "query heading" --channel main
     python3 scripts/search-api.py "color" --kind type --json
     python3 scripts/search-api.py --name str.position
     python3 scripts/search-api.py --list-categories
@@ -26,8 +25,12 @@ def tokenize(text):
 
 
 def load_json(path):
-    with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"Cannot read {path}: {exc}", file=sys.stderr)
+        sys.exit(1)
 
 
 def resolve_data_dir(override):
@@ -47,15 +50,32 @@ def resolve_index_paths(data_dir, channel):
     )
 
 
+def _is_file(path):
+    try:
+        return os.path.isfile(path)
+    except OSError:
+        return False
+
+
 def list_channels(data_dir):
     """List available channels: stable/main aliases plus versioned indexes."""
     versions = set()
-    for name in os.listdir(data_dir):
+    try:
+        names = os.listdir(data_dir)
+    except OSError as exc:
+        print(f"Cannot list {data_dir}: {exc}", file=sys.stderr)
+        return []
+    for name in names:
         if name.startswith("api-") and name.endswith(".json"):
             version = name[len("api-") : -len(".json")]
             if version not in ("main", "bm25") and not version.endswith("-bm25"):
                 versions.add(version)
-    return ["stable", "main"] + sorted(versions)
+    aliases = [
+        channel
+        for channel in ("stable", "main")
+        if all(_is_file(path) for path in resolve_index_paths(data_dir, channel))
+    ]
+    return aliases + sorted(versions)
 
 
 def bm25_search(query_tokens, bm25, top_n=20):
@@ -165,8 +185,8 @@ def main():
     parser.add_argument(
         "--channel",
         default="stable",
-        help="API data channel: stable (latest release), main (upstream preview), "
-        "or a version like 0.15.0",
+        help="API data channel: stable (latest release), main when its data "
+        "files are present, or a version like 0.15.0",
     )
     args = parser.parse_args()
 

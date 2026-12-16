@@ -14,6 +14,7 @@ what came from where and what changed.
 | `meta/skills/prosa-akademik/` | [apissaj/humanizer-id](https://github.com/apissaj/humanizer-id) | MIT, © 2026 Hafizh Muzani, © 2025 Siqi Chen | `meta/skills/prosa-akademik/LICENSES/humanizer-id.LICENSE` | `kalke-diksi.md` adapted from the diksi-istilah sub-skill. The 14 nested sub-skills, campus presets, and `--write` CLI are not included. |
 | `meta/skills/prosa-akademik/` | [adhiprib/humanizer-indonesia](https://github.com/adhiprib/humanizer-indonesia) | MIT, © 2026 Pribadi Mumpuni Adhi | `meta/skills/prosa-akademik/LICENSES/humanizer-indonesia.LICENSE` | `id-ai-tells.md` (pattern catalogue plus the "do not flag" sections F/G). The GPTZero detector-score tables, personal voice preset, and `metrik.py` thresholds are not included. |
 | `meta/skills/prosa-akademik/` | [nothinx/naskah-id](https://github.com/nothinx/naskah-id) | MIT, © 2026 nothinx | `meta/skills/prosa-akademik/LICENSES/naskah-id.LICENSE` | `kontrak`, `pertahankan`, `pola-ai`, `ejaan-eyd`, `kalimat-efektif`, `istilah`, `singkatan`, `sitasi`, `bagian-naskah`, `scripts/periksa.py`, and `evals/cases.json` adapted; its CC BY-SA 4.0 sample corpus is not copied. `openalex.py` and `alat-riset.md` were dropped from the skill. |
+| `meta/template/typst/packages/lab-report/0.3.0/vendor/zebraw/` | [hongjr03/typst-zebraw](https://github.com/hongjr03/typst-zebraw) | MIT, © 2025 Hong Jiarong | `packages/lab-report/0.3.0/vendor/zebraw/LICENSE` | Vendored verbatim 0.6.3 so `lab-report 0.3.0` compiles offline; tracked after the vendor ignore exception. |
 | `meta/skills/lab-report/`, `meta/skills/cheatsheet/` | original work by the repo owner (ex-`trpl-companion`) | MIT, © 2026 Atalariq | `meta/skills/LICENSE` | Sub-skills `codelab`, `review`, `lab-report-research`, and `writing` folded into `lab-report/references/` and `prosa-akademik`; course-specific PPWL/PPPBD configs kept. |
 
 ## Principles adopted, no text copied
@@ -39,3 +40,13 @@ These repositories informed the rules in `prosa-akademik` and
 
 If you take a skill directory out of this repository, take its license files
 with it.
+
+## Notes on assets
+
+- `meta/template/typst/packages/code/0.1.0` is adapted from
+  [AugustinWinther/codedis](https://github.com/AugustinWinther/codedis) (MIT);
+  keep its attribution when redistributing.
+- `assets/logo.png` in the templates and `meta/skills/lab-report/templates/
+  assets/logo.png` (1.2 MB, 1507x1573) belongs to the repository owner or the
+  institution it depicts; verify redistribution rights before reusing it
+  outside this repo.

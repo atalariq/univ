@@ -11,7 +11,7 @@
 
 ## Laporan praktikum
 
-- Setiap tugas laprak, laporan, codelab, paper, atau revisi laporan wajib memuat skill `lab-report` lebih dulu dan mengikuti workflow-nya secara otomatis; profil codelab/paper, riset sumber, dan gerbang review ada di `meta/skills/lab-report/references/`. Untuk prosa akademik dan penyuntingan bahasa, pakai skill `prosa-akademik`. Semua skill tinggal di `meta/skills/` dan ditautkan dari `.agents/skills/`; jalankan `python3 scripts/check-skills.py` setelah mengubahnya.
+- Tugas struktur, format, tata letak, atau artefak laprak/laporan/codelab/paper memuat skill `lab-report`; sunting bahasa/prosa laporan saja memakai `prosa-akademik` dan mengikuti workflow-nya secara otomatis; profil codelab/paper, riset sumber, dan gerbang review ada di `meta/skills/lab-report/references/`. Untuk prosa akademik dan penyuntingan bahasa, pakai skill `prosa-akademik`. Semua skill tinggal di `meta/skills/` dan ditautkan dari `.agents/skills/`; jalankan `python3 scripts/check-skills.py` setelah mengubahnya.
 - Gunakan `lab-report 0.5.0` dan `codelab 0.2.0`: page number polos di tengah, cover paper tanpa nomor, TOC saja, identitas codelab inline, code block Zebraw, diagram fletcher, dan tanpa bagian meta checklist (`Cocokkan kode akhir`, `Ringkasan penugasan`, `Tabel sembilan konsep`, `Batas hasil praktikum`, duplikasi `Lampiran`).
 - Jangan mengubah folder pertemuan lain saat mengerjakan satu laporan; tulis hanya di folder pertemuan yang menjadi scope.
 

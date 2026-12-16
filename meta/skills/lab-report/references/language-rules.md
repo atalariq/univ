@@ -43,7 +43,7 @@ yang terasa aneh.
 - Jangan buat section `Pengujian`, `Latihan`, `Troubleshooting`, `Mengapa`, atau `Adaptasi`. Serap ke subbab terkait.
 - Mapping modul tetap di `NOTES.md`, bukan di PDF.
 - PDF harus self-contained: jangan menulis “Modul meminta…”, “lihat modul”, atau “Latihan modul”. Jelaskan konsepnya di `Dasar Teori`.
-- Lampiran boleh dipakai untuk lingkungan/tools dan data mentah; letaknya setelah Daftar Pustaka.
+- Lampiran hanya untuk data mentah (bukan lingkungan/tools); letaknya sebelum Daftar Pustaka (urutan IEEE) — lihat `course-specific/ppwl.md`.
 
 ## Gaya Penulisan
 
@@ -70,16 +70,19 @@ kebalikannya, demi reading flow ala Google Codelabs:
   development report; “query” is clearer than “kueri”.
 - After first use in a section, no re-italicising needed.
 
-## Citations (IEEE)
+## Citations
 
-- `@citekey` syntax in Typst.
-- Every factual claim about tech/spec/standard MUST have citation.
-- Placement: after the period of the supported sentence.
-- Every `@citekey` must have matching entry in `references.yaml` with a `url` field.
+Style, placement, and reference file follow the profile or course config:
+PPWL uses IEEE (`references/course-specific/ppwl.md`); an `article` follows its
+venue style; a codelab follows its course config. The universal rule:
+every factual claim about a tech, spec, or standard has a citation, and every
+`@citekey` resolves to an entry (`.yaml` for new reports; legacy `.bib` stays
+valid). In IEEE, place the citation after the period of the supported sentence
+and give every entry a `url` field.
 
 ## Referensi Bibliografi (Hayagriva)
 
-- Format entri: `references.yaml` (Hayagriva), bukan `references.bib` (BibLaTeX). Typst native mendukung Hayagriva tanpa package tambahan.
+- Format entri: `references.yaml` (Hayagriva) untuk laporan baru, kecuali course config atau venue menetapkan lain; Typst native mendukung Hayagriva tanpa package tambahan.
 - Field wajib per entri: `type`, `title`, `author` (list, format `Nama Belakang, Nama Depan`), `date`, `url`.
 - Prefer sumber otoritatif untuk teknologi yang dipakai (dokumentasi resmi, standards body, textbook) — lihat `Referensi Prioritas` di `course-specific/<code>.md` untuk daftar per-matkul.
 - Laporan lama (sebelum 2026-09-29) yang masih pakai `references.bib` tetap valid dan tidak perlu dikonversi — Typst membaca dua-duanya. Hanya laporan baru yang pakai `.yaml`.

@@ -28,8 +28,12 @@
 ) = {
   let body = if type(body) == str {
     raw(body, lang: if lang != none { lang } else { "text" }, block: true)
+  } else if type(body) == content and body.func() == raw and lang != none {
+    raw(body.text, lang: lang, block: body.block)
   } else { body }
-  let inferred-lang = if lang != none { lang } else if type(body) == content and body.func() == raw { body.lang } else { none }
+  let inferred-lang = if lang != none { lang } else if type(body) == content and body.func() == raw {
+    body.at("lang", default: none)
+  } else { none }
   let numbering = if file != none and file in ("terminal", "test output") { false } else { numbering }
   let content = if engine == "codly" {
     block(

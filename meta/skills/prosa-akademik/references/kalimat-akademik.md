@@ -6,7 +6,7 @@ Urutan prioritas mengikuti data kesalahan skripsi: struktur kalimat dulu, lalu e
 
 ## 1. Struktur (kesalahan terbesar: 34%)
 
-**Subjek berkata depan** membuat kalimat kehilangan subjek:
+**Subjek didahului kata depan** membuat kalimat kehilangan subjek:
 
 | Salah | Benar |
 |---|---|

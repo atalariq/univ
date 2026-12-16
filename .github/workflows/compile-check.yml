@@ -1,0 +1,56 @@
+name: Compile Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses:
+          typst-community/setup-typst@f5c90506c7ae74fca20e339034af05c52e0eda92
+        with:
+          typst-version: "0.15.1"
+      - name: Symlink local packages
+        run: |
+          pkgdir=~/.local/share/typst/packages
+          mkdir -p "$pkgdir"
+          ln -sfn "$PWD/meta/template/typst/packages" "$pkgdir/atalariq"
+      - name: Compile lab-report 0.3.0 (vendored zebraw)
+        run: typst compile examples/minimal.typ
+        working-directory: meta/template/typst/packages/lab-report/0.3.0
+      - name: Compile lab-report 0.4.0 examples
+        run: |
+          typst compile examples/minimal.typ
+          typst compile examples/full.typ
+        working-directory: meta/template/typst/packages/lab-report/0.4.0
+      - name: Compile lab-report 0.5.0 examples
+        run: |
+          typst compile examples/minimal.typ
+          typst compile examples/full.typ
+          typst compile examples/ppwl.typ
+        working-directory: meta/template/typst/packages/lab-report/0.5.0
+      - name: Compile codelab 0.1.0 example
+        run: typst compile examples/pppbd-p11.typ
+        working-directory: meta/template/typst/packages/codelab/0.1.0
+      - name: Compile codelab 0.2.0 example
+        run: typst compile examples/pppbd-p11.typ
+        working-directory: meta/template/typst/packages/codelab/0.2.0
+      - name: Compile code 0.1.0 example
+        run: typst compile example/main.typ
+        working-directory: meta/template/typst/packages/code/0.1.0
+      - name: Scaffold and compile a paper-style report
+        run: |
+          bash meta/skills/lab-report/scripts/new-laporan.sh \
+            --author 'CI Test' --id '1/000/SV/0000' --class A1 \
+            --course 'Matkul Test' --course-code MT --lecturer 'Dr Test' \
+            --meeting 1 --title 'Judul Test' ci-scaffold-test
+          typst compile ci-scaffold-test/report.typ
+      - name: Check links and skills
+        run: |
+          python3 scripts/check-links.py .
+          python3 scripts/check-skills.py

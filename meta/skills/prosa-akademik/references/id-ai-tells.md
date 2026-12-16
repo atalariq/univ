@@ -293,10 +293,9 @@ bentuknya beragam, misalnya *cuaca, iklim, pemanasan global, dan perubahan iklim
 bab yang sama. Daftar panjang semacam itu juga kebiasaan penulis (bagian 2.2
 preset suara).
 
-Triplet dan deret sejajar dihitung sebagai diagnostik tanpa ambang.
-Setelah perbaikan 31 Oktober 2026, temuan skrip sama persis dengan GPTZero pada tiga teks
-yang sudah dipindai: Bab 9 empat lawan empat, esai FCEV nol lawan nol, dan tulisan opini
-penulis satu lawan satu. Tetap tinjau tiap temuan sebelum menyunting.
+Triplet dan deret sejajar adalah diagnostik tanpa ambang. Angka pengukuran dari
+sumber bersifat pengamatan, bukan bukti authorship; tetap tinjau tiap temuan sebelum
+menyunting.
 
 **Triplet adalah soal frekuensi.** Penulis sendiri menulis triplet secara otomatis
 (*seperti panas bumi, solar, dan angin*) pada tulisan opini tanpa AI yang mendapat human
@@ -310,7 +309,7 @@ potongan Bab 9, bukan satu triplet yang muncul sesekali.
 *(nikel-63, tritium, dan prometium-147)*, tidak menghilangkan polanya. Tangani dengan salah
 satu dari empat tindakan di atas, misalnya menyebut butir utama lebih dulu: *Sumber
 partikel betanya umumnya nikel-63, walaupun tritium dan prometium-147 juga dipakai.*
-Skrip metrik belum menghitung triplet di dalam kurung.
+Triplet di dalam kurung tidak selalu tertangkap pemeriksa sederhana.
 
 ### D4. Enumerasi bersandar *seperti*
 
@@ -417,7 +416,7 @@ klaim baru. Baru satu teks, jadi ini pemeriksaan, bukan larangan.
 
 ## E. Uji baca cepat
 
-Jalankan sebelum dan sesudah penyuntingan:
+Diagnostik ini opsional (perlakukan sebagai sinyal tinjau, bukan target mutlak):
 
 | Metrik | Ambang mencurigakan |
 |---|---|

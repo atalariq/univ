@@ -57,4 +57,4 @@ Kenapa menggunakan `<form>` bukan `<a>`?
   Saat user yang sedang login membuka halaman itu, browser mengirim request beserta cookie sesinya dan data terhapus tanpa disadari
 
 <!-- Footnotes -->
-[^p5]: ../p5-controller-model/NOTES.md
+[^p5]: ../p05-controller-model/NOTES.md

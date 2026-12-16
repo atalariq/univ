@@ -93,12 +93,19 @@ bank-soal.local/
 *.apk
 # Dependency and build output from code projects
 **/vendor/
+!meta/template/typst/packages/lab-report/0.3.0/vendor/
+!meta/template/typst/packages/lab-report/0.3.0/vendor/**
 **/node_modules/
 **/.gradle/
 **/dist/
 
 # Repo config, bukan secret: .envrc cuma membaca .env.local
 !.envrc
+
+# Rahasia lokal tidak pernah di-commit
+.env
+.env.*
+!.env.example
 
 # direnv / nix-direnv dev shell state
 .direnv/

@@ -6,7 +6,7 @@ set -euo pipefail
 bad=0
 for f in "$@"; do
   case "${f,,}" in
-    *.pdf | *.doc | *.docx | *.ppt | *.pptx | *.zip | *.apk | *.mp4 | *.mov | *.mkv)
+    *.pdf | *.doc | *.docx | *.ppt | *.pptx | *.xlsx | *.odt | *.zip | *.7z | *.rar | *.apk | *.mp4 | *.mov | *.avi | *.mkv | *.webm)
       echo "ditolak: $f (ekstensi tidak diizinkan di repo publik)" >&2
       bad=1
       ;;

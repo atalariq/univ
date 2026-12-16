@@ -6,7 +6,7 @@ repos:
     rev: v4.6.0
     hooks:
       - id: check-added-large-files
-        args: ["--maxkb=2048"]
+        args: ["--maxkb=2048", "--enforce-all"]
       - id: check-merge-conflict
 
   - repo: https://github.com/gitleaks/gitleaks
@@ -25,7 +25,6 @@ repos:
         name: periksa tautan relatif markdown
         entry: python3 scripts/check-links.py .
         language: system
-        files: \.md$
         pass_filenames: false
 
       - id: check-skills

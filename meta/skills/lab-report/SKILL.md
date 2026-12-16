@@ -41,8 +41,8 @@ Choose the profile from the course config and the requested deliverable.
 | Profile | Use | Structure | Code | Outline | Read first |
 | --- | --- | --- | --- | --- | --- |
 | `codelab` | guided practicum, PPPBD | steps, checks, screenshots, `Penutup` | Zebraw, line numbers, zebra | none | `references/codelab.md` |
-| `paper` | PPWL and course report | Pendahuluan, Teori, Metode, Hasil, Penutup | Zebraw, line numbers, zebra | TOC only | `references/course-specific/` |
-| `article` | journal/conference draft | abstract, intro, related, method, results, discussion, conclusion | plain listing, optional numbers | venue style | `references/course-specific/` |
+| `paper` | PPWL and course report | Pendahuluan, Teori, Metode, Hasil, Penutup | Zebraw, line numbers, zebra | TOC only | `references/course-specific/ppwl.md` |
+| `article` | journal/conference draft | abstract, intro, related, method, results, discussion, conclusion | plain listing, optional numbers | venue style | `references/course-specific/_template.md` |
 | `docs` | how-to/reference/explanation | Diátaxis type, topic-based | code samples, copy button, no numbers | nav/TOC | — |
 
 For `paper`, do not add `Daftar Gambar` or `Daftar Tabel` unless there are more
