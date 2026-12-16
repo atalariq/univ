@@ -4,7 +4,7 @@ File ini berisi panduan, Map of Content (MOC), dan instruksi untuk agen penulis 
 
 ## Instruksi untuk Agen Penulis (Typst Lab Report Skill)
 Gunakan mode **DRAFT** sesuai dengan aturan di `~/Kuliah/.agents/skills/lab-report/SKILL.md`.
-Pastikan untuk membaca `references/course-specific/ppw1.md` terlebih dahulu untuk *course config*.
+Pastikan untuk membaca `meta/skills/lab-report/references/course-specific/_template.md` terlebih dahulu untuk *course config*.
 
 - **Mata Kuliah:** PPW1 (Pemrograman Web 1)
 - **Materi:** Pertemuan 12 (CRUD PHP, PDO, dan Konversi Nilai)

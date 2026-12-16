@@ -27,3 +27,9 @@ repos:
         language: system
         files: \.md$
         pass_filenames: false
+
+      - id: check-skills
+        name: validasi skill dan symlink .agents/skills
+        entry: python3 scripts/check-skills.py
+        language: system
+        pass_filenames: false

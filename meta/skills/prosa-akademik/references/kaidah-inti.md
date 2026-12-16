@@ -2,7 +2,7 @@
 
 # Bahasa Inti: Menulis Bahasa Indonesia tanpa Slop
 
-Aturan di sini membuat tulisan terasa ditulis manusia yang cakap: diksi tepat, kaidah benar, ragam sesuai situasi. Skill kategori (`bahasa-marketing`, `bahasa-website`, `bahasa-seo`, `bahasa-peneliti`) menumpuk di atas skill ini; tidak ada aturan di sini yang gugur ketika skill kategori aktif.
+Aturan di sini membuat tulisan terasa ditulis manusia yang cakap: diksi tepat, kaidah benar, ragam sesuai situasi. Aturan ini adalah fondasi; rujukan seperti `kalimat-akademik.md` dan `gaya-laporan.md` menumpuk di atasnya tanpa menggugurkan aturan di sini.
 
 Prinsip kerjanya satu kalimat: **tulisan slop adalah tulisan yang bisa ditulis siapa saja tentang apa saja. Mutu diukur dari seberapa banyak kalimat yang hanya bisa ditulis untuk topik ini, pembaca ini, dan momen ini.**
 
@@ -79,7 +79,7 @@ Anti-slop bukan cuma menghindari; ini yang harus hadir:
 
 1. **Spesifik di kalimat pertama.** Mulai dengan detail topik yang memang diketahui, pertanyaan relevan, atau konteks pembaca. Situasi umum yang wajar dialami pembaca boleh ditulis ("pembeli yang cuma bawa HP"). Yang dilarang adalah detail yang terbaca sebagai fakta: angka, nama, tempat, kutipan, atau kejadian tertentu yang tidak ada di brief.
 2. **Setiap klaim faktual punya dasar.** Angka, nama, contoh, dan adegan faktual harus berasal dari materi pengguna atau sumber yang bisa diperiksa. Jika dasar tidak tersedia, tanyakan, nyatakan batas pengetahuan, atau hapus klaim. Pengetahuan umum yang mapan (isi aturan 50/30/20, definisi istilah) tidak perlu sumber; statistik, harga, dan hasil riset perlu. Tidak semua kalimat perlu angka atau contoh.
-3. **Verba kuat.** *Melakukan analisis* menjadi *menganalisis*; *memberikan penjelasan* menjadi *menjelaskan*; *mengalami peningkatan* menjadi *naik*. (Di ragam ilmiah nominalisasi kadang wajar; lihat `bahasa-peneliti`.)
+3. **Verba kuat.** *Melakukan analisis* menjadi *menganalisis*; *memberikan penjelasan* menjadi *menjelaskan*; *mengalami peningkatan* menjadi *naik*. (Di ragam ilmiah nominalisasi kadang wajar; lihat `kalimat-akademik.md`.)
 4. **Kalimat aktif sebagai bawaan.** Pasif hanya jika pelaku memang tak penting atau tak diketahui.
 5. **Panjang kalimat bervariasi** pada teks enam kalimat ke atas. Deret kalimat 15–20 kata semua adalah ritme mesin. Selingi kalimat pendek; jangan pula membuat semuanya pendek.
 6. **Urutan D-M.** Yang diterangkan dulu: *media sosial* (bukan *sosial media*), *pemasaran digital*, *toko daring*.

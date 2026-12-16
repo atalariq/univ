@@ -5,15 +5,11 @@ passes. Run the checks in order. A successful compile is not a layout pass.
 
 ## 1. Course format
 
-- **PPWL paper-style**: compact cover, plain page number centered, cover
-  unnumbered, Times New Roman 11pt, 1.5 spacing, margins 3/2/2/2, “Bab 1.”
-  numbering, booktabs tables, Zebraw code, TOC only, figures 70–80%, appendix
-  before references (IEEE order), raw data only.
-- **PPPBD codelab**: Arial 11pt, 2.5cm margins, numbered steps, Zebraw code,
-  check boxes, screenshots, identity inline, plain centered page number, and a
-  self-contained `Penutup` instead of meta checklist sections.
-- **Other courses**: follow the course-specific config. If there is no config,
-  use the course template; otherwise use the UGM SV DTEDI guideline.
+Read `references/course-specific/<code>.md` first (`ppwl.md`, `pppbd.md`, or
+`_template.md` for a new course). The course config lists the page
+format, typography, margins, heading style, and required sections for that
+course. If there is no config, use the course template; otherwise use the UGM
+SV DTEDI guideline.
 
 ## 2. Build and layout
 

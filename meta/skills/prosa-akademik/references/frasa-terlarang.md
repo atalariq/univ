@@ -211,7 +211,7 @@ Catatan untuk pengguna (asumsi, klaim yang belum bersumber) sah, asal singkat da
 - **Bold**: hanya untuk yang benar-benar harus ditemukan saat memindai; bukan tiap istilah.
 - **Bullet**: hanya untuk daftar sejati (langkah, opsi, spesifikasi). Argumen dan cerita ditulis sebagai prosa.
 - **Pola bullet "istilah tebal + titik dua + penjelasan" yang berulang**: tanda kerangka yang dipaksa jadi tulisan.
-- **Emoji**: bukan butir daftar, bukan hiasan penutup kalimat. Emoji penanda yang lazim di genrenya (📍 alamat, 🕒 jam buka) boleh. Aturan medium sosial: lihat skill `bahasa-marketing`.
+- **Emoji**: bukan butir daftar, bukan hiasan penutup kalimat. Emoji penanda yang lazim di genrenya (📍 alamat, 🕒 jam buka) boleh. Aturan khusus medium sosial (caption, iklan) tidak termasuk cakupan skill ini.
 - **Tanda pisah (—)**: EYD V mengizinkannya untuk mengapit keterangan dan untuk rentang. Aturan paket ini lebih ketat karena penulis Indonesia jarang memakainya di luar rentang: jangan dipakai sebagai pengganti koma, titik, titik dua, atau kurung. Rentang (2020—2025, Jakarta—Bandung) boleh ditulis "sampai" atau "s.d.". Ketiadaan tanda pisah bukan bukti tulisan manusia; model keluaran akhir 2026 justru jarang memakainya (lihat bagian 9).
 - **Subjudul bertingkat untuk teks di bawah 300 kata**: buang; tulis prosa.
 - **Garis pemisah (`---`) antarseksi**: buang kecuali format medium menuntutnya.

@@ -74,7 +74,7 @@ istilah asing dalam kurung.
 
 Satu konsep, satu bentuk, di seluruh naskah. *Basis data* di Bab 2 dan *database* di Bab 4
 adalah kesalahan, apa pun pilihannya. Pada naskah panjang, tetapkan daftar istilah sebelum bab
-pertama (lihat `SKILL.md`, Naskah panjang).
+pertama.
 
 ## Cara menulis setelah memilih
 

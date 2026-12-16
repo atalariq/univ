@@ -119,7 +119,7 @@ digabung tanpa membaca ulang.
 keterangannya ingin dipertahankan, pakai pasif: Dalam penelitian ini ditunjukkan bahwa ...
 
 Bentuk yang sudah bersubjek (*Pada penelitian ini, kami menunjukkan ...*) tidak disunting.
-`scripts/metrik.py` menghitungnya sejak 7 November 2026.
+Pemeriksa di sumber aslinya menghitungnya sebagai diagnostik.
 
 ### A7. Konjungsi berpasangan
 
@@ -176,7 +176,7 @@ hipotesis memakai *diduga*, *diproyeksikan*, dan *berpotensi*. Penyuntingan tida
 menggeser jenjang itu ke arah mana pun. *Mengindikasikan* tidak diganti *membuktikan*,
 *diharapkan dapat membantu* tidak diganti *terbukti membantu*, dan hasil pengujian yang
 sudah terukur tidak diturunkan menjadi *diduga menunjukkan*. Jika jenjang aslinya keliru
-terhadap datanya, catat di poin konfirmasi (Langkah 8 SKILL.md) dan biarkan penulis yang
+terhadap datanya, catat di catatan konfirmasi dan biarkan penulis yang
 memutuskan.
 
 ### B5. Otoritas tanpa rujukan dan klaim mutlak
@@ -204,8 +204,7 @@ benar-benar tidak dapat ditebak dari urutan.
 
 Yang ditandai di sini adalah konektor yang ditempel di setiap kalimat atau setiap
 paragraf. Penghubung yang menyebut hubungan sebab, tambahan, atau pertentangan di depan
-kalimat pendek tidak termasuk dan jangan dibuang (Langkah 5 dan 7 SKILL.md, bagian 2.15
-`voice-prib-id.md`). Pada uji 18 November 2026, dua kalimat paling manusiawi justru
+kalimat pendek tidak termasuk dan jangan dibuang  Pada uji 18 November 2026, dua kalimat paling manusiawi justru
 dibuka *Karena itu* dan *Selain ...*, sedangkan suntingan yang membuang hampir semua
 penghubung terbaca lebih AI.
 
@@ -292,9 +291,9 @@ keempat*), jadikan daftar bernomor.
 bentuknya beragam, misalnya *cuaca, iklim, pemanasan global, dan perubahan iklim* atau
 *suhu, curah hujan, angin, muka air laut, dan kejadian ekstrem*, lolos dari GPTZero pada
 bab yang sama. Daftar panjang semacam itu juga kebiasaan penulis (bagian 2.2
-`voice-prib-id.md`).
+preset suara).
 
-`scripts/metrik.py` menghitung triplet dan deret sejajar sebagai diagnostik tanpa ambang.
+Triplet dan deret sejajar dihitung sebagai diagnostik tanpa ambang.
 Setelah perbaikan 31 Oktober 2026, temuan skrip sama persis dengan GPTZero pada tiga teks
 yang sudah dipindai: Bab 9 empat lawan empat, esai FCEV nol lawan nol, dan tulisan opini
 penulis satu lawan satu. Tetap tinjau tiap temuan sebelum menyunting.
@@ -345,7 +344,7 @@ Pola *X, bukan berarti Y*, *Ini bukan berarti ...*, *bukan sekadar X, melainkan 
 *bukan X, melainkan Y* di ujung kalimat. Teks model menyangkal kesimpulan yang tidak pernah
 diajukan pembaca, lalu menyelipkan maksud sebenarnya lewat kontras. Penulis menilai pola ini
 sebagai AI slop yang paling mudah dikenali (24 Oktober 2026). Nyatakan isinya secara
-positif. Sasaran nol per dokumen, dan `scripts/metrik.py` menghitungnya.
+positif. Sasaran nol per dokumen.
 
 ### D8. Kalimat pembuka penanda arah
 
@@ -353,8 +352,7 @@ Kalimat pembuka paragraf yang hanya mengumumkan topik, misalnya *Kemudian ada ta
 infrastruktur.* atau *Peluang yang menurut saya paling kuat datang dari sumber energinya.*
 Isinya dapat dihapus tanpa ada informasi yang hilang. Pada esai FCEV (26 Oktober 2026),
 kalimat semacam ini menjadi sumber kalimat AI terbanyak, termasuk yang sudah dibuka kata
-penghubung. Satukan dengan fakta pertama paragraf itu. Pola ini kerabat dekat D5, dan
-`scripts/metrik.py` belum menghitungnya.
+penghubung. Satukan dengan fakta pertama paragraf itu. Pola ini kerabat dekat D5.
 
 ### D6. Penomoran dan bullet yang tidak perlu
 
@@ -373,10 +371,9 @@ yang menyatakan hal yang sama digabung dalam satu kurung, misalnya *(Santoso, 20
 
 Yang boleh diubah hanya posisi sitasi di dalam kalimat. Isi temuan, nama, tahun, dan
 urutan rujukan dibawa utuh, sesuai prinsip dasar nomor 2 di SKILL.md. Gaya naratif yang
-dipakai konsisten dan memang diminta jurnal dibiarkan (F8).
+dipakai konsisten dan memang diminta jurnal dibiarkan.
 
-`scripts/metrik.py` menghitung frasa *senada dengan itu* dan kerabatnya, serta kalimat
-berpola *Menurut Nama (tahun)* jika jumlahnya tiga atau lebih.
+Frasa *senada dengan itu* dan kerabatnya, serta kalimat berpola *Menurut Nama (tahun)* yang berjumlah tiga atau lebih, perlu dicermati.
 
 ### D10. Rujukan spasial semu
 
@@ -403,8 +400,7 @@ memang populer.
 
 *mulai dari X hingga Y* hanya sah jika X dan Y memang ujung suatu spektrum yang nyata,
 misalnya rentang daya atau rentang suhu. Jika X dan Y hanya dua contoh yang tidak berada
-pada satu skala, sebut keduanya secara langsung. `scripts/metrik.py` menghitungnya sebagai
-diagnostik, dan sebagian besar temuan pada teks teknis sah.
+pada satu skala, sebut keduanya secara langsung. Sebagian besar temuan pada teks teknis sah.
 
 ### D13. Paragraf fakta berderet dan mekanisme berurutan baku
 
@@ -415,8 +411,7 @@ uji 18 November 2026, kedua jenis paragraf itu berpeluang AI 0,87 pada ketiga ve
 baterai nuklir, sedangkan tujuh paragraf lain pada suntingan Claude turun ke 0,00. Ikat
 faktanya pada klaim yang sudah ada di naskah lewat *karena* atau *sehingga*, bandingkan
 angka yang sudah ada, atau buka dari akibat yang teramati. Jangan menambah fakta atau
-klaim baru. Baru satu teks, jadi ini pemeriksaan, bukan larangan. Rinciannya di butir 6
-Langkah 5c SKILL.md.
+klaim baru. Baru satu teks, jadi ini pemeriksaan, bukan larangan. 
 
 ---
 
