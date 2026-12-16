@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Generated Oracle Data Modeler XML false positives (generic-api-key on GUID fields)"
+targetRules = ["generic-api-key"]
+paths = ['''^pbd-praktikum-basis-data/uts/datamodeler/.*\.xml$''']
