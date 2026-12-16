@@ -14,9 +14,11 @@ Karena tidak ada di Git, berkas-berkas itu perlu backup terpisah.
 - **Bukan rclone sync**: `rclone sync` mencerminkan penghapusan dan tidak punya
   snapshot/retensi; rclone hanya cocok untuk menyalin repo restic ke disk
   eksternal (lapisan offline 3-2-1).
-- Yang di-backup: seluruh `/home/atalariq/Kuliah` kecuali `.git`, `.direnv`,
-  `.worktrees`, cache, dan `node_modules`. Ini mencakup seluruh berkas
-  `.local`, `bank-soal.local/`, `.env.local`, dan berkas ter-track (kecil).
+- Yang di-backup: path di `~/.config/kuliah-backup/paths` — default
+  `/home/atalariq/Kuliah` (kecuali `.git`, `.direnv`, `.worktrees`, cache,
+  `node_modules`) dan `/home/atalariq/Works/software-engineering/Books`
+  (buku pihak ketiga 165 MB). Ini mencakup seluruh berkas `.local`,
+  `bank-soal.local/`, `.env.local`, dan berkas ter-track (kecil).
 - Retensi: harian 7, mingguan 4, bulanan 6. `check --read-data-subset=10%`
   setelah backup; `prune` terpisah (bulanan).
 - Jadwal: systemd user timer harian `02:30` dengan `Persistent=true` dan
@@ -31,6 +33,7 @@ Karena tidak ada di Git, berkas-berkas itu perlu backup terpisah.
 - `password` — password repositori restic (simpan salinan offline di
   password manager; kehilangan password = data tidak bisa dipulihkan)
 - `env` — `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION=auto`
+- `paths` — satu path absolut per baris yang di-backup (opsional; default repo ini)
 
 Kredensial tidak pernah ditaruh di repo ini. Untuk mesin baru: pulihkan
 kredensial R2 (token Object Read & Write, bucket `backups`), password restic,

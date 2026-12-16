@@ -69,28 +69,17 @@ run_restic() {
     restic --repository-file "$CONFIG_DIR/repository" --password-file "$CONFIG_DIR/password" "$@"
 }
 
-cmd_run() {
-    load_config
-    local extra=("$@")
-    run_restic backup \
-        --tag kuliah-local \
-        --host "$(hostname)" \
-        --exclude "$REPO_ROOT/.git" \
-        --exclude "$REPO_ROOT/.direnv" \
-        --exclude "$REPO_ROOT/.worktrees" \
-        --exclude "$REPO_ROOT/.ruff_cache" \
-        --exclude "$REPO_ROOT/.rumdl_cache" \
-        --exclude "node_modules" \
-        --exclude "__pycache__" \
-        --exclude "*.pyc" \
-        "${extra[@]}" \
-        "$REPO_ROOT"
-    run_restic check --read-data-subset=10%
+backup_paths() {
+    local pf="$CONFIG_DIR/paths"
+    if [[ -f "$pf" ]]; then
+        grep -v '^[[:space:]]*#' "$pf" | grep -v '^[[:space:]]*$'
+    else
+        printf '%s\n' "$REPO_ROOT"
+    fi
 }
 
-cmd_dry() {
-    load_config
-    run_restic backup --dry-run --verbose \
+backup_args() {
+    printf '%s\n' \
         --tag kuliah-local --host "$(hostname)" \
         --exclude "$REPO_ROOT/.git" \
         --exclude "$REPO_ROOT/.direnv" \
@@ -99,8 +88,22 @@ cmd_dry() {
         --exclude "$REPO_ROOT/.rumdl_cache" \
         --exclude "node_modules" \
         --exclude "__pycache__" \
-        --exclude "*.pyc" \
-        "$REPO_ROOT" | tail -30
+        --exclude "*.pyc"
+}
+
+cmd_run() {
+    load_config
+    mapfile -t extra < <(backup_args)
+    mapfile -t paths < <(backup_paths)
+    run_restic backup "${extra[@]}" "$@" "${paths[@]}"
+    run_restic check --read-data-subset=10%
+}
+
+cmd_dry() {
+    load_config
+    mapfile -t extra < <(backup_args)
+    mapfile -t paths < <(backup_paths)
+    run_restic backup --dry-run --verbose "${extra[@]}" "$@" "${paths[@]}" | tail -30
 }
 
 cmd_config_check() {
@@ -134,10 +137,15 @@ case "${1:-run}" in
         run_restic restore latest --target "$target" "$@"
         restored="$target$REPO_ROOT"
         [[ -d "$restored" ]] || restored="$target"
-        echo "files restored: $(find "$restored" -type f | wc -l)"
+        total_restored=$(find "$target" -type f | wc -l)
+        echo "files restored: $total_restored"
+        for p in $(backup_paths); do
+            [[ -e "$p" ]] || continue
+            if [[ -e "$target$p" ]]; then echo "present: $p"; else echo "MISSING: $p"; fi
+        done
         for check in ".env.local" "bank-soal.local"; do
             if [[ -e "$REPO_ROOT/$check" ]]; then
-                [[ -e "$restored/$check" ]] && echo "present: $check" || echo "MISSING: $check"
+                [[ -e "$target$REPO_ROOT/$check" ]] && echo "present: $REPO_ROOT/$check" || echo "MISSING: $REPO_ROOT/$check"
             fi
         done
         echo "sample listing:"
