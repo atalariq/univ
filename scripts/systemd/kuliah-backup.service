@@ -1,0 +1,9 @@
+[Unit]
+Description=Backup data lokal/internal Kuliah ke restic R2
+
+[Service]
+Type=oneshot
+Environment=PATH=/etc/profiles/per-user/atalariq/bin:/run/current-system/sw/bin:/home/atalariq/.nix-profile/bin:/home/atalariq/.local/bin
+ExecStart=/usr/bin/env bash %h/Kuliah/scripts/backup-local.sh run
+Nice=10
+IOSchedulingClass=idle

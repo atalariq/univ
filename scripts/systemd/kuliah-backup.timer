@@ -1,0 +1,10 @@
+[Unit]
+Description=Backup harian data lokal/internal Kuliah
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+RandomizedDelaySec=30m
+
+[Install]
+WantedBy=timers.target
