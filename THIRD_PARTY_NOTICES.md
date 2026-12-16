@@ -47,6 +47,5 @@ with it.
   [AugustinWinther/codedis](https://github.com/AugustinWinther/codedis) (MIT);
   keep its attribution when redistributing.
 - `assets/logo.png` in the templates and `meta/skills/lab-report/templates/
-  assets/logo.png` (1.2 MB, 1507x1573) belongs to the repository owner or the
-  institution it depicts; verify redistribution rights before reusing it
-  outside this repo.
+  assets/logo.png` (1.2 MB, 1507x1573) is the UGM emblem; the owner treats it
+  as public and it stays in this repo.
