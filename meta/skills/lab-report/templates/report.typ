@@ -49,7 +49,6 @@
   heading-align: center,
   page-number: true,
   code-size: 9pt,
-  code-padding: 4pt,
   bib: bibliography("references.yaml", style: "ieee"),
   bib-title: [Daftar Pustaka],
   appendix: appendix-content,

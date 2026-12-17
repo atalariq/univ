@@ -30,7 +30,6 @@
     heading-align: left,
     heading-size: heading-size,
     code-size: code-size,
-    code-padding: 4pt,
     page-number: true,
     footer-center: footer-center,
     bib: bib,
