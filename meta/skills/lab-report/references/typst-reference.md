@@ -56,11 +56,7 @@ Header/footer are off by default.
 | `heading-size` | `20pt` | Level-1 size |
 | `header-left`, `header-right`, `footer-center` | `none` | Leave `none`; `page-number` controls the centered footer |
 | `page-number` | `true` | Plain page number centered; cover is unnumbered |
-| `code-theme` | `"clean"` | legacy Codly option; Zebraw ignores it |
-| `code-size` | `10pt` | Code block font size; PPWL uses 9pt |
-| `code-numbering` | `"1."` | legacy Codly option; Zebraw uses `numbering` |
-| `code-padding` | `6pt` | legacy code padding |
-| `code-radius` | `4pt` | legacy code radius |
+| `code-size` | `10pt` | Code block font size; PPWL uses 9pt. Zebraw styling (numbering, padding) lives on `#codeblock`, not on `report` |
 | `bib` | `none` | `bibliography(...)` content |
 | `bib-title` | `none` | Defaults to the `bibliography` label |
 | `bib-style` | `"ieee"` | Any Typst bibliography style |
