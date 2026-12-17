@@ -1,0 +1,22 @@
+[
+  { "query": "perbaiki error sintaks typst di dokumen saya", "should_trigger": true },
+  { "query": "cara set margin per halaman di typst 0.15 gimana", "should_trigger": true },
+  { "query": "bikin typst package baru dengan typst.toml dan entrypoint lib.typ", "should_trigger": true },
+  { "query": "tabel typst saya keluar dari margin, tolong atur column width-nya", "should_trigger": true },
+  { "query": "convert markdown ini ke typst", "should_trigger": true },
+  { "query": "jalankan typst compile dengan root project dan cek query heading", "should_trigger": true },
+  { "query": "buat template typst dengan cover dan daftar isi", "should_trigger": true },
+  { "query": "ganti font dan numbering heading di dokumen .typ ini", "should_trigger": true },
+  { "query": "setup package typst lokal di ~/.local/share/typst/packages", "should_trigger": true },
+  { "query": "ekspor halaman typst jadi png untuk cek layout", "should_trigger": true },
+  { "query": "buatkan laporan praktikum typst untuk pertemuan 12 PPWL", "should_trigger": false },
+  { "query": "susun cheatsheet UAS tiga kolom A4", "should_trigger": false },
+  { "query": "rapikan kalimat pembahasan laporan supaya tidak terasa AI", "should_trigger": false },
+  { "query": "tulis latar belakang skripsi tentang sistem rekomendasi", "should_trigger": false },
+  { "query": "buatkan slide presentasi tentang arsitektur microservices", "should_trigger": false },
+  { "query": "ubah PDF modul menjadi A4 portrait", "should_trigger": false },
+  { "query": "ringkas artikel ini jadi 5 poin untuk presentasi", "should_trigger": false },
+  { "query": "baca PDF slide ini lalu buat catatan di NOTES.md", "should_trigger": false },
+  { "query": "perbaiki ejaan dan gaya bahasa paragraf ini", "should_trigger": false },
+  { "query": "buat kartu flashcard Anki dari catatan ini", "should_trigger": false }
+]
