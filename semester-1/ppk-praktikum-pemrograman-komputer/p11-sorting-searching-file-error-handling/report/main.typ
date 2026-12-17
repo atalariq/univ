@@ -58,7 +58,7 @@
   #v(1fr)
 
   #image(
-    "assets/logo-UGM.png",
+    "assets/logo-ugm.png",
     width: 6cm
   )
 

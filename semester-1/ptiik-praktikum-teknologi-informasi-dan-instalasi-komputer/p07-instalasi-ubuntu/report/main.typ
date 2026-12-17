@@ -40,7 +40,7 @@
   #v(1fr)
 
   #image(
-    "assets/logo-UGM.png",
+    "assets/logo-ugm.png",
     width: 6cm
   )
 
@@ -151,13 +151,13 @@ Rufus (Reliable USB Formatting Utility) adalah aplikasi portabel gratis untuk Wi
 
 + Proses pembuatan bootable flashdisk menggunakan Rufus dimulai dengan persiapan flashdisk berkapasitas minimal 8GB dan file ISO Ubuntu yang telah diunduh dari situs resmi. 
 + Setelah menjalankan aplikasi Rufus, flashdisk target dipilih pada bagian Device, kemudian file ISO Ubuntu dimasukkan melalui tombol SELECT.
-  #img("assets/rufus-1-select media.png", caption: "Pilih flashdisk yang akan dijadikan bootable")
-  #img("assets/rufus-2-select ISO and configure format option.png", caption: "Pilih file ISO Ubuntu dan lakukan konfigurasi")
+  #img("assets/rufus-1-select-media.png", caption: "Pilih flashdisk yang akan dijadikan bootable")
+  #img("assets/rufus-2-select-iso-and-configure-format-option.png", caption: "Pilih file ISO Ubuntu dan lakukan konfigurasi")
 + Konfigurasi partition scheme disesuaikan dengan sistem target, dimana GPT dipilih untuk sistem UEFI modern dan MBR untuk sistem BIOS legacy.
 + Target system secara otomatis akan menyesuaikan berdasarkan partition scheme yang dipilih.
 + File system dibiarkan pada pengaturan default FAT32 untuk kompatibilitas maksimal, dan cluster size tetap pada nilai default.
 + Setelah semua parameter dikonfigurasi, proses writing dimulai dengan menekan tombol START, yang akan memformat flashdisk dan menyalin seluruh konten ISO ke dalamnya dengan struktur yang memungkinkan booting.
-  #img("assets/rufus-3-write ISO.png", caption: "Write file ISO")
+  #img("assets/rufus-3-write-iso.png", caption: "Write file ISO")
   #img("assets/rufus-4-confirm.png", caption: "Konfirmasi prosedur writing")
   #img("assets/rufus-5-writing.png", caption: "Proses writing flashdisk menjadi bootable")
 
@@ -167,109 +167,109 @@ Proses instalasi sistem operasi Ubuntu pada komputer fisik melibatkan serangkaia
 
 Langkah pertama dalam proses instalasi adalah mengakses menu BIOS/UEFI. Hal ini dilakukan dengan menekan tombol spesifik (umumnya F2, F10, atau Del) saat komputer pertama kali dinyalakan. Tujuan dari langkah ini adalah untuk mengubah urutan prioritas booting (_boot order_), memastikan komputer akan memuat sistem dari _flashdisk_ instalasi Ubuntu terlebih dahulu, bukan dari _hard drive_ atau SSD internal.
 #img(
-  "assets/01-masuk bios Medium.png",
+  "assets/01-masuk bios.local.png",
   caption: "Mengakses menu BIOS/UEFI untuk mengubah urutan boot."
 )
 
 Pada menu _boot priority_ di BIOS/UEFI, _flashdisk_ yang telah dibuat _bootable_ dipindahkan ke posisi pertama dalam daftar _boot order_. Perubahan ini memastikan bahwa saat komputer melakukan _restart_, _firmware_ akan mencari dan memuat _bootloader_ dari _flashdisk_ terlebih dahulu.
 #img(
-  "assets/02-pilih booting ke flashdisk Medium.png",
+  "assets/02-pilih booting ke flashdisk.local.png",
   caption: "Memilih flashdisk sebagai prioritas boot utama."
 )
 
 Tampilan ini muncul karena media instalasi dibuat menggunakan Ventoy, yang mendukung _multi-boot_. Jika menggunakan Rufus secara standar, tahap ini akan dilewati dan sistem akan langsung memuat _bootloader_ Ubuntu. Dari menu ini, _file_ ISO Ubuntu dipilih untuk memulai proses.
 #img(
-  "assets/03-pilih ubuntu (soalnya pakai ventoy, kalau pakai rufus nanti langsung masuk gambar 04) Medium.png",
+  "assets/03-pilih ubuntu (soalnya pakai ventoy, kalau pakai rufus nanti langsung masuk gambar 04).local.png",
   caption: "Memilih image ISO Ubuntu dari menu Ventoy."
 )
 
 _Bootloader_ GRUB Ubuntu berhasil dimuat, menampilkan menu dengan opsi untuk mencoba Ubuntu tanpa instalasi (_Try Ubuntu_) atau langsung melakukan instalasi. Tahap ini mengonfirmasi bahwa _bootable device_ telah dibuat dengan benar dan sistem berhasil memuatnya.
 #img(
-  "assets/04-berhasil booting ke ubuntu Medium.png",
+  "assets/04-berhasil booting ke ubuntu.local.png",
   caption: "Tampilan GRUB bootloader Ubuntu."
 )
 
 Layar pembuka instalasi Ubuntu muncul dengan pilihan bahasa. Pemilihan bahasa pada tahap ini akan menentukan lokalisasi sistem, termasuk format tanggal, waktu, dan mata uang.
 #img(
-  "assets/05-welcome to ubuntu Medium.png",
+  "assets/05-welcome to ubuntu.local.png",
   caption: "Memilih bahasa untuk proses instalasi."
 )
 
 Ubuntu menawarkan dua opsi utama: "Try Ubuntu" untuk menjalankan sistem operasi langsung dari RAM tanpa mengubah _hard drive_ (_Live USB_), atau "Install Ubuntu" untuk melakukan instalasi permanen. Opsi instalasi langsung dipilih untuk melanjutkan.
 #img(
-  "assets/06-pilihan mau instal atau coba dulu Medium.png",
+  "assets/06-pilihan mau instal atau coba dulu.local.png",
   caption: "Opsi untuk mencoba atau langsung menginstal Ubuntu."
 )
 
 Ubuntu memperkenalkan opsi instalasi interaktif dan otomatis (_scripted_). Instalasi interaktif dipilih untuk mendapatkan kontrol penuh atas setiap langkah dan kustomisasi selama proses.
 #img(
-  "assets/07-pilihan metode instalasi (interaktif vs scripted, kita pilih yang interaktif) Medium.png",
+  "assets/07-pilihan metode instalasi (interaktif vs scripted, kita pilih yang interaktif).local.png",
   caption: "Memilih metode instalasi interaktif."
 )
 
 _Installer_ menawarkan dua set aplikasi bawaan. Opsi minimal dipilih untuk menghemat ruang penyimpanan dan mempercepat proses instalasi, dengan pertimbangan aplikasi tambahan dapat diinstal kemudian sesuai kebutuhan.
 #img(
-  "assets/08-pilihan aplikasi bawaan (minimal vs extended, kita pilih yang minimal atau esensial) Medium.png",
+  "assets/08-pilihan aplikasi bawaan (minimal vs extended, kita pilih yang minimal atau esensial).local.png",
   caption: "Memilih set aplikasi minimal (esensial)."
 )
 
 Opsi untuk menginstal perangkat lunak pihak ketiga (_proprietary_) untuk grafis dan WiFi tidak dicentang. Keputusan ini diambil karena sistem target tidak memerlukan _driver_ non-FOSS (seperti NVIDIA) dan untuk menjaga sistem tetap sepenuhnya _open-source_.
 #img(
-  "assets/09-pilihan proprietary software (di-uncheck, ini khusus buat yang pakai driver non-foss semisal nvidia) Medium.png",
+  "assets/09-pilihan proprietary software (di-uncheck, ini khusus buat yang pakai driver non-foss semisal nvidia).local.png",
   caption: "Melewati instalasi perangkat lunak proprietary."
 )
 
 Tahap krusial ini menentukan bagaimana Ubuntu akan diinstal pada media penyimpanan. Opsi "Erase disk and install Ubuntu" dipilih untuk melakukan instalasi bersih yang akan menghapus seluruh isi disk dan membuat partisi baru secara otomatis.
 #img(
-  "assets/10-pilihan konfigurasi storage (kita pilih yang instal ulang otomatis, soalnya yang manual nggak bisa waktu praktik) Medium.png",
+  "assets/10-pilihan konfigurasi storage (kita pilih yang instal ulang otomatis, soalnya yang manual nggak bisa waktu praktik).local.png",
   caption: "Memilih metode instalasi otomatis dengan menghapus disk."
 )
 
 Konfirmasi pemilihan _drive_ fisik (SSD) tempat Ubuntu akan diinstal. Verifikasi _drive_ yang benar sangat penting pada tahap ini untuk menghindari kehilangan data yang tidak diinginkan.
 #img(
-  "assets/11-pilih lokasi ssd pc Medium.png",
+  "assets/11-pilih lokasi ssd pc.local.png",
   caption: "Konfirmasi lokasi SSD untuk instalasi."
 )
 
 Konfigurasi kredensial pengguna pertama, yang akan memiliki hak akses administratif (_sudo_). Informasi yang dimasukkan mencakup nama, nama komputer (_hostname_), nama pengguna, dan kata sandi.
 #img(
-  "assets/12-setup akun (username dan password) Medium.png",
+  "assets/12-setup akun (username dan password).local.png",
   caption: "Pengaturan akun pengguna dan kata sandi."
 )
 
 Pemilihan zona waktu (Asia/Jakarta) dilakukan untuk sinkronisasi waktu sistem yang akurat, yang memengaruhi _timestamp file_ dan penjadwalan tugas.
 #img(
-  "assets/13-pilih timezone (Asia-Jakarta) Medium.png",
+  "assets/13-pilih timezone (Asia-Jakarta).local.png",
   caption: "Memilih zona waktu."
 )
 
 Tinjauan akhir dari semua pengaturan yang telah dipilih ditampilkan sebelum proses instalasi dimulai. Ini adalah titik konfirmasi terakhir sebelum perubahan permanen diterapkan pada _drive_.
 #img(
-  "assets/14-konfirmasi instalasi ubuntu Medium.png",
+  "assets/14-konfirmasi instalasi ubuntu.local.png",
   caption: "Ringkasan dan konfirmasi akhir instalasi."
 )
 
 _Installer_ mulai menyalin _file_ sistem dari media instalasi ke _hard drive_, memformat partisi, dan menginstal _bootloader_ GRUB. Proses ini berjalan secara otomatis.
 #img(
-  "assets/15-proses instalasi Medium.png",
+  "assets/15-proses instalasi.local.png",
   caption: "Proses penyalinan file dan instalasi sistem."
 )
 
 Notifikasi muncul menandakan bahwa proses instalasi telah berhasil diselesaikan. Sistem kini siap untuk di-_restart_ dan dijalankan dari _hard drive_.
 #img(
-  "assets/16-instalasi selesai, waktunya restart Medium.png",
+  "assets/16-instalasi selesai, waktunya restart.local.png",
   caption: "Instalasi telah selesai."
 )
 
 Sistem melakukan _restart_ dengan peringatan untuk mencabut media instalasi (_flashdisk_). Hal ini penting agar komputer tidak kembali melakukan _boot_ dari _installer_.
 #img(
-  "assets/17-restart ubuntu (ada warning buat nyabut flashdisk-nya) Medium.png",
+  "assets/17-restart ubuntu (ada warning buat nyabut flashdisk-nya).local.png",
   caption: "Peringatan untuk mencabut media instalasi saat restart."
 )
 
 _Booting_ pertama dari _hard drive_ berhasil dilakukan, menampilkan _desktop environment_ GNOME dari sistem operasi Ubuntu yang baru. Sistem kini sepenuhnya operasional dan siap digunakan.
 #img(
-  "assets/18-welcome to ubuntu part 2 (setelah berhasil instal di pc) Medium.png",
+  "assets/18-welcome to ubuntu part 2 (setelah berhasil instal di pc).local.png",
   caption: "Tampilan desktop Ubuntu setelah instalasi berhasil."
 )
 
