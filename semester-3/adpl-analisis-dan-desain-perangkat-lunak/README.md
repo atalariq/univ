@@ -4,7 +4,7 @@ Folder `adpl-analisis-dan-desain-perangkat-lunak`, semester 3.
 
 ## Overview
 
-Mata kuliah ini bergerak dari kebutuhan bisnis ke model sistem. Pertemuan 3 membahas Business Requirement Document, functional requirement, dan use case diagram, dengan contoh sistem informasi klinik pada `BRD.md`, `FR.md`, dan `User-Flow.png`. Pertemuan 6 berisi quiz yang meminta use case, skenario use case dengan alternative flow, lalu activity diagram dengan minimal dua swimlane dari studi kasus rumah sakit.
+Mata kuliah ini bergerak dari kebutuhan bisnis ke model sistem. Pertemuan 3 membahas Business Requirement Document, functional requirement, dan use case diagram, dengan contoh sistem informasi klinik pada `BRD.md`, `FR.md`, dan `user-flow.png`. Pertemuan 6 berisi quiz yang meminta use case, skenario use case dengan alternative flow, lalu activity diagram dengan minimal dua swimlane dari studi kasus rumah sakit.
 
 Bagian berikutnya membahas non-functional requirement. Pertemuan 8 menugaskan analisis aplikasi yang familiar untuk memisahkan FR dan NFR, sedangkan pertemuan 9 memainkan role play client dan developer dengan daftar harga fitur. Pertemuan 12 mencatat pertanyaan dan jawaban soal security: aset yang dilindungi, aktor, dan izin pada sistem pesanan.
 

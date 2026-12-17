@@ -50,7 +50,7 @@ Pengembangan sistem informasi manajemen klinik praktek bersama dokter spesialis 
 
 Klinik ibu dan anak : poli obgyn, pediatric, umum, gigi
 
-![User Flow](./User-Flow.png)
+![User Flow](./user-flow.png)
 
 1. Modul Pendaftaran Pasien
     1. Pembuatan sistem pendaftaran pasien baru dan pengelolaan data pasien yang sudah ada.
