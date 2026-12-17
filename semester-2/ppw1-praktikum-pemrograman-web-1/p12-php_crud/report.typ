@@ -209,12 +209,12 @@ Antarmuka hasil konversi menggunakan komponen _card_ Bootstrap yang warnanya ber
 #include-code("src/grade.php", line-range: (60, 95))
 
 #img(
-  "assets/13-grade-A.png",
+  "assets/13-grade-a.png",
   caption: [Hasil konversi nilai 80 ke atas menampilkan Grade A dengan _card_ berwarna hijau.],
 )
 
 #img(
-  "assets/14-grade-E.png",
+  "assets/14-grade-e.png",
   caption: [Hasil konversi nilai di bawah 50 menampilkan Grade E dengan _card_ berwarna merah.],
 )
 

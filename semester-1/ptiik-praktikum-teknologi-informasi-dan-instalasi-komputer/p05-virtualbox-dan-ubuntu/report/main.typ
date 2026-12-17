@@ -40,7 +40,7 @@
   #v(1fr)
 
   #image(
-    "assets/logo-UGM.png",
+    "assets/logo-ugm.png",
     width: 6cm
   )
 
@@ -204,7 +204,7 @@ Proses instalasi Ubuntu 22.04 LTS pada VirtualBox dilakukan melalui beberapa tah
 + Sistem operasi Ubuntu berhasil terinstal secara otomatis pada mesin virtual.
   #img("assets/ubuntu-instalasi_otomatis.png", caption: "Penyelesaian Instalasi dan Pembaruan Perangkat Lunak", width: 9cm)
 + Sebagai tambahan, gambar berikut menunjukkan kondisi _storage_ virtual setelah proses instalasi selesai.
-  #img("assets/virtualbox-kondisi storage setelah instalasi.png", caption: "Kondisi Penyimpanan Virtual Setelah Instalasi OS")
+  #img("assets/virtualbox-kondisi-storage-setelah-instalasi.png", caption: "Kondisi Penyimpanan Virtual Setelah Instalasi OS")
 
 == Eksplorasi Aplikasi pada Ubuntu Linux
 
@@ -260,9 +260,9 @@ Bagian terakhir dari praktikum ini adalah menjalankan perintah-perintah dasar Li
 + `cp`: Menyalin berkas atau direktori (_Copy_).
 + `mv`: Memindahkan atau mengubah nama berkas/direktori (_Move_).
 + `rm`: Menghapus berkas atau direktori (_Remove_).
-#img("assets/cmd-mkdir,touh,mv,cp,rm.png", caption: "Manajemen Berkas: `mkdir`, `touch`, `mv`, `cp`, `rm`")
-#img("assets/cmd-cat,head,tail.png", caption: "Melihat Isi Berkas: `cat`, `head`, `tail`")
-#img("assets/cmd-cat,sort.png", caption: "Mengurutkan Isi Berkas dengan `sort`")
+#img("assets/cmd-mkdirtouhmvcprm.png", caption: "Manajemen Berkas: `mkdir`, `touch`, `mv`, `cp`, `rm`")
+#img("assets/cmd-catheadtail.png", caption: "Melihat Isi Berkas: `cat`, `head`, `tail`")
+#img("assets/cmd-catsort.png", caption: "Mengurutkan Isi Berkas dengan `sort`")
 #img("assets/cmd-ln.png", caption: "Membuat Tautan (Symbolic Link) dengan `ln`")
 
 === Navigasi dan Manajemen Folder
@@ -271,7 +271,7 @@ Bagian terakhir dari praktikum ini adalah menjalankan perintah-perintah dasar Li
 + `ls`: Menampilkan isi dari sebuah direktori (_List_).
 + `mkdir`: Membuat direktori baru (_Make Directory_).
 + `rmdir`: Menghapus direktori kosong (_Remove Directory_).
-#img("assets/cmd-pwd,cd,ls,mkdir,rmdir.png", caption: "Perintah Navigasi Dasar")
+#img("assets/cmd-pwdcdlsmkdirrmdir.png", caption: "Perintah Navigasi Dasar")
 #img("assets/cmd-pwd.png", caption: "Verifikasi Direktori Saat Ini dengan `pwd`")
 #img("assets/cmd-ls_lsa_lla.png", caption: "Penggunaan Opsi pada Perintah `ls`")
 
@@ -280,7 +280,7 @@ Bagian terakhir dari praktikum ini adalah menjalankan perintah-perintah dasar Li
 + `su`: Beralih ke pengguna lain, termasuk pengguna _root_ (_Switch User_).
 + `sudo`: Menjalankan perintah dengan hak akses _root_ (_Superuser Do_).
 #img("assets/cmd-su_apt_install.png", caption: "Instalasi Paket sebagai Root Menggunakan `su`")
-#img("assets/cmd-sudo_apt (before editing sudoers).png", caption: "Upaya Menjalankan `sudo` oleh User yang Belum Terdaftar")
+#img("assets/cmd-sudo_apt-before-editing-sudoers.png", caption: "Upaya Menjalankan `sudo` oleh User yang Belum Terdaftar")
 #img("assets/cmd-visudo.png", caption: "Mengedit Berkas `/etc/sudoers` dengan `visudo`")
 #img("assets/cmd-visudo_sudoers.png", caption: "Menambahkan Hak Akses `sudo` untuk User")
 #img("assets/cmd-sudo_apt.png", caption: "Berhasil Menjalankan Perintah dengan `sudo`")
@@ -307,14 +307,14 @@ Bagian terakhir dari praktikum ini adalah menjalankan perintah-perintah dasar Li
 + `hostname`: Menampilkan nama _host_ dari sistem.
 + `du`: Menampilkan penggunaan disk oleh berkas/direktori (_Disk Usage_).
 + `df`: Menampilkan penggunaan disk pada sistem berkas (_Disk Free_).
-#img("assets/cmd-uname,hostname.png", caption: "Menampilkan Informasi Sistem dan Hostname")
-#img("assets/cmd-du,df.png", caption: "Memeriksa Penggunaan Disk dengan `du` dan `df`")
+#img("assets/cmd-unamehostname.png", caption: "Menampilkan Informasi Sistem dan Hostname")
+#img("assets/cmd-dudf.png", caption: "Memeriksa Penggunaan Disk dengan `du` dan `df`")
 
 === Manajemen User
 + `users`, `groups`, `id`: Menampilkan informasi mengenai pengguna yang sedang login, grup, dan ID pengguna/grup.
 + `useradd` dan `userdel`: Menambah dan menghapus akun pengguna.
-#img("assets/cmd-users,groups,id.png", caption: "Manajemen Pengguna: `users`, `groups`, `id`")
-#img("assets/cmd-useradd,userdel.png", caption: "Menambah dan Menghapus Pengguna")
+#img("assets/cmd-usersgroupsid.png", caption: "Manajemen Pengguna: `users`, `groups`, `id`")
+#img("assets/cmd-useradduserdel.png", caption: "Menambah dan Menghapus Pengguna")
 
 === Manajemen Proses
 + `ps`: Menampilkan proses yang sedang berjalan.
@@ -322,11 +322,11 @@ Bagian terakhir dari praktikum ini adalah menjalankan perintah-perintah dasar Li
 + `top`, `htop`: Memantau penggunaan sumber daya dan proses secara interaktif.
 + `pstree`: Menampilkan proses dalam format pohon.
 + `jobs`, `bg`, `fg`: Mengelola proses yang berjalan di _background_ atau _foreground_.
-#img("assets/cmd-ps,kill,killall.png", caption: "Manajemen Proses: `ps`, `kill`, `killall`")
+#img("assets/cmd-pskillkillall.png", caption: "Manajemen Proses: `ps`, `kill`, `killall`")
 #img("assets/cmd-top.png", caption: "Pemantauan Sistem dengan `top`")
 #img("assets/cmd-htop.png", caption: "Pemantauan Sistem Interaktif dengan `htop`")
 #img("assets/cmd-pstree.png", caption: "Visualisasi Proses dengan `pstree`")
-#img("assets/cmd-jobs,bg,fg.png", caption: "Manajemen Jobs dengan `jobs`, `bg`, dan `fg`")
+#img("assets/cmd-jobsbgfg.png", caption: "Manajemen Jobs dengan `jobs`, `bg`, dan `fg`")
 
 === Lain-lain
 - `fish`: _Shell_ alternatif yang interaktif dan ramah pengguna.
@@ -341,8 +341,8 @@ Bagian terakhir dari praktikum ini adalah menjalankan perintah-perintah dasar Li
 - `cmatrix`, `cbonsai`: Aplikasi hiburan visual di terminal.
 
 #img("assets/cmd-clear.png", caption: "Membersihkan Layar Terminal dengan `clear`")
-#img("assets/cmd-echo,export.png", caption: "Perintah `echo` dan `export`")
-#img("assets/cmd-whereis,which,whatis,man.png", caption: "Mencari Bantuan dan Lokasi Perintah")
+#img("assets/cmd-echoexport.png", caption: "Perintah `echo` dan `export`")
+#img("assets/cmd-whereiswhichwhatisman.png", caption: "Mencari Bantuan dan Lokasi Perintah")
 #img("assets/cmd-man_preview.png", caption: "Tampilan Halaman Manual dari Perintah `man`")
 #img("assets/cmd-nano.png", caption: "Menggunakan Editor Teks `nano`")
 #img("assets/cmd-neovim.png", caption: "Menggunakan Editor Teks `neovim`")

@@ -40,7 +40,7 @@
   #v(1fr)
 
   #image(
-    "assets/logo-UGM.png",
+    "assets/logo-ugm.png",
     width: 6cm
   )
 
@@ -218,7 +218,7 @@ Setelah instalasi berhasil, dilakukan eksplorasi terhadap antarmuka dan aplikasi
 
 #two(
   img("assets/win-control-panel.png", caption: "Control Panel sebagai Pusat Pengaturan Sistem"),
-  img("assets/win-change display resolution.png", caption: "Mengubah Resolusi Layar Melalui Control Panel")
+  img("assets/win-change-display-resolution.png", caption: "Mengubah Resolusi Layar Melalui Control Panel")
 )
 
 #two(
@@ -274,7 +274,7 @@ Eksplorasi dilanjutkan dengan penggunaan _Command Line Interface_ Windows, yaitu
 
 #two(
   img("assets/cmd-mkdir.png", caption: "Membuat Direktori Baru dengan `mkdir`"),
-  img("assets/cmd-creating_file (touch equivalent).png", caption: "Membuat Berkas Kosong")
+  img("assets/cmd-creating_file-touch-equivalent.png", caption: "Membuat Berkas Kosong")
 )
 
 #two(
@@ -292,7 +292,7 @@ Eksplorasi dilanjutkan dengan penggunaan _Command Line Interface_ Windows, yaitu
   img("assets/cmd-find.png", caption: "Mencari Teks dalam Berkas dengan `find`")
 )
 
-#img("assets/cmd-pushd,popd,rmdir.png", caption: "Menggunakan `pushd`, `popd`, dan `rmdir`")
+#img("assets/cmd-pushdpopdrmdir.png", caption: "Menggunakan `pushd`, `popd`, dan `rmdir`")
 
 === Utilitas Sistem dan Informasi
 
@@ -340,7 +340,7 @@ Eksplorasi dilanjutkan dengan penggunaan _Command Line Interface_ Windows, yaitu
 )
 
 #two(
-  img("assets/cmd-cmd,exit.png", caption: "Membuka dan Menutup CMD"),
+  img("assets/cmd-cmdexit.png", caption: "Membuka dan Menutup CMD"),
   img("assets/cmd-echo.png", caption: "Menampilkan Pesan dengan `echo`")
 )
 
