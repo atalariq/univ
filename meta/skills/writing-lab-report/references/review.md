@@ -3,14 +3,15 @@
 Review is a gate, not a rewrite. Fix what fails; do not polish what already
 passes. Run the checks in order. A successful compile is not a layout pass.
 
-Apply profile-specific items below only when the active profile requires them:
-a codelab has no TOC, no first-line indent, and ends with `Penutup`
-(see `references/codelab.md` and `course-specific/pppbd.md`).
+Apply profile-specific items below only when the active profile requires them.
+For codelab reports use `writing-codelab`; this review file covers the shared
+gates and the paper profile.
 
 ## 1. Course format
 
-Read the course config in `course-specific/` first (`ppwl.md`, `pppbd.md`, or
-`_template.md` for a new course). The course config lists the page
+Read the course config in `course-specific/` first (`ppwl.md` or
+`_template.md` for a new course; PPPBD codelab config lives in
+`writing-codelab/references/pppbd.md`). The course config lists the page
 format, typography, margins, heading style, and required sections for that
 course. If there is no config, use the course template; otherwise use the UGM
 SV DTEDI guideline.
@@ -78,7 +79,7 @@ Inspect every page:
 
 ## 5. No-AI-slop pass
 
-Use the `prosa-akademik` skill checklist:
+Use the `prose-id` and `prose-academic` checklist:
 
 - no explicit What/Why/How labels;
 - no “bukan sekadar”, fake contrasts, one-line closers, forced triads,
@@ -103,7 +104,7 @@ Use subagents when the report is large:
 
 - one subagent renders and inspects layout;
 - one checks citations and bibliography;
-- one runs the `prosa-akademik` checklist;
+- one runs the `prose-id` / `prose-academic` checklist;
 - one checks reproducibility and test evidence.
 
 Merge the findings, fix only the justified issues, and re-render. Do not let a
@@ -121,6 +122,6 @@ Do not hand off until:
 - [ ] code, diagrams, figures, and page numbers follow the current template;
 - [ ] the report is self-contained;
 - [ ] citations and evidence are complete;
-- [ ] the `prosa-akademik` checklist passes;
+- [ ] the `prose-id` / `prose-academic` checklist passes;
 - [ ] the course format is correct;
 - [ ] the artifact is copied to the submission location.

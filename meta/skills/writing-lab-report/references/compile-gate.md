@@ -43,8 +43,8 @@ grep -n 'appendix:' report.typ
 
 Compare the outline against the profile, not against one fixed chapter list.
 The `paper` profile uses `Pendahuluan`, `Dasar Teori`, `Hasil dan Pembahasan`,
-and `Kesimpulan dan Saran`; the `codelab` profile uses the skeleton in
-`references/codelab.md` (no TOC) and ends with `Penutup`; the `article` and
+and `Kesimpulan dan Saran`; codelab reports use `writing-codelab` and its
+codelab skeleton (no TOC, ends with `Penutup`); the `article` and
 `docs` profiles follow their venue or Diátaxis structure; the course-specific
 config wins when it differs. The bibliography is rendered by `report`; the
 source may not contain a `= Daftar Pustaka` heading. `Lampiran` is optional and
@@ -72,7 +72,7 @@ typst compile --format png --ppi 110 report.typ "/tmp/opencode/report-{p}.png"
 Inspect every page:
 
 - profile-specific items below apply only when the active profile requires
-  them (codelab has no TOC and no first-line indent; see `references/codelab.md`);
+  them (for codelab reports use `writing-codelab`);
 - paper paragraphs use 17pt first-line indent and 0.65em spacing; no paragraph
   boundary overlaps;
 - captions, table cells, and bibliography entries are not first-line indented;
