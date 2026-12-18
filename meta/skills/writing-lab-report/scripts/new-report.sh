@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# new-laporan.sh — scaffold folder laporan praktikum baru (Typst lab-report 0.5.0)
-# Usage: ./new-laporan.sh [nama-folder]
-# Example: ./new-laporan.sh "pertemuan-8-bootstrap"
+# new-report.sh — scaffold folder laporan praktikum baru (Typst lab-report 0.5.0)
+# Usage: ./new-report.sh [nama-folder]
+# Example: ./new-report.sh "pertemuan-8-bootstrap"
 #
 # Auto-detects TEMPLATE_DIR from script location.
 
@@ -36,7 +36,7 @@ die()  { echo -e "${RED}✗ ERROR:${RESET} $*" >&2; exit 1; }
 
 usage() {
     cat <<'USAGE_TEXT'
-Pemakaian: new-laporan.sh [opsi] [nama-folder]
+Pemakaian: new-report.sh [opsi] [nama-folder]
 
 Opsi metadata (bila tak diberikan, ditanyakan; bila stdin bukan TTY, dibaca per baris):
   --author NAMA        --id NIM           --class KELAS

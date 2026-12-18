@@ -1,14 +1,16 @@
 ---
 name: prose-academic
 description: >-
-  Ekstensi akademik khusus repo Kuliah di atas skill `prose-id`. Gunakan setelah
-  `prose-id` untuk menulis, menyunting, atau memeriksa naskah akademik berbahasa
-  Indonesia di Kuliah, termasuk laporan praktikum, paper, skripsi, abstrak,
-  sitasi, dan gaya laporan lokal. Wajib membaca `prose-id` lebih dulu; aturan
-  lokal di sini menang bila konflik. Untuk prosa umum pakai `prose-id` saja;
-  untuk laporan praktikum pakai `writing-lab-report` atau `writing-codelab`.
+  Ekstensi akademik khusus repo Kuliah di atas skill `prose-id` dan aturan
+  akademik Inggris lokal. Gunakan untuk menulis, menyunting, atau memeriksa
+  naskah akademik berbahasa Indonesia atau Inggris di Kuliah, termasuk laporan
+  praktikum, paper, skripsi, abstrak, sitasi, dan gaya laporan lokal. Untuk
+  keluaran Indonesia, baca `prose-id` lebih dulu; untuk Inggris, ikuti
+  `references/english-academic.md`; aturan lokal menang bila konflik. Untuk
+  prosa umum pakai `prose-id` saja; untuk laporan praktikum pakai
+  `writing-lab-report` atau `writing-codelab`.
 license: MIT
-compatibility: Python 3.8+ opsional untuk scripts/periksa.py dan scripts/periksa-gaya.py; aturan lainnya berupa prosa.
+compatibility: Python 3.8+ opsional untuk scripts/check.py dan scripts/check-style.py; aturan lainnya berupa prosa.
 metadata:
   version: "0.2.0"
 ---
@@ -16,7 +18,21 @@ metadata:
 # Prose academic: ekstensi Kuliah
 
 Skill ini adalah ekstensi tipis untuk penulisan akademik di repo Kuliah. Aturan
-umum tidak disalin lagi di sini; fondasinya ada di skill `prose-id`.
+umum tidak disalin lagi di sini; fondasinya ada di skill `prose-id` (Indonesia)
+dan referensi Inggris lokal (English).
+
+## Bahasa keluaran
+
+- **Indonesia** — muat dan terapkan `prose-id` lebih dulu, lalu aturan lokal di
+ekstensi ini. Katalog umum, ejaan, dan ragam Indonesia ada di `prose-id`.
+- **English** — ikuti [english-academic](references/english-academic.md); kontrak
+integritas dan batas mode tetap sama. Jangan memakai ejaan atau kaidah Indonesia
+pada teks Inggris; pilih satu varian ejaan (US atau UK) untuk seluruh naskah.
+- **Dokumen dwibahasa** (misalnya abstrak Indonesia + Inggris) — perlakukan tiap
+bahasa dengan aturannya sendiri; pastikan angka, istilah kunci, dan makna klaim
+setara di kedua versi.
+- **Bahasa lain** — katakan bila belum didukung; jangan menerjemahkan aturan
+Indonesia mentah-mentah ke bahasa yang belum diperiksa.
 
 ## Kontrak dasar
 
@@ -80,7 +96,7 @@ Ringkasnya untuk konteks akademik:
 
 1. **Kenali sasaran.** Bila belum jelas, tanyakan sekali: jenis naskah, jurnal
    atau kampus sasaran, gaya sitasi, dan batas kata. Jangan menebak gaya
-   sitasi. Baca juga `references/gaya-laporan.md` untuk aturan prosa laporan
+   sitasi. Baca juga `references/report-style.md` untuk aturan prosa laporan
    Kuliah.
 2. **Tandai.** Baca seluruh teks, lalu tandai masalah dengan tiga tingkat:
    **K** (melanggar EYD V/KBBI/tata bahasa), **G** (gaya), **AI** (klise
@@ -91,7 +107,7 @@ Ringkasnya untuk konteks akademik:
    gunakan berkas di `prose-id`; salinan lamanya ada di arsip dan tidak dipakai.
 4. **Periksa fakta.** Bandingkan draf dengan asli: angka, satuan, nilai *p*,
    nama, sitasi, kutipan; kekuatan klaim; konsistensi istilah. Bila skrip lokal
-   tersedia, jalankan `python3 scripts/periksa.py --banding asli.md draf.md`.
+   tersedia, jalankan `python3 scripts/check.py --banding asli.md draf.md`.
 5. **Pemeriksaan akhir.** Jalankan pemeriksaan inti di `prose-id` dan skrip
    lokal. Serahkan naskah saja; asumsi dan klaim belum bersumber dicatat
    sesudah naskah, maksimal tiga baris. Dalam mode memeriksa, keluarannya
@@ -101,12 +117,13 @@ Ringkasnya untuk konteks akademik:
 
 | Berkas | Isi | Baca ketika |
 | --- | --- | --- |
-| [bagian-naskah](references/bagian-naskah.md) | Struktur bagian naskah akademik: abstrak, pendahuluan, metode, hasil, simpulan | Menulis bagian tertentu dari naskah |
-| [gaya-laporan](references/gaya-laporan.md) | Aturan prosa laporan praktikum/paper Kuliah (TRPL SV UGM) | Menulis atau menyunting laporan praktikum |
-| [kalimat-akademik](references/kalimat-akademik.md) | Pola kalimat akademik dan kesalahan tersering | Menyunting kalimat ilmiah |
-| [istilah](references/istilah.md) | Keputusan istilah teknis: diterjemahkan, diserap, atau dipertahankan | Teks memuat istilah asing atau teknis |
-| [singkatan](references/singkatan.md) | Singkatan, akronim, nama lembaga | Teks memuat singkatan atau akronim |
-| [sitasi](references/sitasi.md) | Mencari, memeriksa, dan menulis sitasi IEEE/APA dan daftar pustaka | Menulis atau memeriksa rujukan |
+| [manuscript-sections](references/manuscript-sections.md) | Struktur bagian naskah akademik: abstrak, pendahuluan, metode, hasil, simpulan | Menulis bagian tertentu dari naskah |
+| [gaya-laporan](references/report-style.md) | Aturan prosa laporan praktikum/paper Kuliah (TRPL SV UGM) | Menulis atau menyunting laporan praktikum |
+| [kalimat-akademik](references/academic-sentences.md) | Pola kalimat akademik dan kesalahan tersering | Menyunting kalimat ilmiah |
+| [istilah](references/terminology.md) | Keputusan istilah teknis: diterjemahkan, diserap, atau dipertahankan | Teks memuat istilah asing atau teknis |
+| [singkatan](references/abbreviations.md) | Singkatan, akronim, nama lembaga | Teks memuat singkatan atau akronim |
+| [citations](references/citations.md) | Mencari, memeriksa, dan menulis sitasi IEEE/APA dan daftar pustaka | Menulis atau memeriksa rujukan |
+| [english-academic](references/english-academic.md) | Aturan prosa akademik Inggris: register, klaim, sitasi, gaya, dan slop | Menulis atau menyunting naskah akademik berbahasa Inggris |
 
 Katalog umum seperti `kaidah-inti`, `frasa-terlarang`, `id-ai-tells`,
 `pola-ai`, `kalke-diksi`, `kalimat-efektif`, `kata-baku`, `padanan-istilah`,
@@ -138,3 +155,5 @@ aktif.
   `writing-lab-report` atau `writing-codelab`; jangan menyalin aturan tata
   letak ke skill ini.
 - Untuk prosa umum, jangan memakai aturan akademik ini; kembali ke `prose-id`.
+- Jangan mencampur ejaan Indonesia dan Inggris dalam satu naskah; untuk teks
+  Inggris, jangan memakai daftar kata baku atau EYD Indonesia.

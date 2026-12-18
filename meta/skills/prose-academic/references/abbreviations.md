@@ -3,7 +3,7 @@
 # Singkatan dan akronim
 
 Kaidah di bawah mengikuti EYD V (2022), bagian Singkatan dan Akronim serta Tanda Hubung. Kode
-SG-xx sama dengan keluaran `scripts/periksa.py`.
+SG-xx sama dengan keluaran `scripts/check.py`.
 
 ## Kaidah penulisan
 
@@ -37,7 +37,7 @@ di-PHK, ber-KTP, SNI-nya, se-Indonesia, KTP-mu.
 4. **Singkatan yang hanya muncul sekali atau dua kali** tidak perlu dibuat. Tulis kepanjangannya.
 5. **Jamak tidak diulang (SG-03):** banyak UMKM, para pelaku UMKM, bukan `UMKM-UMKM`.
 6. **Singkatan asing:** kepanjangan asing dicetak miring, singkatannya tegak: *Internet of
-   Things* (IoT). Bila padanannya hidup (lihat `istilah.md`): kecerdasan buatan
+   Things* (IoT). Bila padanannya hidup (lihat `terminology.md`): kecerdasan buatan
    (*artificial intelligence*, AI).
 7. **Skripsi dan tesis:** bila pedoman kampus meminta Daftar Singkatan, singkatan di sana tetap
    dijelaskan pada kemunculan pertama di teks.

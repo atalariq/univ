@@ -48,7 +48,7 @@ yang dilakukan penelitian ini.
 - Tunjukkan hubungan antarsumber: sejalan, bertentangan, atau saling melengkapi.
 - Akhiri dengan posisi penelitian ini terhadap literatur.
 - Setiap klaim tentang literatur harus berasal dari sumber yang sudah dibaca, minimal
-  abstraknya. Lihat `sitasi.md`.
+  abstraknya. Lihat `citations.md`.
 
 ## Metode
 

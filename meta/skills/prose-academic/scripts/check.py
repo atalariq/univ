@@ -5,12 +5,12 @@ Hasilnya petunjuk, bukan putusan: setiap temuan perlu dibaca dalam konteksnya.
 Jangan dipakai untuk menilai apakah sebuah teks ditulis mesin.
 
 Pemakaian:
-    python scripts/periksa.py naskah.md [skripsi.docx ...]  # periksa berkas (.md, .txt, .docx)
-    python scripts/periksa.py -                             # baca dari stdin
-    python scripts/periksa.py --banding asli.md hasil.md    # angka, sitasi, kutipan yang berubah (.md, .txt, .docx)
-    python scripts/periksa.py --tes                         # uji mandiri
-    python scripts/periksa.py --validasi                    # cek SKILL.md dan rujukannya
-    python scripts/periksa.py --abaikan SG-04,KL-01 naskah.md  # lewati kode tertentu
+    python scripts/check.py naskah.md [skripsi.docx ...]  # periksa berkas (.md, .txt, .docx)
+    python scripts/check.py -                             # baca dari stdin
+    python scripts/check.py --banding asli.md hasil.md    # angka, sitasi, kutipan yang berubah (.md, .txt, .docx)
+    python scripts/check.py --tes                         # uji mandiri
+    python scripts/check.py --validasi                    # cek SKILL.md dan rujukannya
+    python scripts/check.py --abaikan SG-04,KL-01 naskah.md  # lewati kode tertentu
 
 Pada berkas .docx, teks diambil per paragraf dari word/document.xml dan nomor baris laporan
 adalah nomor paragraf.
@@ -64,7 +64,7 @@ POLA = [
     ("NM-01", "G", r"\b(?:melakukan|mengalami|memberikan|mengadakan|melaksanakan)\s+(?:pe\w{3,}an|ke\w{3,}an)\b", CI,
      "nominalisasi; pakai verbanya langsung (mengukur, turun, memengaruhi)", 1),
     ("KK-01", "G", r"\bmembuktikan\b", CI, "cek kekuatan klaim: menunjukkan atau mengindikasikan bila buktinya statistik/korelasi", 1),
-    # Singkatan (references/singkatan.md)
+    # Singkatan (references/abbreviations.md)
     ("SG-01", "K", r"\b(?:di|ber|se|ke|ter|me[mn]?g?|pe[rn]?)[A-Z]{2,}\b|\b[A-Z]{2,}(?:nya|kan|an|lah|ku|mu)\b", 0,
      lambda c: "imbuhan dan singkatan dirangkai tanda hubung: "
      + re.sub(r"^([a-z]+)(?=[A-Z])|(?<=[A-Z])(?=[a-z]+$)", lambda m: (m.group(1) + "-") if m.group(1) else "-", c), 1),
@@ -564,7 +564,7 @@ def main(argv):
         return 1 if galat else 0
     if argv[0] == "--banding":
         if len(argv) != 3:
-            print("pemakaian: periksa.py --banding asli.md hasil.md")
+            print("pemakaian: check.py --banding asli.md hasil.md")
             return 2
         laporan = banding(*(baca(n) for n in argv[1:]))
         for jenis, ket in laporan:

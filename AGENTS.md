@@ -13,6 +13,7 @@
 
 - Tugas struktur, format, tata letak, atau artefak laprak/laporan/paper memuat skill `writing-lab-report`; untuk laporan codelab muat `writing-codelab`. Untuk prosa laporan, muat `prose-id` (dasar) lalu `prose-academic` (ekstensi lokal). Profil paper, riset sumber, dan gerbang review ada di `meta/skills/writing-lab-report/references/`; profil codelab dan PPPBD ada di `meta/skills/writing-codelab/references/`. Semua skill tinggal di `meta/skills/` dan ditautkan dari `.agents/skills/`; jalankan `python3 scripts/check-skills.py` setelah mengubahnya.
 - Gunakan `lab-report 0.5.0` dan `codelab 0.2.0`: page number polos di tengah, cover paper tanpa nomor, TOC saja, identitas codelab inline, code block Zebraw, diagram fletcher, dan tanpa bagian meta checklist (`Cocokkan kode akhir`, `Ringkasan penugasan`, `Tabel sembilan konsep`, `Batas hasil praktikum`, duplikasi `Lampiran`).
+- Untuk esai, tesis, dan disertasi: gunakan `writing-essay`, `writing-thesis`, atau `writing-dissertation`. Semuanya mengonsumsi `prose-id` (dasar Indonesia) dan `prose-academic` (termasuk aturan akademik Inggris); pilih bahasa keluaran sesuai tugas atau venue.
 - Jangan mengubah folder pertemuan lain saat mengerjakan satu laporan; tulis hanya di folder pertemuan yang menjadi scope.
 
 ## Naming convention
