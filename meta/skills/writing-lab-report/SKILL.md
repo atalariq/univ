@@ -75,7 +75,8 @@ verification limits. Every bibliography entry must be cited.
 ### 3. Draft
 
 Use the `prose-id` skill first, then `prose-academic` for academic Kuliah
-prose. Explain mechanisms in prose; no What/Why/How
+prose; for English output use the English academic reference in
+`prose-academic`. Explain mechanisms in prose; no What/Why/How
 labels, no document narration, no stock AI phrases. Keep technical terms in
 English where natural. Add the visual before a dense section becomes a wall of
 text.

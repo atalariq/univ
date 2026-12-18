@@ -71,7 +71,7 @@ Screenshots must come from a run you actually observed.
 
 ### 3. Draft
 
-Use `prose-id` and `prose-academic` for the prose. Explain mechanisms in
+Use `prose-id` and `prose-academic` for the prose (the latter also carries the English academic reference when the report is in English). Explain mechanisms in
 paragraphs; keep technical terms in English where natural. Each numbered step
 contains one task, the exact file path, the code or action, and a concrete
 check so the reader knows what should appear or compile.

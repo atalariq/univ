@@ -84,7 +84,7 @@ pertama.
   menentukan lain: *deep learning*, *stakeholder*.
 - **Serapan yang sudah ada di KBBI** ditulis tegak: mikrokontroler, sensor, prevalensi.
 - **Dengan singkatan:** *Internet of Things* (IoT); kecerdasan buatan (*artificial intelligence*,
-  AI). Aturan singkatan ada di `singkatan.md`.
+  AI). Aturan singkatan ada di `abbreviations.md`.
 - **Imbuhan Indonesia pada kata asing** memakai tanda hubung: di-*upload*. Bila padanannya
   hidup, pakai padanannya: diunggah.
 
