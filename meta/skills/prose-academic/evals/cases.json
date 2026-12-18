@@ -1,5 +1,5 @@
 {
-  "skill": "prosa-akademik",
+  "skill": "prose-academic",
   "catatan": "Setiap kasus berisi prompt pengguna dan kriteria lulus. Kolom opsional: bahan (teks yang angka, sitasi, dan kutipannya wajib bertahan di jawaban), harus_ada dan tidak_boleh_ada (regex yang dicek otomatis). Kriteria dinilai manusia atau model penilai terhadap rubrik; tidak ada runner otomatis di repo ini. Semua nama, angka, dan rujukan fiktif.",
   "cases": [
     {

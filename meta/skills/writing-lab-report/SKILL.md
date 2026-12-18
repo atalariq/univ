@@ -1,19 +1,19 @@
 ---
-name: lab-report
+name: writing-lab-report
 description: >-
-  Automate Indonesian lab reports, codelabs, papers, and coursework reports in
-  Typst. Use when a task mentions laprak, laporan praktikum, codelab, paper,
-  PPWL, PPPBD, Typst report, or revising an existing report. Orchestrates
-  profile selection, claim-evidence mapping, visual layout, review, compile,
-  and artifact handoff. For prose-only editing without report structure, use
-  prosa-akademik.
+  Automate Indonesian lab reports, papers, and coursework reports in Typst. Use
+  when a task mentions laprak, laporan praktikum, paper, PPWL, Typst report, or
+  revising an existing report. Orchestrates profile selection, claim-evidence
+  mapping, visual layout, review, compile, and artifact handoff. For codelab
+  reports use writing-codelab; for prose-only editing use prose-id and
+  prose-academic.
 license: MIT
 compatibility: Requires Typst 0.15+ and the @atalariq/lab-report 0.5.0 or codelab 0.2.0 package.
 metadata:
   version: "0.6.0"
 ---
 
-# Lab report
+# Writing lab report
 
 This is the single entry point for report work. Load it before reading or
 writing report files. It selects the course profile, loads the matching
@@ -40,10 +40,12 @@ Choose the profile from the course config and the requested deliverable.
 
 | Profile | Use | Structure | Code | Outline | Read first |
 | --- | --- | --- | --- | --- | --- |
-| `codelab` | guided practicum, PPPBD | steps, checks, screenshots, `Penutup` | Zebraw, line numbers, zebra | none | `references/codelab.md` |
 | `paper` | PPWL and course report | Pendahuluan, Teori, Metode, Hasil, Penutup | Zebraw, line numbers, zebra | TOC only | `references/course-specific/ppwl.md` |
 | `article` | journal/conference draft | abstract, intro, related, method, results, discussion, conclusion | plain listing, optional numbers | venue style | `references/course-specific/_template.md` |
 | `docs` | how-to/reference/explanation | Diátaxis type, topic-based | code samples, copy button, no numbers | nav/TOC | — |
+
+For codelab reports, use `writing-codelab`; it loads this skill for the shared
+pipeline and gates and adds the codelab profile and PPPBD course config.
 
 For `paper`, do not add `Daftar Gambar` or `Daftar Tabel` unless there are more
 than five figure/table entries; combine them into one page if needed. The
@@ -72,7 +74,8 @@ verification limits. Every bibliography entry must be cited.
 
 ### 3. Draft
 
-Use the `prosa-akademik` skill. Explain mechanisms in prose; no What/Why/How
+Use the `prose-id` skill first, then `prose-academic` for academic Kuliah
+prose. Explain mechanisms in prose; no What/Why/How
 labels, no document narration, no stock AI phrases. Keep technical terms in
 English where natural. Add the visual before a dense section becomes a wall of
 text.
@@ -125,8 +128,9 @@ not a layout pass.
 
 ## Automatic workflow
 
-- This skill is the only report entry the user needs. The profile references,
-  `prosa-akademik`, and `references/review.md` are loaded by the pipeline.
+- This skill is the report entry for lab reports and papers; for codelab reports
+  use `writing-codelab`. The profile references, `prose-id`, `prose-academic`,
+  and `references/review.md` are loaded by the pipeline.
 - `AGENTS.md` in the report workspace tells every agent to load this skill
   before touching a report file.
 - `/laprak` is an optional shortcut; it is not required.
@@ -144,13 +148,13 @@ not a layout pass.
 
 - `references/typst-reference.md` — package API and pitfalls.
 - `references/compile-gate.md` — pre-compile checks and layout QA.
-- `references/codelab.md` — codelab profile (steps, checks, screenshots).
 - `references/review.md` — final quality gate.
 - `references/research.md` — source hierarchy and claim-to-citation map.
 - `references/language-rules.md` — Indonesian register and terminology.
 - `references/failure-modes.md` — patterns that produce bad reports.
 - `references/screenshot-splitting.md` — cropping long screenshots.
-- `references/course-specific/` — course overrides (PPWL, PPPBD, template).
+- `references/course-specific/` — course overrides (PPWL and template; PPPBD
+  codelab profile lives in `writing-codelab`).
 - Diátaxis (tutorial, how-to, reference, explanation) for document modes.
 - DITA topic-based authoring for reusable content; do not implement DITA XML
   unless the deliverable requires it.

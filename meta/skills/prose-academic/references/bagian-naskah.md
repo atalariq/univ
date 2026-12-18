@@ -27,7 +27,7 @@ angka, lalu implikasi. Biasanya 150 sampai 250 kata dengan tiga sampai lima kata
 - Hasil ditulis dengan angka yang ada di naskah, bukan "hasil menunjukkan peningkatan".
 - Abstrak bahasa Inggris adalah terjemahan yang setara, bukan ringkasan lain. Periksa
   angkanya: koma desimal Indonesia menjadi titik dalam bahasa Inggris.
-- Jangan membuka abstrak dengan pembuka kosmik (lihat `pola-ai.md`, AI-01).
+- Jangan membuka abstrak dengan pembuka kosmik (lihat katalog `pola-ai` di skill `prose-id`, AI-01).
 
 ## Pendahuluan
 
@@ -60,7 +60,7 @@ yang dilakukan penelitian ini.
   manusia atau hewan. Nomor persetujuan etik berasal dari pengguna; bila belum ada, tulis
   `[PERLU DATA: nomor persetujuan etik]`.
 - Bila AI dipakai untuk mengolah data atau menulis, beberapa penerbit meminta pengungkapan di
-  sini. Lihat `kontrak.md`.
+  sini. Lihat kontrak kerja di skill `prose-id`.
 
 ## Hasil dan pembahasan
 
