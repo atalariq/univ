@@ -1,0 +1,22 @@
+[
+  { "query": "buatkan slide presentasi UAS PPWL, minimalis, satu ide per slide", "should_trigger": true },
+  { "query": "bikin deck 8 slide untuk demo project Laravel", "should_trigger": true },
+  { "query": "susun pitch deck 5 menit untuk lomba startup", "should_trigger": true },
+  { "query": "slide seminar hasil penelitian ini masih kebanyakan teks, rapikan", "should_trigger": true },
+  { "query": "ubah storyboard video jadi slide presentasi Typst", "should_trigger": true },
+  { "query": "bikin presentasi kelompok tentang arsitektur microservices", "should_trigger": true },
+  { "query": "trim deck saya jadi 1 slide 1 ide, buang bullet yang tidak perlu", "should_trigger": true },
+  { "query": "buat slide kuliah untuk topik antrean dan cache", "should_trigger": true },
+  { "query": "bantu desain deck demo produk 3 menit yang ada visualnya", "should_trigger": true },
+  { "query": "make a minimalist 10-slide presentation from these notes", "should_trigger": true },
+  { "query": "buatkan cheatsheet UAS tiga kolom A4", "should_trigger": false },
+  { "query": "perbaiki laporan praktikum Typst pertemuan 12", "should_trigger": false },
+  { "query": "tulis esai argumentatif tentang pendidikan", "should_trigger": false },
+  { "query": "perbaiki error sintaks typst di slide.typ", "should_trigger": false },
+  { "query": "ringkas artikel ini jadi 5 poin untuk presentasi", "should_trigger": false },
+  { "query": "buat kartu flashcard Anki dari catatan ini", "should_trigger": false },
+  { "query": "ganti font dan numbering heading di dokumen .typ ini", "should_trigger": false },
+  { "query": "baca PDF slide dosen ini lalu buat catatan NOTES.md", "should_trigger": false },
+  { "query": "rapikan kalimat abstrak skripsi agar tidak kaku", "should_trigger": false },
+  { "query": "setup package typst lokal di ~/.local/share/typst/packages", "should_trigger": false }
+]

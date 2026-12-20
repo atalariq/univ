@@ -1,9 +1,9 @@
 # Usage
 
 Short operator guide for the Typst packages and the repo CLI. The agent skills
-in `meta/skills/` (`lab-report`, `prosa-akademik`, `cheatsheet`, `typst`) carry
+in `meta/skills/` (`writing-lab-report`, `writing-codelab`, `prose-academic`, `make-cheatsheet`, `make-slides`, `typst`) carry
 the full workflow; the API reference lives in
-`meta/skills/lab-report/references/typst-reference.md`.
+`meta/skills/writing-lab-report/references/typst-reference.md`.
 
 ## 1. Install
 
@@ -33,26 +33,27 @@ directory stays in `packages/`.
 | `codelab` | `0.2.0` (on `lab-report 0.5.0`) | `0.1.0` |
 | `code` | — | `0.1.0` (pairs with `lab-report 0.1.0`) |
 
-Course format and overrides: `meta/skills/lab-report/references/course-specific/`
-(`ppwl.md`, `pppbd.md`, `_template.md`).
+Course format and overrides: `meta/skills/writing-lab-report/references/course-specific/`
+(`ppwl.md`, `_template.md`). Codelab profile and PPPBD:
+`meta/skills/writing-codelab/references/codelab.md` and `pppbd.md`.
 
 ## 3. New report
 
-Ask the agent to write the report (it loads the `lab-report` skill), or scaffold
-a folder first:
+Ask the agent to write the report (it loads `writing-lab-report`, or
+`writing-codelab` for a codelab), or scaffold a folder first:
 
 ```bash
-bash meta/skills/lab-report/scripts/new-laporan.sh --help
-bash meta/skills/lab-report/scripts/new-laporan.sh \
+bash meta/skills/writing-lab-report/scripts/new-report.sh --help
+bash meta/skills/writing-lab-report/scripts/new-report.sh \
   --author 'Nama' --id 'NIM' --class 'Kelas' --course 'Matkul' \
   --course-code 'KODE' --lecturer 'Dosen' --meeting 8 --title 'Judul' \
   pertemuan-8-topik
 ```
 
 Without flags the script asks interactively (or reads one value per stdin
-line when stdin is not a TTY). It copies `references.yaml`, the logo asset,
-and writes `report.typ` from
-`meta/skills/lab-report/templates/report.typ`.
+line when stdin is not a TTY). It copies `references.yaml` (and the logo when
+present) and writes `report.typ` from
+`meta/skills/writing-lab-report/templates/report.typ`.
 
 ## 4. Pipeline
 
@@ -60,13 +61,15 @@ and writes `report.typ` from
    claim-evidence map.
 2. **Outline** — reader's outline: question per section plus the visual
    evidence it needs.
-3. **Sources** — follow `meta/skills/lab-report/references/research.md`.
-4. **Draft** — use the `prosa-akademik` skill: prose, not labels; every claim
+3. **Sources** — follow `meta/skills/writing-lab-report/references/research.md`.
+4. **Draft** — use `prose-id` then `prose-academic`: prose, not labels; every claim
    has evidence.
 5. **Compile and layout QA** — `typst compile report.typ report.pdf`, render
    every page with `typst compile report.typ 'page-{p}.png' --format png`,
-   inspect using `references/compile-gate.md`.
-6. **Review** — run the gate in `references/review.md` (profile-conditional:
+   inspect using
+   `meta/skills/writing-lab-report/references/compile-gate.md`.
+6. **Review** — run the gate in
+   `meta/skills/writing-lab-report/references/review.md` (profile-conditional:
    a codelab has no TOC and ends with `Penutup`).
 7. **Handoff** — copy the PDF to the submission location, record verification
    and remaining limits. Do not push.
@@ -82,9 +85,9 @@ python3 scripts/check-links.py .    # markdown links (also reference definitions
 python3 scripts/check-links.py . && python3 scripts/check-skills.py
 ```
 
-For prose checks on a draft (not the PDF): `python3
-meta/skills/prosa-akademik/scripts/periksa.py <file>` and
-`python3 meta/skills/prosa-akademik/scripts/periksa-gaya.py --ragam resmi
+For prose checks on a draft (not the PDF):
+`python3 meta/skills/prose-academic/scripts/check.py <file>` and
+`python3 meta/skills/prose-academic/scripts/check-style.py --ragam resmi
 <file>`.
 
 ## 6. Troubleshooting

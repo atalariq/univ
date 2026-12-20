@@ -2,6 +2,24 @@
 
 For language basics, see [basics.md](basics.md). For type inspection (`type()`, `repr()`), see [types.md](types.md). For state/context debugging, see [advanced.md](advanced.md).
 
+## First response to a compile error
+
+1. Run the compile command from the location that matches the file's root; copy the first error line, not the whole stack.
+2. Fix only that error and recompile. Later errors often disappear after the first syntax fix.
+3. Match the common non-math errors below; math-specific silent failures follow in the next section.
+
+| First error or symptom | Usual cause | First move |
+|---|---|---|
+| `unknown variable: X` | Typo, case, scope, or missing import | Check the binding and imports; search the local API index for API names. |
+| `unknown symbol modifier` | Wrong math symbol path | Paste the literal Unicode glyph or search API names (`caron`, not `check`). |
+| `expected content, found string` (or reverse) | String used where content is required, or vice versa | Embed a string with `[#str-var]` in markup; use `str(...)` when a string is required. |
+| `expected closing delimiter` / unclosed block | Unbalanced `[]`, `()`, `{}`, or fenced raw | Check the reported line and the nearest enclosing call; fix the first open delimiter. |
+| `file not found` / `would escape the project root` | Path resolves from the `.typ` file and points outside `--root` | Move the asset under the root or compile with `--root .` from a common ancestor. |
+| `missing argument: body` with a trailing content block | Required positional argument passed by name, so the trailing block does not bind | Pass required positional arguments positionally before `[...]`, or pass the body explicitly. |
+| `set`/`show` rule has no effect | Rule appears after the content it targets or misses the selector | Move the rule before the content or scope it with a block. |
+| `can only be used when context is known` | The expression needs layout or document context | Wrap it in `context { ... }` or restructure where context is available. |
+| Compiles cleanly but the page looks wrong | Silent layout, math binding, or glyph problem | Render the page to PNG and inspect; start with the traps below. |
+
 ## Common Errors & Symbol Gotchas (0.15)
 
 Recurring failures hit when authoring math-heavy documents. Each cost a compile cycle; listed with the exact error and the fix.
@@ -89,6 +107,13 @@ When unsure which of several markup variants renders correctly (e.g. the subscri
 ```bash
 printf 'A: $cal(S)_"loc"[x]$\nB: $cal(S)_("loc")[x]$\n' > /tmp/t.typ
 typst compile --root / /tmp/t.typ /tmp/t.png --ppi 150 && echo done   # then read /tmp/t.png
+```
+
+For a pure expression probe that needs no document or scratch file, use `typst eval` (0.15+):
+
+```bash
+typst eval 'type(1 + 2)'
+typst eval '1 + 2 == 3'
 ```
 
 ## Agent Verification Methods

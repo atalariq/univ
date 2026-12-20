@@ -59,6 +59,19 @@ typst init @local/my-template:0.1.0 draft --package-path ./packages
 
 Use `@local/...` with `--package-path` when testing templates before publication.
 
+## Review rendering
+
+Use PDF for the deliverable and page exports for visual inspection. Write review images to a scratch directory or `dist/` (ignored), not next to source files.
+
+```bash
+typst compile doc.typ out.pdf
+typst compile doc.typ "page-{p}.png" -f png --pages 1-3 --ppi 144
+# Optional contact sheet with ImageMagick:
+magick montage page-*.png -thumbnail 480x -tile 4x -geometry +6+6 contact.png
+```
+
+`pdftotext` and `typst eval --in` inspect text/structure without images; use PNG when layout, clipping, headers, footers, or page breaks matter. See [debug.md](debug.md) for the verification matrix. For presentation content and slide-specific review, use `make-slides`.
+
 ## Gotchas
 
 - `-` means stdin for input and stdout for output, but writing PDF/PNG bytes to a terminal is rarely useful.

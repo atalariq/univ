@@ -14,6 +14,8 @@
   { "query": "rapikan kalimat pembahasan laporan supaya tidak terasa AI", "should_trigger": false },
   { "query": "tulis latar belakang skripsi tentang sistem rekomendasi", "should_trigger": false },
   { "query": "buatkan slide presentasi tentang arsitektur microservices", "should_trigger": false },
+  { "query": "bikin deck presentasi minimalis 6 slide dari catatan ini", "should_trigger": false },
+  { "query": "susun pitch deck 5 menit untuk lomba", "should_trigger": false },
   { "query": "ubah PDF modul menjadi A4 portrait", "should_trigger": false },
   { "query": "ringkas artikel ini jadi 5 poin untuk presentasi", "should_trigger": false },
   { "query": "baca PDF slide ini lalu buat catatan di NOTES.md", "should_trigger": false },

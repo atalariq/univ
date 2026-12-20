@@ -24,9 +24,11 @@ Skills live in `meta/skills/`; `.agents/skills/<name>` links to them:
 
 | Skill | Role |
 |---|---|
-| `lab-report` | Orchestrator laporan Typst: profil, riset, draft, layout QA, review, handoff. |
-| `prosa-akademik` | Prosa akademik Indonesia: kaidah, anti-slop, kontrak integritas, periksa otomatis. |
-| `cheatsheet` | Cheatsheet ujian padat siap cetak (Typst, 3 kolom, A4). |
+| `writing-lab-report` | Orchestrator laporan Typst: profil, riset, draft, layout QA, review, handoff. |
+| `writing-codelab` | Laporan codelab PPPBD di atas `lab-report`: langkah, kode, figur hasil. |
+| `prose-academic` | Prosa akademik Indonesia: kaidah, anti-slop, kontrak integritas, periksa otomatis. |
+| `make-cheatsheet` | Cheatsheet ujian padat siap cetak (Typst, 3 kolom, A4). |
+| `make-slides` | Slide presentasi dan pitch deck minimalis (Typst, satu ide per slide). |
 | `typst` | Skill Typst umum (vendored, MIT). |
 
 ## Quick start

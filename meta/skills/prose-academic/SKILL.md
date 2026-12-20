@@ -45,8 +45,8 @@ Indonesia mentah-mentah ke bahasa yang belum diperiksa.
    akademik Kuliah. Untuk prosa umum, kembali ke `prose-id`.
 3. **Skill terkait:** `writing-lab-report` untuk struktur dan format laporan
    praktikum/paper; `writing-codelab` untuk codelab; `typst` untuk sintaks
-   Typst; `cheatsheet` untuk cheatsheet. Skill tersebut memakai `prose-id` dan
-   ekstensi ini untuk prosanya.
+   Typst; `make-cheatsheet` untuk cheatsheet; `make-slides` untuk slide
+   presentasi. Skill tersebut memakai `prose-id` dan ekstensi ini untuk prosanya.
 
 ## Batas ranah
 
@@ -56,7 +56,8 @@ Indonesia mentah-mentah ke bahasa yang belum diperiksa.
 | Naskah akademik, laporan praktikum, paper, skripsi | `prose-id` lalu `prose-academic` |
 | Struktur/tata letak laporan praktikum atau paper | `writing-lab-report` |
 | Laporan codelab PPPBD | `writing-codelab` |
-| Cheatsheet UAS | `cheatsheet` |
+| Cheatsheet UAS | `make-cheatsheet` |
+| Slide presentasi atau pitch deck | `make-slides` |
 | Suara pribadi penulis | profil pribadi di luar repo ini; bukan ranah ekstensi akademik |
 
 ## Mode kerja

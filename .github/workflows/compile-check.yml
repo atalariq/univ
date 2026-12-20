@@ -45,7 +45,7 @@ jobs:
         working-directory: meta/template/typst/packages/code/0.1.0
       - name: Scaffold and compile a paper-style report
         run: |
-          bash meta/skills/lab-report/scripts/new-laporan.sh \
+          bash meta/skills/writing-lab-report/scripts/new-report.sh \
             --author 'CI Test' --id '1/000/SV/0000' --class A1 \
             --course 'Matkul Test' --course-code MT --lecturer 'Dr Test' \
             --meeting 1 --title 'Judul Test' ci-scaffold-test

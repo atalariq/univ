@@ -16,6 +16,11 @@
 - Untuk esai, tesis, dan disertasi: gunakan `writing-essay`, `writing-thesis`, atau `writing-dissertation`. Semuanya mengonsumsi `prose-id` (dasar Indonesia) dan `prose-academic` (termasuk aturan akademik Inggris); pilih bahasa keluaran sesuai tugas atau venue.
 - Jangan mengubah folder pertemuan lain saat mengerjakan satu laporan; tulis hanya di folder pertemuan yang menjadi scope.
 
+## Slide dan cheatsheet
+
+- Untuk slide presentasi, deck demo, atau pitch deck: muat `make-slides`. Untuk cheatsheet ujian: muat `make-cheatsheet`. Keduanya tinggal di `meta/skills/` dan ditautkan dari `.agents/skills/`.
+- `make-slides` memakai `typst` untuk sintaks dan kompilasi, `prose-id` (lalu `prose-academic` bila perlu) untuk teks Indonesia. Simpan sumber `slides.typ` di folder target; PDF hasil kompilasi ke `dist/` yang di-ignore. Jangan menyalin atau mengubah materi dosen.
+
 ## Naming convention
 
 Aturan yang mengikat ada di `README.md` bagian Konvensi. Bagian di bawah ini

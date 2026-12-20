@@ -1,8 +1,8 @@
 ---
-name: cheatsheet
+name: make-cheatsheet
 license: MIT
 description: >-
-  Menyusun cheatsheet ujian padat yang siap cetak dari materi kuliah di repositori Kuliah. Gunakan saat pengguna meminta membuat, merevisi, merapikan, memadatkan, atau memperbaiki cheatsheet UAS/UTS, contekan belajar, ringkasan ujian, atau cheatsheet Typst agar muat satu lembar A4 bolak-balik. Skill ini mengatur pemilihan materi, kepadatan, tata letak tiga kolom, dan verifikasi cetak; bukan untuk membuat laporan praktikum atau paper, bukan pengganti skill typst untuk sintaks umum, dan bukan penyuntingan prosa di luar cheatsheet.
+  Menyusun cheatsheet ujian padat yang siap cetak dari materi kuliah di repositori Kuliah. Gunakan saat pengguna meminta membuat, merevisi, merapikan, memadatkan, atau memperbaiki cheatsheet UAS/UTS, contekan belajar, ringkasan ujian, atau cheatsheet Typst agar muat satu lembar A4 bolak-balik. Skill ini mengatur pemilihan materi, kepadatan, tata letak tiga kolom, dan verifikasi cetak; bukan untuk slide presentasi (gunakan make-slides), bukan untuk membuat laporan praktikum atau paper, bukan pengganti skill typst untuk sintaks umum, dan bukan penyuntingan prosa di luar cheatsheet.
 compatibility: Membutuhkan bash, typst CLI, pdfinfo, pdftotext, dan python3.
 ---
 
@@ -15,7 +15,7 @@ Satu pekerjaan: menyusun cheatsheet ujian yang padat dan siap cetak dari materi 
 - Baca materi sebelum menulis: `NOTES.md`, catatan pertemuan `pXX-*/NOTES.md`, slide lokal (`pdftotext -layout`), dan dokumen pendukung di folder mata kuliah.
 - Tulis hanya ke target yang diminta, biasanya `semester-3/<mata-kuliah>/pxx-uas-cheatsheet/cheatsheet.typ`. Jangan menyentuh folder pertemuan lain atau mata kuliah lain.
 - Asumsikan pengguna belum membaca materi aslinya. Jelaskan istilah, peran, mekanisme, dan alasan di balik keputusan; jangan hanya menebalkan kata kunci.
-- Untuk sintaks Typst yang tidak jelas, baca skill `typst`. Untuk penyuntingan bahasa Indonesia, ikuti `prose-id`.
+- Untuk sintaks Typst yang tidak jelas, baca skill `typst`. Untuk penyuntingan bahasa Indonesia, ikuti `prose-id`. Untuk slide presentasi, gunakan `make-slides`; jangan mengubah cheatsheet menjadi deck.
 
 ## Default tampilan
 
@@ -47,7 +47,7 @@ Untuk studi kasus, batasi 2–3 contoh mini yang menunjukkan pola memilih dan me
 1. Tentukan cakupan ujian dan target file. Jika belum ada target, cari `pxx-uas-cheatsheet/cheatsheet.typ` di folder mata kuliah.
 2. Baca materi yang relevan. Untuk PDF lokal, ekstrak dengan `pdftotext -layout`. Catat istilah, rumus, peran, langkah proses, dan trade-off yang mudah tertukar.
 3. Tulis cheatsheet dengan urutan yang mudah dipindai. Mulai dari fondasi, lalu framework/metode/topik, lalu perbandingan, contoh singkat, dan jebakan ujian.
-4. Kompilasi dan jalankan `scripts/check-cheatsheet.sh` pada file target. Perbaiki halaman, kolom kosong, tabel, atau teks yang terpotong.
+4. Kompilasi dan jalankan `bash .agents/skills/make-cheatsheet/scripts/check-cheatsheet.sh` pada file target. Perbaiki halaman, kolom kosong, tabel, atau teks yang terpotong.
 5. Baca hasil render (PNG/PDF) sebelum menyerahkan. Periksa hierarki, keterbacaan, dan apakah masih ada ruang kosong berlebihan.
 
 ## Verifikasi
@@ -55,7 +55,7 @@ Untuk studi kasus, batasi 2–3 contoh mini yang menunjukkan pola memilih dan me
 Jalankan dari akar repositori:
 
 ```bash
-bash .agents/skills/cheatsheet/scripts/check-cheatsheet.sh \
+bash .agents/skills/make-cheatsheet/scripts/check-cheatsheet.sh \
   semester-3/<mata-kuliah>/pxx-uas-cheatsheet/cheatsheet.typ
 ```
 

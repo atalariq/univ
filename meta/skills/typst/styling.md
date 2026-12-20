@@ -110,6 +110,8 @@ Prefer SVG for diagrams (scales cleanly), PNG/JPG for photos. Use `fit: "contain
 #set text(font: "Fira Code", size: 9pt)                 // Monospace for code
 ```
 
+Give a fallback chain when a document contains glyphs outside the primary font; Typst picks the first font that supplies a glyph, and missing glyphs show as tofu even after a clean compile.
+
 ```bash
 # List available fonts
 typst fonts
