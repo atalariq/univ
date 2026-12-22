@@ -6,6 +6,7 @@ description: >-
   English academic rules. Use for argumentative essays, coursework essays,
   academic op-eds, or essay revisions (esai, esai akademik, esai argumentatif).
   Not for lab reports, theses, dissertations, or research papers.
+compatibility: Works in any chat; no shell or Typst needed. Uses prose-academic and prose-id when those skills are available.
 license: MIT
 metadata:
   version: "0.1.0"

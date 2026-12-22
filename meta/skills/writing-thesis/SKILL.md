@@ -7,6 +7,7 @@ description: >-
   chapter drafting, literature review, methods, results, discussion, abstract,
   revisions, or defense preparation (skripsi, tesis S1, proposal skripsi). Not
   for lab reports, codelabs, essays, or a doctoral dissertation.
+compatibility: Works in any chat; no shell or Typst needed. Uses prose-academic and prose-id when those skills are available.
 license: MIT
 metadata:
   version: "0.1.0"

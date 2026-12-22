@@ -166,3 +166,14 @@ not a layout pass.
 - No module references or process docs in the PDF.
 - No AI-slop, no decorative filler, no meta checklist sections.
 - No push.
+
+## Gotchas
+
+- A successful `typst compile` is not a layout pass; render every page and
+  inspect overflow, orphan headers, and half-empty pages.
+- `par.spacing: 0pt` makes paragraph boundaries overlap with Times New Roman;
+  use 0.65em instead of copying LaTeX's `\parskip 0pt` literally.
+- Do not copy module wording, meta checklist sections, or `module_pN`
+  references into the PDF; the report must stand alone.
+- Zebraw uses PDF artifacts for line numbers; keep copied code clean and split
+  blocks over roughly 35–40 lines so they do not break across pages.

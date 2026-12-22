@@ -27,10 +27,11 @@ presentations, project demos, seminar talks, and pitch decks.
   technical English. Use one language and term per deck.
 - Use `make-cheatsheet` for A4 exam sheets, `writing-lab-report` or
   `writing-codelab` for reports. Slides are not reports or cheatsheets.
-- Read the source first: `NOTES.md`, `TASK.md`, `STORYBOARD.md`, module PDFs
-  (`pdftotext -layout`), code, tests, screenshots. Never invent numbers,
-  versions, data, quotes, or screenshots. Do not edit source material or files
-  outside the requested course/deck folder.
+- Read the source first: `NOTES.md`, `TASK.md`, `STORYBOARD.md`, module PDFs,
+  code, tests, screenshots. For source PDFs, load the shared `read-pdf` skill;
+  report when it or its tools are unavailable. Never invent numbers, versions,
+  data, quotes, or screenshots. Do not edit source material or files outside
+  the requested course/deck folder.
 - Write to the target folder the task names. If no target is named, use the
   course's `pxx-uas/` folder when it exists and name the file `slides.typ`;
   otherwise ask for the folder. Keep generated PDFs in `dist/` (git-ignored),

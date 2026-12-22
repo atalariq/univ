@@ -7,6 +7,7 @@ description: >-
   theoretical framing, methodology, findings, contribution, publication
   planning, and defense preparation (disertasi, tesis S2, proposal riset). Not
   for undergraduate theses, lab reports, or short essays.
+compatibility: Works in any chat; no shell or Typst needed. Uses prose-academic and prose-id when those skills are available.
 license: MIT
 metadata:
   version: "0.1.0"
