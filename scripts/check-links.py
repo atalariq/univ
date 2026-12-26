@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Periksa tautan relatif di semua berkas markdown.
+"""Periksa tautan relatif dan larangan wikilink di semua berkas markdown.
 
 Dipakai lewat `mise run links`. Keluar dengan kode 1 kalau ada tautan yang
-menunjuk ke berkas atau folder yang tidak ada.
+menunjuk ke berkas atau folder yang tidak ada, atau kalau ada `[[wikilink]]`.
 """
 
 from __future__ import annotations
@@ -13,6 +13,8 @@ from pathlib import Path
 
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 REF_LINK = re.compile(r"^\[[^\]]+\]:\s*(\S+)", re.M)
+WIKILINK = re.compile(r"\[\[[^\]\n]+\]\]")
+FENCED_CODE = re.compile(r"(?m)^[ \t]*(`{3,}|~{3,})[^\n]*\n.*?\n[ \t]*\1[ \t]*$", re.S)
 CODE_SPAN = re.compile(r"`[^`\n]*`")
 
 
@@ -25,13 +27,18 @@ def iter_markdown(root: Path):
         yield path
 
 
-def check(root: Path) -> int:
+def check(root: Path) -> tuple[int, int]:
     missing = 0
+    wikilinks = 0
     for md in sorted(iter_markdown(root)):
         try:
-            text = CODE_SPAN.sub("", md.read_text(encoding="utf-8"))
+            raw = md.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             continue
+        text = CODE_SPAN.sub("", FENCED_CODE.sub("", raw))
+        for wl in WIKILINK.findall(text):
+            print(f"{md.relative_to(root)}: wikilink dilarang: {wl}")
+            wikilinks += 1
         targets = LINK.findall(text) + REF_LINK.findall(text)
         for target in targets:
             target = target.strip("<>")
@@ -44,16 +51,16 @@ def check(root: Path) -> int:
             if not resolved.exists():
                 print(f"{md.relative_to(root)}: {target}")
                 missing += 1
-    return missing
+    return missing, wikilinks
 
 
 def main() -> int:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
-    missing = check(root)
-    if missing:
-        print(f"\n{missing} tautan rusak")
+    missing, wikilinks = check(root)
+    if missing or wikilinks:
+        print(f"\n{missing} tautan rusak, {wikilinks} wikilink dilarang")
         return 1
-    print("semua tautan relatif hidup")
+    print("semua tautan relatif hidup (0 wikilink)")
     return 0
 
 

@@ -1,0 +1,22 @@
+[
+  { "query": "bantu susun proposal skripsi S1 tentang optimasi query PostgreSQL pada aplikasi akademik", "should_trigger": true },
+  { "query": "buatkan outline Bab I sampai Bab V skripsi teknik informatika beserta pertanyaan tiap bab", "should_trigger": true },
+  { "query": "sintesis tinjauan pustaka Bab II skripsi saya secara tematik dari 8 paper yang sudah saya kumpulkan", "should_trigger": true },
+  { "query": "draf bagian metodologi Bab III skripsi untuk studi komparatif arsitektur REST dan GraphQL", "should_trigger": true },
+  { "query": "review Bab IV hasil dan pembahasan skripsi ini, pastikan klaim tidak melampaui data pengujian", "should_trigger": true },
+  { "query": "buatkan abstrak dwibahasa Indonesia dan Inggris untuk skripsi S1 saya dari ringkasan hasil berikut", "should_trigger": true },
+  { "query": "siapkan cue card dan daftar pertanyaan penguji untuk persiapan sidang pendadaran skripsi besok", "should_trigger": true },
+  { "query": "help me frame the research gap, objectives, and scope for my undergraduate thesis on mobile accessibility", "should_trigger": true },
+  { "query": "draft the literature review chapter of my bachelor's thesis comparing static and dynamic code analysis tools", "should_trigger": true },
+  { "query": "audit my undergraduate thesis methods chapter for reproducibility and alignment with the research question", "should_trigger": true },
+  { "query": "tulis esai argumentatif 1.500 kata untuk tugas UTS tentang regulasi AI di pendidikan", "should_trigger": false },
+  { "query": "rancang proposal disertasi S3 dengan kontribusi teoretis baru di bidang federated learning", "should_trigger": false },
+  { "query": "susun rencana publikasi untuk disertasi berbasis artikel jurnal internasional Q1", "should_trigger": false },
+  { "query": "buatkan laporan praktikum Typst pertemuan 12 dengan template lab-report 0.5.0", "should_trigger": false },
+  { "query": "tulis laporan codelab Kotlin untuk praktikum PPPBD pertemuan 6", "should_trigger": false },
+  { "query": "rapikan kalimat pasif dan ejaan EYD V di dua paragraf abstrak ini saja, jangan ubah strukturnya", "should_trigger": false },
+  { "query": "buatkan dek slide 10 halaman untuk presentasi seminar hasil skripsi", "should_trigger": false },
+  { "query": "perbaiki error typst unknown variable dan penomoran bab di template skripsi.typ", "should_trigger": false },
+  { "query": "bikin cheatsheet ujian akhir tiga kolom untuk mata kuliah Metodologi Penelitian", "should_trigger": false },
+  { "query": "tulis artikel blog populer menjelaskan hasil skripsi saya untuk pembaca umum", "should_trigger": false }
+]

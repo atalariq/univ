@@ -20,6 +20,7 @@
 
 - Untuk slide presentasi, deck demo, atau pitch deck: muat `make-slides`. Untuk cheatsheet ujian: muat `make-cheatsheet`. Keduanya tinggal di `meta/skills/` dan ditautkan dari `.agents/skills/`.
 - `make-slides` memakai `typst` untuk sintaks dan kompilasi, `prose-id` (lalu `prose-academic` bila perlu) untuk teks Indonesia. Simpan sumber `slides.typ` di folder target; PDF hasil kompilasi ke `dist/` yang di-ignore. Jangan menyalin atau mengubah materi dosen.
+- Untuk audit deck PDF atau repositori secara lokal, jalankan `scripts/audit-deck.sh <file.pdf>` (atau pilih agen yang memiliki akses shell) sebelum membagi tugas ke subagen riset read-only agar metrik halaman, font, dan pratinjau teks sudah tersedia.
 
 ## Naming convention
 
@@ -61,6 +62,10 @@ Kode praktikum tidak disimpan di repo ini. Lokasinya dideklarasikan di `AGENTS.m
 
 - `semester-3/ppwl-praktikum-pemrograman-web-lanjut/AGENTS.md`
 - `semester-3/pppbd-praktikum-pemrograman-perangkat-bergerak-dasar/AGENTS.md`
+- `semester-4/padm-praktikum-animasi-dan-desain-multimedia/AGENTS.md`
+- `semester-4/pal-proyek-aplikasi-lanjut/AGENTS.md`
+- `semester-4/pppl-praktikum-pengujian-perangkat-lunak/AGENTS.md`
+- `semester-4/psait-praktikum-sistem-administrasi-dan-informasi-terdistribusi/AGENTS.md`
 
 Baca file itu sebelum menyentuh kode. Jangan menyalin kode ke repo ini.
 

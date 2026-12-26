@@ -1,6 +1,6 @@
 # PDPL Pertemuan 7 (Sabtu, 3 Oktober 2026)
 
-> Lanjutan dari pertemuan sebelumnya: [[./p6-user-interface-development.md|P6 - User Interface Development]]
+> Lanjutan dari pertemuan sebelumnya: [P6 - User Interface Development](../p06-user-interface-development/NOTES.md)
 
 ## Design Process & Design Thinking
 

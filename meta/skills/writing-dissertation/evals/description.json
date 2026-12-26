@@ -1,0 +1,22 @@
+[
+  { "query": "bantu rumuskan kebaruan dan kontribusi teoretis untuk proposal disertasi S3 di bidang keamanan siber", "should_trigger": true },
+  { "query": "susun kerangka bab tesis S2 tentang adopsi sistem informasi kesehatan di rumah sakit daerah", "should_trigger": true },
+  { "query": "sintesis perdebatan literatur untuk Bab II disertasi doktoral saya dengan menonjolkan celah metodologis", "should_trigger": true },
+  { "query": "audit desain penelitian dan validitas internal pada bab metodologi disertasi ini sebelum sidang kelayakan", "should_trigger": true },
+  { "query": "buatkan peta publikasi tiga artikel jurnal untuk disertasi berbasis publikasi agar tidak terjadi salami slicing", "should_trigger": true },
+  { "query": "help me structure a PhD dissertation proposal with research questions, theoretical framework, and rival explanations", "should_trigger": true },
+  { "query": "review the discussion chapter of my doctoral dissertation to check whether the conclusion overclaims beyond the data", "should_trigger": true },
+  { "query": "prepare a pre-defense examiner audit and list likely methodological challenges for my master's thesis defense", "should_trigger": true },
+  { "query": "draft the literature synthesis section of my PhD dissertation comparing competing theories of organizational trust", "should_trigger": true },
+  { "query": "map my master's dissertation chapters so every sub-question links clearly to method, evidence, and contribution", "should_trigger": true },
+  { "query": "bantu susun proposal skripsi S1 tentang sistem rekomendasi buku perpustakaan kampus", "should_trigger": false },
+  { "query": "siapkan persiapan sidang pendadaran skripsi sarjana saya minggu depan", "should_trigger": false },
+  { "query": "tulis esai argumentatif 1.200 kata tentang etika pengawasan digital untuk tugas kuliah", "should_trigger": false },
+  { "query": "buatkan laporan praktikum PPWL pertemuan 14 dengan format paper lab-report", "should_trigger": false },
+  { "query": "lanjutkan laporan codelab PPPBD dengan bukti screenshot emulator", "should_trigger": false },
+  { "query": "cek ejaan dan potong frasa klise AI di paragraf bahasa Inggris ini saja", "should_trigger": false },
+  { "query": "buatkan slide presentasi 12 halaman untuk sidang terbuka promosi doktor", "should_trigger": false },
+  { "query": "atur layout dua kolom, header halaman, dan bibliography BibLaTeX di file dissertation.typ", "should_trigger": false },
+  { "query": "susun cheatsheet ujian komprehensif dua kolom A4 untuk mata kuliah Statistika Lanjut", "should_trigger": false },
+  { "query": "tulis postingan LinkedIn singkat untuk mengumumkan kelulusan sidang tesis saya", "should_trigger": false }
+]

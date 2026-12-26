@@ -9,7 +9,7 @@ description: >-
   or converting Markdown/LaTeX to Typst. Not for slide story or deck design
   (use make-slides), report structure (use writing-lab-report or
   writing-codelab), or exam sheets (use make-cheatsheet).
-compatibility: Targets Typst 0.15+ (the repo pins 0.15.1). Python 3 is needed for the bundled search and validation scripts; poppler-utils helps with PDF text and page checks when available.
+compatibility: Targets Typst 0.15+ (the repo pins 0.15.1). Python 3 stdlib is sufficient for the bundled search and validation scripts (markdown-it-py optional); poppler-utils helps with PDF text and page checks when available.
 ---
 
 # Typst
@@ -154,9 +154,9 @@ owning skill's template instead of building a lookalike.
 | [query-export.typ](examples/query-export.typ) | Metadata export or multi-pass page counts | [query.md](query.md) |
 | [package-example/](examples/package-example/) | A minimal publishable package | [package.md](package.md) |
 
-The examples and docs are checked by `scripts/validate-examples.py` when
-`markdown-it-py` is available; that script skips snippets with unresolved
-files or preview packages, so it is not proof every snippet runs.
+The examples and docs are checked by `scripts/validate-examples.py` using
+Python stdlib (`markdown-it-py` optional); that script skips snippets with
+unresolved files or preview packages, so it is not proof every snippet runs.
 
 ## Fast error triage
 

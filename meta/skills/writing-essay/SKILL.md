@@ -21,8 +21,8 @@ prose skills.
 ## Base skills
 
 1. Load `prose-academic` first for academic integrity and output-language
-   rules. For Indonesian, follow its `prose-id` base; for English, follow its
-   English academic reference.
+   rules. For Indonesian, follow its `prose-id` base; for English, follow
+   [english-academic.md](../prose-academic/references/english-academic.md).
 2. The output language follows the user and the assignment. Ask once when the
    language or essay type is unclear; otherwise infer from the prompt.
 
@@ -49,7 +49,9 @@ prose skills.
    `[PERLU RUJUKAN: ...]` / `[NEED CITATION: ...]` rather than inventing one.
 5. **Draft**: open each paragraph with a claim, support it with evidence,
    explain the link, then hand off to the next paragraph. Use `prose-academic`
-   (Indonesian via `prose-id`, English via its English reference) for style.
+   (Indonesian via `prose-id`, English via
+   [english-academic.md](../prose-academic/references/english-academic.md)) for
+   style.
    Do not add headings unless the genre or assignment uses them.
 6. **Revise**: check thesis, evidence, reasoning, counterargument, paragraph
    unity, cohesion, citation completeness, and language. Remove any sentence

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Extract and validate inline Typst code blocks from skill documentation.
 
-Extracts ```typst fenced code blocks from .md files using a CommonMark parser,
-wraps snippets with a standard preamble to supply common undefined variables,
-and attempts to compile each block with `typst compile`.
+Extracts ```typst fenced code blocks from .md files using markdown-it-py when
+installed or a zero-dependency CommonMark stdlib fallback otherwise, wraps
+snippets with a standard preamble to supply common undefined variables, and
+attempts to compile each block with `typst compile`.
 
-Requires: markdown-it-py (pip install markdown-it-py)
+Optional: markdown-it-py (falls back to Python stdlib parser when absent)
 
 Usage:
     python3 scripts/validate-examples.py                    # validate all .md files
@@ -25,11 +26,9 @@ from pathlib import Path
 try:
     from markdown_it import MarkdownIt
 except ImportError:
-    print(
-        "ERROR: markdown-it-py is required. Install with: pip install markdown-it-py",
-        file=sys.stderr,
-    )
-    sys.exit(2)
+    MarkdownIt = None
+
+OPEN_FENCE_RE = re.compile(r"^( {0,3})(`{3,}|~{3,})(.*)$")
 
 # Standard preamble injected before each snippet to define common variables
 # used across documentation examples.
@@ -74,9 +73,81 @@ SKIP_PATTERNS = [
 ]
 
 
+def _extract_blocks_stdlib(md_path: Path, text: str) -> list[dict]:
+    """Extract ```typst blocks with a zero-dependency CommonMark fence parser."""
+    blocks: list[dict] = []
+    lines = text.splitlines(keepends=True)
+
+    in_fence = False
+    fence_char = ""
+    fence_len = 0
+    fence_indent = 0
+    fence_info = ""
+    content_start_line = 0
+    content_lines: list[str] = []
+
+    for lineno, raw_line in enumerate(lines, 1):
+        line_no_nl = raw_line.rstrip("\r\n")
+
+        if not in_fence:
+            match = OPEN_FENCE_RE.match(line_no_nl)
+            if not match:
+                continue
+            indent_str, fence_str, info = match.groups()
+            f_char = fence_str[0]
+            if f_char == "`" and "`" in info:
+                continue
+            in_fence = True
+            fence_char = f_char
+            fence_len = len(fence_str)
+            fence_indent = len(indent_str)
+            fence_info = info.strip()
+            content_start_line = lineno + 1
+            content_lines = []
+        else:
+            close_re = rf"^ {{0,3}}{re.escape(fence_char)}{{{fence_len},}}[ \t]*$"
+            if re.match(close_re, line_no_nl):
+                if fence_info == "typst":
+                    blocks.append(
+                        {
+                            "file": str(md_path),
+                            "line": content_start_line,
+                            "code": "".join(content_lines),
+                        }
+                    )
+                in_fence = False
+                content_lines = []
+            else:
+                stripped = raw_line
+                if fence_indent > 0:
+                    strip_count = 0
+                    while (
+                        strip_count < fence_indent
+                        and strip_count < len(stripped)
+                        and stripped[strip_count] == " "
+                    ):
+                        strip_count += 1
+                    stripped = stripped[strip_count:]
+                content_lines.append(stripped)
+
+    if in_fence and fence_info == "typst":
+        blocks.append(
+            {
+                "file": str(md_path),
+                "line": content_start_line,
+                "code": "".join(content_lines),
+            }
+        )
+
+    return blocks
+
+
 def extract_blocks(md_path: Path) -> list[dict]:
     """Extract ```typst code blocks with line numbers using CommonMark parsing."""
-    text = md_path.read_text()
+    text = md_path.read_text(encoding="utf-8")
+    if MarkdownIt is None:
+        return _extract_blocks_stdlib(md_path, text)
+
     md = MarkdownIt()
     tokens = md.parse(text)
     blocks = []
@@ -112,7 +183,7 @@ def compile_block(
     full_code = (PREAMBLE + "\n" + code) if preamble else code
 
     with tempfile.NamedTemporaryFile(
-        suffix=".typ", mode="w", delete=not keep, dir="."
+        suffix=".typ", mode="w", delete=not keep
     ) as f:
         f.write(full_code)
         f.flush()

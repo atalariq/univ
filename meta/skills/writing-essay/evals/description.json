@@ -1,0 +1,22 @@
+[
+  { "query": "buatkan kerangka esai argumentatif 1.500 kata tentang dampak AI generatif pada asesmen perguruan tinggi", "should_trigger": true },
+  { "query": "bantu draf esai kuliah mata kuliah Etika Profesi tentang privasi data kesehatan di Indonesia", "should_trigger": true },
+  { "query": "susun tesis dan argumen tandingan untuk esai akademik mengenai kebijakan open-source di pemerintahan", "should_trigger": true },
+  { "query": "revisi esai argumentatif saya ini: perkuat alur argumen dan hubungan bukti ke klaim utama", "should_trigger": true },
+  { "query": "tulis academic op-ed 1.000 kata tentang ketimpangan akses internet di daerah 3T dengan gaya sitasi APA", "should_trigger": true },
+  { "query": "outline a 2,000-word argumentative essay on algorithmic bias in hiring, including the strongest counterargument", "should_trigger": true },
+  { "query": "help me draft a coursework essay comparing utilitarian and deontological views on autonomous vehicles", "should_trigger": true },
+  { "query": "review my undergraduate philosophy essay for thesis clarity, paragraph unity, and citation gaps", "should_trigger": true },
+  { "query": "write an analytical academic essay evaluating whether carbon taxes outperform cap-and-trade systems", "should_trigger": true },
+  { "query": "bantu petakan bukti dan sumber untuk esai 1.200 kata tentang transisi energi di Asia Tenggara", "should_trigger": true },
+  { "query": "buatkan laporan praktikum Typst pertemuan 10 PPWL lengkap dengan screenshot dan lampiran", "should_trigger": false },
+  { "query": "lanjutkan laporan codelab PPPBD pertemuan 8 dengan langkah bernomor", "should_trigger": false },
+  { "query": "bantu susun proposal skripsi S1 Bab I sampai Bab III tentang deteksi phishing", "should_trigger": false },
+  { "query": "review kerangka teori dan kontribusi kebaruan untuk disertasi doktoral saya", "should_trigger": false },
+  { "query": "cek ejaan EYD V dan hapus frasa AI slop di paragraf pembahasan ini tanpa mengubah susunan argumen", "should_trigger": false },
+  { "query": "tulis opini santai untuk blog pribadi dan thread X soal tren kerja remote", "should_trigger": false },
+  { "query": "buatkan slide presentasi 8 halaman dari esai ini, satu ide per slide", "should_trigger": false },
+  { "query": "perbaiki error compile typst 'expected content, found string' di file essay.typ", "should_trigger": false },
+  { "query": "susun cheatsheet UAS tiga kolom A4 untuk mata kuliah Etika Profesi", "should_trigger": false },
+  { "query": "tulis laporan penelitian bergaya paper IEEE dengan bagian metode, hasil eksperimen, dan tabel benchmark", "should_trigger": false }
+]

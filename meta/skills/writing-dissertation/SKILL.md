@@ -23,7 +23,8 @@ and delegates language and integrity to `prose-academic`.
 
 1. Load `prose-academic` first: integrity contract, academic register, output
    language, and hedging rules. Indonesian output uses `prose-id` via the
-   extension; English output uses the extension's English academic reference.
+   extension; English output uses
+   [english-academic.md](../prose-academic/references/english-academic.md).
 2. For a master's thesis (S2), adapt chapter depth and contribution to the
    program's requirements rather than copying PhD structure.
 

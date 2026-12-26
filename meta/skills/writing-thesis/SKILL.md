@@ -23,7 +23,8 @@ and delegates prose, language, and academic integrity to the prose skills.
 
 1. Load `prose-academic` first for integrity, academic register, and output
    language. Indonesian output follows `prose-id` via the extension; English
-   output follows the extension's English academic reference.
+   output follows
+   [english-academic.md](../prose-academic/references/english-academic.md).
 2. For report layout and Typst compilation, use `writing-lab-report` when the
    thesis uses that report pipeline; this skill owns the argument and chapters,
    not page geometry.
@@ -91,5 +92,5 @@ and delegates prose, language, and academic integrity to the prose skills.
   world"; start from the concrete problem and evidence.
 - Do not hide missing data with a confident sentence; mark the gap.
 - Do not copy the module or campus guide wording into the thesis.
-- Do not use `prose-id` rules for English orthography; switch to the English
-  academic reference.
+- Do not use `prose-id` rules for English orthography; switch to
+  [english-academic.md](../prose-academic/references/english-academic.md).
