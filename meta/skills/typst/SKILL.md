@@ -2,12 +2,14 @@
 name: typst
 license: MIT
 description: >-
-  Typst 0.15 document authoring, templates, packages, and CLI diagnostics.
-  Covers syntax, layout, tables, math, fonts, citations, conversion,
-  compilation, exports, and `typst eval`. Use when editing .typ files, fixing
-  Typst compile or layout errors, creating templates or typst.toml packages,
-  or converting Markdown/LaTeX to Typst. Not for slide story or deck design
-  (use make-slides), report structure (use writing-lab-report or
+  Typst 0.15 technical reference for syntax, layout, tables, fonts, heading
+  numbering, templates, packages, conversion, and CLI diagnostics. Always use
+  when editing `.typ` files, fixing Typst syntax/compile/layout errors ("perbaiki
+  error sintaks typst", "tabel keluar dari margin", "atur column width", "ganti
+  font dan numbering heading"), converting Markdown/LaTeX to Typst ("convert
+  markdown ke typst"), setting page margins, building templates or `typst.toml`
+  packages, or running `typst compile`/`query`/PNG export. Not for slide story
+  design (use make-slides), report prose structure (use writing-lab-report or
   writing-codelab), or exam sheets (use make-cheatsheet).
 compatibility: Targets Typst 0.15+ (the repo pins 0.15.1). Python 3 stdlib is sufficient for the bundled search and validation scripts (markdown-it-py optional); poppler-utils helps with PDF text and page checks when available.
 ---

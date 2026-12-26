@@ -2,12 +2,12 @@
 name: make-slides
 license: MIT
 description: >-
-  Builds and revises minimalist presentation slides and pitch decks as Typst
-  decks. Use for "buatkan slide", "bikin presentasi", slide deck, presentasi
-  UAS/UTS, seminar, demo produk, pitch deck, or trimming an existing deck.
-  One idea per slide, a claim title, and visual evidence instead of prose.
-  Works with typst for syntax and make-cheatsheet for exam sheets. Not for
-  cheatsheets, lab reports, essays, or general Typst debugging.
+  Builds, designs, and trims minimalist presentation slides and pitch decks as
+  Typst decks. Use for "buatkan slide", "bikin presentasi", "make a presentation",
+  "create slides", slide deck, presentasi UAS/UTS, seminar, demo produk, pitch
+  deck, or trimming an existing deck to one idea per slide with visual evidence.
+  Not for fixing Typst syntax or compile errors (even in slide.typ — use typst),
+  cheatsheets (use make-cheatsheet), lab reports, or essays.
 compatibility: Needs Typst 0.15+, bash, pdfinfo, pdffonts, pdftotext, pdftoppm, and python3. ImageMagick montage is optional for the contact sheet.
 ---
 

@@ -1,0 +1,237 @@
+[
+  {
+    "index": 1,
+    "split": "train",
+    "query": "buatkan slide presentasi UAS PPWL, minimalis, satu ide per slide",
+    "should_trigger": true,
+    "hits": 3,
+    "runs": 3,
+    "rate": 1.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 2,
+    "split": "train",
+    "query": "bikin deck 8 slide untuk demo project Laravel",
+    "should_trigger": true,
+    "hits": 3,
+    "runs": 3,
+    "rate": 1.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 3,
+    "split": "train",
+    "query": "susun pitch deck 5 menit untuk lomba startup",
+    "should_trigger": true,
+    "hits": 3,
+    "runs": 3,
+    "rate": 1.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 4,
+    "split": "train",
+    "query": "slide seminar hasil penelitian ini masih kebanyakan teks, rapikan",
+    "should_trigger": true,
+    "hits": 3,
+    "runs": 3,
+    "rate": 1.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 5,
+    "split": "train",
+    "query": "ubah storyboard video jadi slide presentasi Typst",
+    "should_trigger": true,
+    "hits": 3,
+    "runs": 3,
+    "rate": 1.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 6,
+    "split": "train",
+    "query": "bikin presentasi kelompok tentang arsitektur microservices",
+    "should_trigger": true,
+    "hits": 3,
+    "runs": 3,
+    "rate": 1.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 7,
+    "split": "train",
+    "query": "trim deck saya jadi 1 slide 1 ide, buang bullet yang tidak perlu",
+    "should_trigger": true,
+    "hits": 3,
+    "runs": 3,
+    "rate": 1.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 8,
+    "split": "train",
+    "query": "buat slide kuliah untuk topik antrean dan cache",
+    "should_trigger": true,
+    "hits": 3,
+    "runs": 3,
+    "rate": 1.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 9,
+    "split": "held_out",
+    "query": "bantu desain deck demo produk 3 menit yang ada visualnya",
+    "should_trigger": true,
+    "hits": 3,
+    "runs": 3,
+    "rate": 1.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 10,
+    "split": "held_out",
+    "query": "make a minimalist 10-slide presentation from these notes",
+    "should_trigger": true,
+    "hits": 0,
+    "runs": 3,
+    "rate": 0.0,
+    "pass": false,
+    "other_skills": []
+  },
+  {
+    "index": 11,
+    "split": "train",
+    "query": "buatkan cheatsheet UAS tiga kolom A4",
+    "should_trigger": false,
+    "hits": 0,
+    "runs": 3,
+    "rate": 0.0,
+    "pass": true,
+    "other_skills": [
+      "make-cheatsheet"
+    ]
+  },
+  {
+    "index": 12,
+    "split": "train",
+    "query": "perbaiki laporan praktikum Typst pertemuan 12",
+    "should_trigger": false,
+    "hits": 0,
+    "runs": 3,
+    "rate": 0.0,
+    "pass": true,
+    "other_skills": [
+      "writing-lab-report"
+    ]
+  },
+  {
+    "index": 13,
+    "split": "train",
+    "query": "tulis esai argumentatif tentang pendidikan",
+    "should_trigger": false,
+    "hits": 0,
+    "runs": 3,
+    "rate": 0.0,
+    "pass": true,
+    "other_skills": [
+      "writing-essay"
+    ]
+  },
+  {
+    "index": 14,
+    "split": "train",
+    "query": "perbaiki error sintaks typst di slide.typ",
+    "should_trigger": false,
+    "hits": 0,
+    "runs": 3,
+    "rate": 0.0,
+    "pass": true,
+    "other_skills": [
+      "typst"
+    ]
+  },
+  {
+    "index": 15,
+    "split": "train",
+    "query": "ringkas artikel ini jadi 5 poin untuk presentasi",
+    "should_trigger": false,
+    "hits": 0,
+    "runs": 3,
+    "rate": 0.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 16,
+    "split": "train",
+    "query": "buat kartu flashcard Anki dari catatan ini",
+    "should_trigger": false,
+    "hits": 0,
+    "runs": 3,
+    "rate": 0.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 17,
+    "split": "train",
+    "query": "ganti font dan numbering heading di dokumen .typ ini",
+    "should_trigger": false,
+    "hits": 0,
+    "runs": 3,
+    "rate": 0.0,
+    "pass": true,
+    "other_skills": [
+      "typst"
+    ]
+  },
+  {
+    "index": 18,
+    "split": "train",
+    "query": "baca PDF slide dosen ini lalu buat catatan NOTES.md",
+    "should_trigger": false,
+    "hits": 0,
+    "runs": 3,
+    "rate": 0.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 19,
+    "split": "held_out",
+    "query": "rapikan kalimat abstrak skripsi agar tidak kaku",
+    "should_trigger": false,
+    "hits": 0,
+    "runs": 3,
+    "rate": 0.0,
+    "pass": true,
+    "other_skills": [
+      "writing-thesis"
+    ]
+  },
+  {
+    "index": 20,
+    "split": "held_out",
+    "query": "setup package typst lokal di ~/.local/share/typst/packages",
+    "should_trigger": false,
+    "hits": 0,
+    "runs": 3,
+    "rate": 0.0,
+    "pass": true,
+    "other_skills": [
+      "typst",
+      "writing-lab-report"
+    ]
+  }
+]

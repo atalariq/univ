@@ -1,0 +1,231 @@
+[
+  {
+    "index": 1,
+    "split": "train",
+    "query": "bikin cheatsheet UAS MMPL dong, A4 landscape 3 kolom, maksimal 2 halaman",
+    "should_trigger": true,
+    "hits": 3,
+    "runs": 3,
+    "rate": 1.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 2,
+    "split": "train",
+    "query": "revisi cheatsheet RKPL: tabelnya makan tempat, ganti list dan lebih enak dibaca",
+    "should_trigger": true,
+    "hits": 3,
+    "runs": 3,
+    "rate": 1.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 3,
+    "split": "train",
+    "query": "rapikan cheatsheet APL supaya muat satu lembar bolak-balik dan tetap gampang di-scan",
+    "should_trigger": true,
+    "hits": 3,
+    "runs": 3,
+    "rate": 1.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 4,
+    "split": "train",
+    "query": "tolong padatkan contekan ujian ManPro, aku belum baca materi aslinya",
+    "should_trigger": true,
+    "hits": 3,
+    "runs": 3,
+    "rate": 1.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 5,
+    "split": "train",
+    "query": "cheatsheet buat UTS ini masih 3 halaman, perkecil font dan margin biar 2 halaman",
+    "should_trigger": true,
+    "hits": 3,
+    "runs": 3,
+    "rate": 1.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 6,
+    "split": "train",
+    "query": "buatkan ringkasan ujian dalam typst, tiga kolom, tanpa header footer",
+    "should_trigger": true,
+    "hits": 3,
+    "runs": 3,
+    "rate": 1.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 7,
+    "split": "train",
+    "query": "file cheatsheet.typ di pxx-uas-cheatsheet kosong, isi materi sampai selesai",
+    "should_trigger": true,
+    "hits": 3,
+    "runs": 3,
+    "rate": 1.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 8,
+    "split": "train",
+    "query": "susun materi UAS jadi lembar contekan A4 dua sisi",
+    "should_trigger": true,
+    "hits": 3,
+    "runs": 3,
+    "rate": 1.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 9,
+    "split": "held_out",
+    "query": "perbaiki tata letak cheatsheet: ada kolom kosong dan teksnya terpotong",
+    "should_trigger": true,
+    "hits": 3,
+    "runs": 3,
+    "rate": 1.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 10,
+    "split": "held_out",
+    "query": "aku perlu cheat sheet buat belajar ujian besok, fokus ke inti materi",
+    "should_trigger": true,
+    "hits": 3,
+    "runs": 3,
+    "rate": 1.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 11,
+    "split": "train",
+    "query": "buatkan laporan praktikum typst untuk codelab berikutnya",
+    "should_trigger": false,
+    "hits": 0,
+    "runs": 3,
+    "rate": 0.0,
+    "pass": true,
+    "other_skills": [
+      "writing-codelab"
+    ]
+  },
+  {
+    "index": 12,
+    "split": "train",
+    "query": "buatkan paper akademik dengan sitasi dan daftar pustaka",
+    "should_trigger": false,
+    "hits": 0,
+    "runs": 3,
+    "rate": 0.0,
+    "pass": true,
+    "other_skills": [
+      "writing-essay",
+      "writing-lab-report"
+    ]
+  },
+  {
+    "index": 13,
+    "split": "train",
+    "query": "perbaiki sintaks typst error ini, tabel di dokumenku tidak muncul",
+    "should_trigger": false,
+    "hits": 0,
+    "runs": 3,
+    "rate": 0.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 14,
+    "split": "train",
+    "query": "ringkas artikel ini jadi 5 poin untuk presentasi",
+    "should_trigger": false,
+    "hits": 0,
+    "runs": 3,
+    "rate": 0.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 15,
+    "split": "train",
+    "query": "rapikan tulisan README repo ini biar tidak seperti AI slop",
+    "should_trigger": false,
+    "hits": 0,
+    "runs": 3,
+    "rate": 0.0,
+    "pass": true,
+    "other_skills": [
+      "prose-id"
+    ]
+  },
+  {
+    "index": 16,
+    "split": "train",
+    "query": "buat slide presentasi tentang arsitektur microservices",
+    "should_trigger": false,
+    "hits": 0,
+    "runs": 3,
+    "rate": 0.0,
+    "pass": true,
+    "other_skills": [
+      "make-slides"
+    ]
+  },
+  {
+    "index": 17,
+    "split": "train",
+    "query": "baca PDF slide ini lalu buat catatan pribadi di NOTES.md",
+    "should_trigger": false,
+    "hits": 0,
+    "runs": 3,
+    "rate": 0.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 18,
+    "split": "train",
+    "query": "buatkan ringkasan singkat materi kuliah dalam bahasa Inggris",
+    "should_trigger": false,
+    "hits": 0,
+    "runs": 3,
+    "rate": 0.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 19,
+    "split": "held_out",
+    "query": "ubah file pdf modul ini menjadi format A4 portrait untuk dicetak",
+    "should_trigger": false,
+    "hits": 0,
+    "runs": 3,
+    "rate": 0.0,
+    "pass": true,
+    "other_skills": []
+  },
+  {
+    "index": 20,
+    "split": "held_out",
+    "query": "perbaiki ejaan dan gaya bahasa paragraf laporan ini",
+    "should_trigger": false,
+    "hits": 0,
+    "runs": 3,
+    "rate": 0.0,
+    "pass": true,
+    "other_skills": []
+  }
+]
