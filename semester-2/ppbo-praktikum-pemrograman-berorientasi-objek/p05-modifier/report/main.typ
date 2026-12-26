@@ -1,4 +1,5 @@
-#import "@local/report:1.0.0": *
+#import "@atalariq/lab-report:0.1.0": *
+#import "@atalariq/code:0.1.0": *
 
 #let img(path, alt: none, caption: none, width: 100%) = {
   let _image = image(path, alt: alt, width: width)
