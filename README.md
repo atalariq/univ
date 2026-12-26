@@ -51,7 +51,9 @@ resmi. Anggap sebagai petunjuk urutan, bukan patokan.
 
 Materi dari dosen, soal ujian, dan berkas laporan hasil kompilasi tidak
 disertakan. Materi pihak ketiga punya hak cipta pemiliknya, soal ujian bukan
-milik saya untuk disebarkan, dan PDF laporan bisa dibuat ulang dari sumbernya.
+milik saya untuk disebarkan, dan PDF laporan umumnya bisa dibuat ulang dari
+sumbernya. Pengecualiannya laporan yang memakai aset lokal (path berisi
+`.local`): sumbernya ada di sini, tetapi asetnya tidak ikut ter-clone.
 Berkas seperti itu saya simpan lokal dengan akhiran `.local` dan tidak pernah
 masuk repo.
 
@@ -69,6 +71,8 @@ Aturan nama yang dipakai di repo ini:
   huruf kecil: `README.md`, `NOTES.md`, `NOTES.local.md`, `CRITIQUE.draft.md`.
 - **Berkas selain Markdown** memakai huruf kecil: `quickref.typ`,
   `summary.typ`, `module.local.pdf`.
+- **Berkas `.java`** mengikuti nama kelas publiknya (`SistemParkir.java`),
+  karena `javac` menolak nama yang berbeda.
 - **Materi pihak ketiga** boleh mempertahankan judul aslinya, termasuk spasi
   dan kapitalisasi, supaya masih bisa dicocokkan dengan sumbernya.
 - **Berkas pribadi** diberi akhiran `.local` sebelum ekstensi dan sudah
@@ -98,6 +102,7 @@ mise run sessions        # daftar pertemuan per mata kuliah beserta statusnya
 mise run links           # periksa tautan relatif di semua catatan
 mise run images          # kompres gambar yang baru ditambahkan
 mise run new-session     # buat folder pertemuan baru beserta NOTES.md
+mise run reports         # kompilasi semua laporan Typst
 mise run check           # jalankan semua pemeriksaan
 ```
 
@@ -107,14 +112,15 @@ Tulisan di sini dilisensikan [CC BY-SA 4.0](LICENSE). Kamu boleh membaca,
 menyalin, dan mengubahnya untuk keperluan belajar, asalkan menyebut sumbernya
 dan hasil turunannya memakai lisensi yang sama.
 
-Yang perlu kamu ingat: catatan ini ditulis sambil belajar, jadi jangan dipakai
-sebagai rujukan tunggal. Kalau ada yang janggal, percayai buku atau dokumentasi
+Yang perlu kamu ingat: sebagian besar `NOTES.md` (109 berkas, November 2026)
+disusun agen AI dari slide dan materi kuliah, bukan ditulis tangan sambil
+belajar. Jangan pakai catatan di sini sebagai rujukan tunggal. Kalau ada yang janggal, percayai buku atau dokumentasi
 resmi dulu, lalu kabari saya.
 
 ## Status
 
-Ada 31 mata kuliah dari semester 1 sampai 3, dengan 194 folder pertemuan. Baru
-39 di antaranya yang punya catatan berisi. Semester 4 belum dimulai.
+Ada 31 mata kuliah dari semester 1 sampai 3, dengan 202 folder pertemuan.
+Sebanyak 145 di antaranya punya catatan berisi. Semester 4 belum dimulai.
 
 Repo ini juga dipakai bersama agen pemrograman. Aturan kerjanya untuk agen ada
 di `AGENTS.md`, dan tiap mata kuliah yang kodenya berada di repo terpisah punya

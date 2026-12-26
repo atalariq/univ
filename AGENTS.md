@@ -40,7 +40,8 @@ ringkasan operasional untuk agen.
 
 ### General conventions
 
-- **lowercase** untuk folder dan berkas non-Markdown. Berkas Markdown memakai
+- **lowercase** untuk folder dan berkas non-Markdown, kecuali `.java` yang harus
+  sama dengan nama kelas publiknya. Berkas Markdown memakai
   basename UPPERCASE dengan suffix lowercase (`NOTES.md`, `NOTES.local.md`).
 - **kebab-case** (hyphens for spaces).
 - **No spaces** in filenames.

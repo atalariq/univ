@@ -14,7 +14,7 @@ for course in $pattern/*/; do
     [ -d "$dir" ] || continue
     name=$(basename "$dir")
     if [ -f "$dir/NOTES.md" ]; then
-      if grep -q "Catatan belum ditulis" "$dir/NOTES.md" 2>/dev/null; then
+      if [ ! -s "$dir/NOTES.md" ] || grep -q "Catatan belum ditulis" "$dir/NOTES.md"; then
         status="stub"
       else
         status="catatan"

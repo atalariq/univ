@@ -24,6 +24,10 @@ run = "bash scripts/compress-images.sh"
 description = "Daftar pertemuan per mata kuliah"
 run = "bash scripts/list-sessions.sh"
 
+[tasks.reports]
+description = "Kompilasi semua laporan Typst"
+run = "bash scripts/check-reports.sh"
+
 [tasks.gate]
 description = "Pasang pre-commit pada clone ini"
 run = "pre-commit install"

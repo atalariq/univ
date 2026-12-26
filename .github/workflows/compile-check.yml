@@ -50,6 +50,8 @@ jobs:
             --course 'Matkul Test' --course-code MT --lecturer 'Dr Test' \
             --meeting 1 --title 'Judul Test' ci-scaffold-test
           typst compile ci-scaffold-test/report.typ
+      - name: Compile all reports
+        run: bash scripts/check-reports.sh
       - name: Check links and skills
         run: |
           python3 scripts/check-links.py .
