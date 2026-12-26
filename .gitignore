@@ -89,6 +89,7 @@ bank-soal.local/
 *.docx
 *.ppt
 *.pptx
+*.xlsx
 *.zip
 *.apk
 # Dependency and build output from code projects

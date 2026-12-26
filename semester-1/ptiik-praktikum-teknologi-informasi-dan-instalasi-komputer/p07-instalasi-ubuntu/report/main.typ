@@ -147,7 +147,7 @@ Rufus (Reliable USB Formatting Utility) adalah aplikasi portabel gratis untuk Wi
 
 == Membuat Bootable Flashdisk dengan Rufus
 
-#img("assets/rufus-outsource.png", caption: "Membuat Bootable dengan Rufus")
+#img("assets/rufus-outsource.local.png", caption: "Membuat Bootable dengan Rufus")
 
 + Proses pembuatan bootable flashdisk menggunakan Rufus dimulai dengan persiapan flashdisk berkapasitas minimal 8GB dan file ISO Ubuntu yang telah diunduh dari situs resmi. 
 + Setelah menjalankan aplikasi Rufus, flashdisk target dipilih pada bagian Device, kemudian file ISO Ubuntu dimasukkan melalui tombol SELECT.

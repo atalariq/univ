@@ -225,42 +225,42 @@ Tabel berikut memuat setiap temuan yang digunakan di badan laporan, lengkap deng
 Gambar-gambar berikut adalah potongan halaman PDF artikel yang mendukung temuan. Nomor halaman mengikuti halaman tercetak pada artikel, bukan urutan halaman PDF. Gambar 1–3 mendukung temuan tantangan; Gambar 4–5 mendukung CSF; Gambar 6–7 mendukung _benefit_ dan limitasi; Gambar 8 mendukung temuan tantangan pada faktor lingkungan. Setiap gambar ditampilkan dalam ukuran besar agar teks artikel tetap terbaca.
 
 #figure(
-  image("assets/ev_putrianasari_501.png", width: 92%),
+  image("assets/ev_putrianasari_501.local.png", width: 92%),
   caption: [Putrianasari dkk. (2024, hlm. 501), Tabel 8 dan bagian _People_. Angka 11 pada baris _Cultural issues_ adalah jumlah studi yang melaporkan masalah tersebut; baris _Top management commitment_ menunjukkan angka 10.],
 ) <fig:putri501>
 
 #figure(
-  image("assets/ev_maulana_7.png", width: 92%),
+  image("assets/ev_maulana_7.local.png", width: 92%),
   caption: [Maulana dan Raharjo (2021, hlm. 7), bagian 4.1. Dua paragraf setelah judul bagian memuat hambatan pengetahuan _stakeholder_, integrasi aplikasi, _change request_, vendor, dan rotasi anggota _tribe_.],
 ) <fig:maulana7>
 
 #figure(
-  image("assets/ev_ozieranska_85.png", width: 88%),
+  image("assets/ev_ozieranska_85.local.png", width: 88%),
   caption: [Ozierańska dkk. (2016, hlm. 85), bagian 3.2.1. Tiga faktor komposisi tim: jumlah anggota kecil, kompetensi yang terpisah, dan ketersediaan _part-time_.],
 ) <fig:oz85>
 
 #figure(
-  image("assets/ev_maulana_8.png", width: 88%),
+  image("assets/ev_maulana_8.local.png", width: 88%),
   caption: [Maulana dan Raharjo (2021, hlm. 8), bagian 4.3 dan Tabel 3. Tabel memetakan hambatan ke CSF dan praktik terbaik.],
 ) <fig:maulana8>
 
 #figure(
-  image("assets/ev_ozieranska_89.png", width: 88%),
+  image("assets/ev_ozieranska_89.local.png", width: 88%),
   caption: [Ozierańska dkk. (2016, hlm. 89), bagian 3.2.3. Scrum Master hanya tersedia 50% waktu kerja; pelatihan Scrum disebut _indispensable_.],
 ) <fig:oz89>
 
 #figure(
-  image("assets/ev_wan_62.png", width: 70%),
+  image("assets/ev_wan_62.local.png", width: 70%),
   caption: [Wan dkk. (2013, hlm. 62), bagian 4.3 dan Tabel 1. Persentase adalah persepsi responden terhadap perubahan setelah menjalankan Scrum.],
 ) <fig:wan62>
 
 #figure(
-  image("assets/ev_hron_2.png", width: 52%),
+  image("assets/ev_hron_2.local.png", width: 52%),
   caption: [Hron dan Obwegeser (2022, hlm. 2), bagian 3. Paragraf terakhir menyebut asumsi ketersediaan _customer_ yang “can be difficult to achieve in practice”.],
 ) <fig:hron2>
 
 #figure(
-  image("assets/ev_ozieranska_92.png", width: 92%),
+  image("assets/ev_ozieranska_92.local.png", width: 92%),
   caption: [Ozierańska dkk. (2016, hlm. 92), bagian 3.2.4. Komunikasi _customer_ terbatas dan dependensi antar tim dilaporkan sebagai faktor lingkungan yang negatif.],
 ) <fig:oz92>
 
@@ -272,7 +272,7 @@ Gambar-gambar berikut adalah potongan halaman PDF artikel yang mendukung temuan.
 Laporan ini disusun dengan bantuan asisten AI Buffy (Freebuff). Prompt awal yang digunakan adalah:
 
 #quote(block: true, attribution: [Prompt pengguna])[
-  Bantu saya mengerjakan TASK.md, keluaran berupa laporan main.typ dengan referensi/bibliography references.yaml. Cari 4–6 artikel ilmiah (open access, full text tersedia) tentang tantangan, benefit, atau critical success factors implementasi Scrum. Utamakan systematic literature review atau studi empiris. Untuk setiap artikel beri: judul, penulis, tahun, venue, URL/DOI. Untuk setiap temuan beri: kategori, parafrase singkat, dan nomor halaman + nama bagian tempat temuan itu ada. Jangan mengarang. Kalau tidak yakin, tulis “tidak terverifikasi”. Alternatifnya pakai yang sudah saya dapatkan dan saya simpan ke papers.
+  Bantu saya mengerjakan TASK.local.md, keluaran berupa laporan main.typ dengan referensi/bibliography references.yaml. Cari 4–6 artikel ilmiah (open access, full text tersedia) tentang tantangan, benefit, atau critical success factors implementasi Scrum. Utamakan systematic literature review atau studi empiris. Untuk setiap artikel beri: judul, penulis, tahun, venue, URL/DOI. Untuk setiap temuan beri: kategori, parafrase singkat, dan nomor halaman + nama bagian tempat temuan itu ada. Jangan mengarang. Kalau tidak yakin, tulis “tidak terverifikasi”. Alternatifnya pakai yang sudah saya dapatkan dan saya simpan ke papers.
 ]
 
 AI membantu memilih kandidat dari koleksi PDF, mengekstrak metadata, membaca bagian hasil, dan menyusun draf awal. Keputusan akhir tentang artikel yang dipakai, kutipan halaman, dan rumusan temuan diperiksa ulang terhadap PDF.

@@ -168,7 +168,7 @@ Buka navigation graph pada tab *Design*. Klik tombol *New Destination* atau tand
 
 `android:name` menunjuk kelas fragment yang akan dibuat oleh Navigation. `tools:layout` membantu pratinjau di editor; atribut itu tidak memasang layout saat aplikasi berjalan. Label `fragment_chart` pada Cart mengikuti kode repository, tetapi ID destination-nya tetap `cartFragment`.
 
-#result("module-navigation-graph.png", 3, [Tiga fragment terdaftar pada navigation graph], height: 6.7cm)
+#result("module-navigation-graph.local.png", 3, [Tiga fragment terdaftar pada navigation graph], height: 6.7cm)
 
 #check[Graph memiliki Home, Cart, dan Profile. Home ditandai sebagai tujuan awal.]
 
@@ -214,7 +214,7 @@ Buat satu vector asset lagi: cari ikon `smartphone`, lalu simpan sebagai `mobile
 
 Jalankan kembali aplikasi dan buka Home. Tombol belum diberi listener; pada tahap ini tombol belum membuka Checkout.
 
-#result("module-home.png", 8, [Home menampilkan produk dan tombol Beli Sekarang])
+#result("module-home.local.png", 8, [Home menampilkan produk dan tombol Beli Sekarang])
 
 #check[Home menampilkan ikon telepon, teks Samsung M22, dan tombol Beli Sekarang. Keranjang serta Profile tetap seperti sebelumnya.]
 
@@ -308,7 +308,7 @@ class HomeFragment : Fragment() {
 
 Objek `action` menyimpan tujuan perpindahan. Ketukan pada `btnBuy` memanggil `navigate(action)`, lalu host mengganti tampilan Home dengan Checkout. Pemanggilan tanpa parameter benar untuk tahap ini, karena Checkout belum mempunyai argumen wajib. @android-safe-args
 
-#result("module-checkout-empty.png", 11, [Checkout sudah terbuka, tetapi nama produk belum terisi])
+#result("module-checkout-empty.local.png", 11, [Checkout sudah terbuka, tetapi nama produk belum terisi])
 
 #check[Ketuk Beli Sekarang. Checkout terbuka dengan kolom Alamat dan tombol Selesai. Nama produk masih kosong; pengiriman namanya ditambahkan pada langkah berikut.]
 
@@ -324,7 +324,7 @@ Pada navigation graph, pilih Checkout. Di panel *Arguments*, tekan plus, isi nam
 
 Jika Checkout masih memakai tag `/>`, ubah menjadi pasangan tag pembuka dan penutup agar elemen `argument` dapat diletakkan di dalamnya.
 
-#result("module-product-argument.png", 12, [Penambahan argumen productName pada Checkout], height: 5.8cm)
+#result("module-product-argument.local.png", 12, [Penambahan argumen productName pada Checkout], height: 5.8cm)
 
 Di `HomeFragment.kt`, ganti deklarasi `action` dengan kode berikut. Jangan menambahkan listener kedua.
 
@@ -413,7 +413,7 @@ Daftarkan Address pada graph, lalu tarik panah dari Checkout ke Address. Pada XM
     tools:layout="@layout/fragment_address" />
 ```, [res/navigation/bottom_navigation.xml - tambahan Address], lang: "xml")
 
-#result("module-address-graph.png", 15, [Action dari Checkout menuju Address], height: 5.4cm)
+#result("module-address-graph.local.png", 15, [Action dari Checkout menuju Address], height: 5.4cm)
 
 Tambahkan import `androidx.navigation.fragment.findNavController` pada Checkout. Di dalam `with(binding)` pada `onViewCreated`, setelah pengisian nama produk, tambahkan listener berikut.
 
@@ -465,7 +465,7 @@ override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 
 `resources.getStringArray()` membaca pilihan dari resource. `ArrayAdapter` menghubungkan array dengan spinner. Layout baris memakai `android.R.layout` karena berasal dari Android; `R.array.provinces` berasal dari aplikasi sendiri. Tidak perlu memakai package contoh `com.example.botttomnavkotlin` yang tercantum pada modul.
 
-#result("module-address.png", 17, [Spinner Address sudah menampilkan pilihan provinsi])
+#result("module-address.local.png", 17, [Spinner Address sudah menampilkan pilihan provinsi])
 
 #check[Buka Address, lalu ketuk spinner. Sepuluh provinsi tampil sebagai pilihan. Pilihan awal adalah Aceh, sesuai urutan array.]
 
@@ -504,8 +504,8 @@ findNavController().currentBackStackEntry
 Observer dipasang saat Checkout menyiapkan view-nya. `currentBackStackEntry` pada saat itu adalah entry Checkout. Setelah hasil ditulis oleh Address dan Checkout kembali aktif, observer mengisi kolom alamat. `viewLifecycleOwner` membatasi pengamatan mengikuti umur view Checkout. @android-return-result
 
 #grid(columns: (1fr, 1fr), gutter: 1em,
-  result("module-address-selected.png", 19, [Pilihan Bengkulu pada Address], height: 6cm),
-  result("module-checkout-result.png", 19, [Bengkulu diterima pada Checkout], height: 6cm),
+  result("module-address-selected.local.png", 19, [Pilihan Bengkulu pada Address], height: 6cm),
+  result("module-checkout-result.local.png", 19, [Bengkulu diterima pada Checkout], height: 6cm),
 )
 
 #check[Pilih Bali di Address, lalu tekan Selesai. Anda kembali ke Checkout, nama produk tetap Samsung M22, dan kolom Alamat menampilkan Bali. Ulangi dengan provinsi lain untuk memeriksa pembaruan nilainya.]

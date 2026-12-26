@@ -115,42 +115,42 @@ Dari lima artikel, tantangan implementasi Scrum berpusat pada budaya organisasi,
 Gambar-gambar berikut adalah potongan halaman PDF asli artikel. Nomor halaman yang ditulis mengikuti halaman tercetak artikel, bukan urutan halaman berkas PDF.
 
 #figure(
-  image("assets/crop/ev_putrianasari_501.png", width: 100%),
+  image("assets/crop/ev_putrianasari_501.local.png", width: 100%),
   caption: [Putrianasari dkk. (2024, hlm. 501), Tabel 8. Baris _Cultural issues_ menunjukkan angka 11 dan _Top management commitment_ 10 — dasar temuan hambatan organisasi.],
 ) <fig:putri501>
 
 #figure(
-  image("assets/crop/ev_maulana_7.png", width: 90%),
+  image("assets/crop/ev_maulana_7.local.png", width: 90%),
   caption: [Maulana dan Raharjo (2021, hlm. 7), bagian 4.1. Dua paragraf setelah judul bagian memuat hambatan pengetahuan _stakeholder_, integrasi aplikasi, _change request_, vendor, dan rotasi anggota _tribe_.],
 ) <fig:maulana7>
 
 #figure(
-  image("assets/crop/ev_ozieranska_85.png", width: 85%),
+  image("assets/crop/ev_ozieranska_85.local.png", width: 85%),
   caption: [Ozierańska dkk. (2016, hlm. 85), bagian 3.2.1. Faktor komposisi tim: jumlah anggota, kompetensi yang terpisah, dan ketersediaan _part-time_; rincian persentasenya ada di hlm. 86.],
 ) <fig:oz85>
 
 #figure(
-  image("assets/crop/ev_maulana_8.png", width: 90%),
+  image("assets/crop/ev_maulana_8.local.png", width: 90%),
   caption: [Maulana dan Raharjo (2021, hlm. 8), bagian 4.3 dan Tabel 3. Tabel memetakan hambatan ke CSF dan praktik terbaik.],
 ) <fig:maulana8>
 
 #figure(
-  image("assets/crop/ev_ozieranska_89.png", width: 85%),
+  image("assets/crop/ev_ozieranska_89.local.png", width: 85%),
   caption: [Ozierańska dkk. (2016, hlm. 89), bagian 3.2.3. Scrum Master hanya tersedia 50% waktu kerja dan pelatihan Scrum disebut _indispensable_.],
 ) <fig:oz89>
 
 #figure(
-  image("assets/crop/ev_ozieranska_92.png", width: 90%),
+  image("assets/crop/ev_ozieranska_92.local.png", width: 90%),
   caption: [Ozierańska dkk. (2016, hlm. 92), bagian 3.2.4. Komunikasi _customer_ yang terbatas dan dependensi antar tim sebagai faktor lingkungan yang negatif.],
 ) <fig:oz92>
 
 #figure(
-  image("assets/crop/ev_wan_62.png", width: 90%),
+  image("assets/crop/ev_wan_62.local.png", width: 90%),
   caption: [Wan dkk. (2013, hlm. 62), bagian 4.3 dan Tabel 1. Persentase adalah persepsi responden terhadap perubahan setelah menjalankan Scrum.],
 ) <fig:wan62>
 
 #figure(
-  image("assets/crop/ev_hron_2.png", width: 60%),
+  image("assets/crop/ev_hron_2.local.png", width: 60%),
   caption: [Hron dan Obwegeser (2022, hlm. 2), bagian 3. Paragraf terakhir menyebut asumsi ketersediaan _customer_ yang “can be difficult to achieve in practice”.],
 ) <fig:hron2>
 
@@ -162,18 +162,18 @@ Gambar-gambar berikut adalah potongan halaman PDF asli artikel. Nomor halaman ya
 Laporan ini disusun dengan bantuan asisten AI. Prompt awal yang dipakai:
 
 #quote(block: true, attribution: [Prompt pengguna])[
-  Bantu saya mengerjakan TASK.md, keluaran berupa laporan main.typ dengan referensi/bibliography references.yaml. Cari 4–6 artikel ilmiah (open access, full text tersedia) tentang tantangan, benefit, atau critical success factors implementasi Scrum. Utamakan systematic literature review atau studi empiris. Untuk setiap artikel beri: judul, penulis, tahun, venue, URL/DOI. Untuk setiap temuan beri: kategori, parafrase singkat, dan nomor halaman + nama bagian tempat temuan itu ada. Jangan mengarang. Kalau tidak yakin, tulis “tidak terverifikasi”.
+  Bantu saya mengerjakan TASK.local.md, keluaran berupa laporan main.typ dengan referensi/bibliography references.yaml. Cari 4–6 artikel ilmiah (open access, full text tersedia) tentang tantangan, benefit, atau critical success factors implementasi Scrum. Utamakan systematic literature review atau studi empiris. Untuk setiap artikel beri: judul, penulis, tahun, venue, URL/DOI. Untuk setiap temuan beri: kategori, parafrase singkat, dan nomor halaman + nama bagian tempat temuan itu ada. Jangan mengarang. Kalau tidak yakin, tulis “tidak terverifikasi”.
 ]
 
 AI membantu memilih kandidat dari koleksi PDF, mengekstrak metadata, membaca bagian hasil, dan menyusun draf awal. Keputusan akhir soal artikel yang dipakai, nomor halaman, dan rumusan temuan tetap diperiksa ulang terhadap PDF aslinya.
 
 #figure(
-  image("assets/screenshot_20261101_213733-annotated.png", width: 100%),
+  image("assets/screenshot_20261101_213733-annotated.local.png", width: 100%),
   caption: [Percakapan dengan AI, bagian prompt dan awal pengerjaan.],
 ) <fig:prompt>
 
 #figure(
-  image("assets/screenshot_20261101_213733-annotated_2.png", width: 100%),
+  image("assets/screenshot_20261101_213733-annotated_2.local.png", width: 100%),
   caption: [Percakapan dengan AI, bagian jawaban dan ringkasan pemeriksaan yang dilakukan.],
 ) <fig:jawaban>
 

@@ -2,8 +2,9 @@
 
 Repo ini publik. Berkas kuliah internal (materi dosen, soal ujian, rekaman,
 screenshot, bank soal, `.env.local`) tidak boleh di-commit; berkas seperti itu
-tinggal lokal dengan akhiran `.local` atau di `bank-soal.local/`, dan sebagian
-dikecualikan lewat `.git/info/exclude` di mesin pemilik.
+tinggal lokal dengan akhiran `.local` atau di `bank-soal.local/`. Jangan
+mengandalkan `.git/info/exclude`: berkas itu tidak ikut ter-clone maupun
+ter-backup.
 
 Karena tidak ada di Git, berkas-berkas itu perlu backup terpisah.
 

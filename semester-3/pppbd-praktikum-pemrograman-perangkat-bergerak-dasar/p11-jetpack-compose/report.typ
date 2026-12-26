@@ -356,7 +356,7 @@ Ringkasan di bawah form dibentuk dari state yang sama:
 )
 
 #result(
-  image("assets/Screenshot_20261117_161611.png", width: 36%),
+  image("assets/Screenshot_20261117_161611.local.png", width: 36%),
   caption: [Form data diri dengan ringkasan nama dan umur. Tangkapan layar dari aplikasi yang dijalankan pada emulator.],
 )
 

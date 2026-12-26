@@ -1,6 +1,6 @@
 # Eksplorasi Scrum: Kerangka Tugas
 
-> Status: seed. Folder ini berisi tugas eksplorasi literatur, bukan ringkasan materi baru. Panduan pengerjaan ada di `TASK.md` (lokal); referensi awal ada di [references.yaml](references.yaml). Konsep dasar Scrum ada di [NOTES.md](../NOTES.md).
+> Status: seed. Folder ini berisi tugas eksplorasi literatur, bukan ringkasan materi baru. Panduan pengerjaan ada di `TASK.local.md` (lokal); referensi awal ada di [references.yaml](references.yaml). Konsep dasar Scrum ada di [NOTES.md](../NOTES.md).
 
 ## Yang diminta
 
