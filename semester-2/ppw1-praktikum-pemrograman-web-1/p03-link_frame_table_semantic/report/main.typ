@@ -517,7 +517,7 @@ Bagian ini merupakan hasil eksekusi dari penugasan mandiri yang melibatkan pembu
 ```
 )
 
-#img("assets/assignment.png", caption: [Output penugasan])
+#img("assets/assignment.local.png", caption: [Output penugasan])
 
 #pagebreak()
 
