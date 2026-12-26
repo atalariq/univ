@@ -18,7 +18,7 @@ Lima proses inti:
 4. Design by Feature: domain walkthrough, sequence diagram, dan design inspection sampai menghasilkan design package.
 5. Build by Feature: class owner menulis kode dan unit test, lalu code inspection sebelum promosi ke main build.
 
-Tiga proses pertama berjalan sekali di awal inisiatif, sedangkan dua terakhir berulang untuk setiap fitur. Versi lengkap beserta tabel perbandingan dan alur penjelasan lima menit ada di [FDD-EXPERT-BRIEF.md](../p13-other-agile-frameworks/FDD-EXPERT-BRIEF.md).
+Tiga proses pertama berjalan sekali di awal inisiatif, sedangkan dua terakhir berulang untuk setiap fitur. Versi lengkap beserta tabel perbandingan dan alur penjelasan lima menit ada di `FDD-EXPERT-BRIEF.md` (lokal).
 
 ## Perbandingan lima framework
 
@@ -34,7 +34,7 @@ Tiga proses pertama berjalan sekali di awal inisiatif, sedangkan dua terakhir be
 
 - [CRYSTAL-METHOD.md](../p13-other-agile-frameworks/CRYSTAL-METHOD.md): keluarga metodologi Crystal, tujuh properti Crystal Clear, peran, dan batas pemakaiannya.
 - [DSDM.md](../p13-other-agile-frameworks/DSDM.md): asal DSDM, lima fase, timebox, MoSCoW, delapan prinsip, dan peran kunci.
-- [FDD-EXPERT-BRIEF.md](../p13-other-agile-frameworks/FDD-EXPERT-BRIEF.md): brief lengkap FDD, lima proses secara rinci, perbandingan dengan Scrum, Kanban, dan XP.
+- `FDD-EXPERT-BRIEF.md` (lokal): brief lengkap FDD, lima proses secara rinci, perbandingan dengan Scrum, Kanban, dan XP.
 - [NEXUS.md](../p13-other-agile-frameworks/NEXUS.md): Scrum yang diperluas untuk 3 sampai 9 tim, peran Nexus Integration Team, dan event lintas tim.
 - [SAFE.md](../p13-other-agile-frameworks/SAFE.md): SAFe 6.0, empat level, irama PI, dan kondisi yang membuatnya masuk akal.
 - [quiz-kahoot.csv](../p13-other-agile-frameworks/quiz/quiz-kahoot.csv): sepuluh soal pilihan ganda FDD siap diimpor ke Kahoot.
