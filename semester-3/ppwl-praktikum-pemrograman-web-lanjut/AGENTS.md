@@ -2,7 +2,7 @@
 
 ## Lokasi kode
 
-- Kode portofolio ada di `/home/atalariq/Works/ppwl-laprak/code`, repo `atalariq/ppwl-portfolio` (public).
+- Kode portofolio ada di `/home/atalariq/Repos/atalariq/x-archived/ppwl-portfolio`, repo `atalariq/ppwl-portfolio` (public).
 - Satu proyek dipakai lintas pertemuan. Tiap praktikum punya branch sendiri dengan pola `pertemuan<N>`.
 - Branch `main` berisi versi terakhir yang sudah digabung.
 
@@ -16,6 +16,6 @@
 ## Perintah yang sering dipakai
 
 ```bash
-cd /home/atalariq/Works/ppwl-laprak/code
+cd /home/atalariq/Repos/atalariq/x-archived/ppwl-portfolio
 git switch pertemuan12
 ```

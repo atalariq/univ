@@ -49,4 +49,4 @@ Daftar Pustaka
 ## Template
 
 Gunakan `lab-report:0.5.0`. Contoh paper ada di
-`~/Works/ppwl-laprak/laprak/p12-rest-api-rate-limit`.
+`~/Works/_archive/ppwl-laprak/laprak/p12-rest-api-rate-limit`.

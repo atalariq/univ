@@ -7,7 +7,7 @@
   // mata kuliah.
   "references": {
     "ppwl-code": {
-      "path": "~/Works/ppwl-laprak/code",
+      "path": "~/Repos/atalariq/x-archived/ppwl-portfolio",
       "description": "Kode portofolio PPWL, satu proyek lintas pertemuan dengan branch per praktikum"
     },
     "pppbd-code": {

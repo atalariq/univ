@@ -1,16 +1,16 @@
-#import "@local/laprak:1.0.0": laprak
+#import "@atalariq/lab-report:0.3.0": full
 
-#show: laprak.with(
-  nama: "Atalariq Barra Hadinugraha",
-  nim: "25/557554/SV/26192",
-  kelas: "B2",
-  mata-kuliah: "Praktikum Pemrograman Web Lanjutan",
-  kode-mata-kuliah: "PPWL",
-  nama-dosen-pengampu: "Achmad Choirudin Emcha, S.Kom., M.Eng.",
-  no-pertemuan: "5",
-  judul-praktikum: "Controller dan Model Laravel",
-  logo: path("assets/logo-UGM.png"),
-  bibliography-file: path("references.bib"),
+#show: full.with(
+  author: "Atalariq Barra Hadinugraha",
+  id: "25/557554/SV/26192",
+  class: "B2",
+  course: "Praktikum Pemrograman Web Lanjutan",
+  course-code: "PPWL",
+  lecturer: "Achmad Choirudin Emcha, S.Kom., M.Eng.",
+  meeting: "5",
+  title: "Controller dan Model Laravel",
+  logo: image("assets/logo-UGM.png", width: 5cm),
+  bib: bibliography("references.bib"),
 )
 
 = Tujuan Praktikum
