@@ -15,6 +15,7 @@ what came from where and what changed.
 | `meta/skills/prose-academic/` | [adhiprib/humanizer-indonesia](https://github.com/adhiprib/humanizer-indonesia) | MIT, © 2026 Pribadi Mumpuni Adhi | `meta/skills/prose-academic/LICENSES/humanizer-indonesia.LICENSE` | `id-ai-tells.md` (pattern catalogue plus the "do not flag" sections F/G). The GPTZero detector-score tables, personal voice preset, and `metrik.py` thresholds are not included. |
 | `meta/skills/prose-academic/` | [nothinx/naskah-id](https://github.com/nothinx/naskah-id) | MIT, © 2026 nothinx | `meta/skills/prose-academic/LICENSES/naskah-id.LICENSE` | `kontrak`, `pertahankan`, `pola-ai`, `ejaan-eyd`, `kalimat-efektif`, `istilah`, `singkatan`, `sitasi`, `bagian-naskah`, `scripts/check.py`, and `evals/cases.json` adapted; its CC BY-SA 4.0 sample corpus is not copied. `openalex.py` and `alat-riset.md` were dropped from the skill. |
 | `meta/template/typst/packages/lab-report/0.3.0/vendor/zebraw/` | [hongjr03/typst-zebraw](https://github.com/hongjr03/typst-zebraw) | MIT, © 2025 Hong Jiarong | `packages/lab-report/0.3.0/vendor/zebraw/LICENSE` | Vendored verbatim 0.6.3 so `lab-report 0.3.0` compiles offline; tracked after the vendor ignore exception. |
+| `meta/template/typst/packages/code/0.1.0/` | [AugustinWinther/codedis](https://github.com/AugustinWinther/codedis) | MIT, © 2026 Augustin Winther | `packages/code/0.1.0/LICENSE` | `src/code.typ` adapted from upstream `lib.typ`. |
 | `meta/skills/writing-lab-report/`, `meta/skills/make-cheatsheet/`, `meta/skills/make-slides/` | original work by the repo owner (ex-`trpl-companion`) | MIT, © 2026 Atalariq | `meta/skills/LICENSE` | Sub-skills `codelab`, `review`, `lab-report-research`, and `writing` folded into `writing-lab-report/references/` and `prose-academic`; course-specific PPWL/PPPBD configs kept. `make-cheatsheet` is the renamed `cheatsheet`; `make-slides` is new. |
 
 ## Principles adopted, no text copied
@@ -48,9 +49,11 @@ with it.
 
 ## Notes on assets
 
-- `meta/template/typst/packages/code/0.1.0` is adapted from
-  [AugustinWinther/codedis](https://github.com/AugustinWinther/codedis) (MIT);
-  keep its attribution when redistributing.
+- `semester-2/avm-aljabar-vektor-dan-matriks/00-materials/essence-of-linear-algebra-3blue1brown-extracted/`
+  (12 files) is an Indonesian adaptation of the video series
+  [Essence of linear algebra](https://www.3blue1brown.com/topics/linear-algebra)
+  by 3Blue1Brown (Grant Sanderson). The underlying material belongs to its
+  author and is not covered by this repository's CC BY-SA 4.0 license.
 - `assets/logo.png` in the templates and `meta/skills/writing-lab-report/templates/
   assets/logo.png` (1.2 MB, 1507x1573) is the UGM emblem; the owner treats it
   as public and it stays in this repo.
