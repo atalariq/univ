@@ -3,7 +3,7 @@
 ## Lokasi kode
 
 - Kode Android ada di `/home/atalariq/AndroidStudioProjects`.
-- Berbeda dari PPWL, tiap pertemuan punya proyek dan repo sendiri, misalnya `pppbd-p09-DisasterApp` untuk `atalariq/pppbd-p9` dan `pppbd-p11-MyComposeApp` untuk `atalariq/pppbd-p11`.
+- Berbeda dari PPWL, tiap pertemuan punya proyek dan repo sendiri, misalnya `pppbd-p09-DisasterApp` untuk `atalariq-labs/pppbd-p9` dan `pppbd-p11-MyComposeApp` untuk `atalariq-labs/pppbd-p11`.
 - Pemetaan folder proyek ke pertemuan: angka pada nama folder menunjukkan pertemuannya.
 
 ## Aturan kerja
